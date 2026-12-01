@@ -1,0 +1,85 @@
+@model MediConnect.Models.Hospital
+
+@{
+    ViewData["Title"] = $"Manage Blood Stock - {Model.HospitalName}";
+    var bloodGroups = BloodStock.ValidBloodGroups;
+}
+
+<div class="container my-3">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb small mb-0">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+            <li class="breadcrumb-item"><a asp-controller="BloodBank" asp-action="Index">Blood Bank</a></li>
+            <li class="breadcrumb-item"><a asp-action="HospitalStock" asp-route-hospitalId="@Model.Id">@Model.HospitalName</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Manage Stock</li>
+        </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+
+            <div class="mc-card">
+
+                <div class="mb-3 pb-2 border-bottom">
+                    <h1 class="h3 mb-1">Update Blood Stock Inventory</h1>
+                    <p class="text-muted small mb-0">
+                        Adjust available units for <strong>@Model.HospitalName</strong> (City: @Model.City).
+                    </p>
+                </div>
+
+                <form asp-action="UpdateStock" asp-route-hospitalId="@Model.Id" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="All" class="alert alert-danger mb-3"></div>
+
+                    <div class="row g-2 mb-3">
+                        @foreach (var bg in bloodGroups)
+                        {
+                            var existingStock = Model.BloodStocks.FirstOrDefault(b => b.BloodGroup == bg);
+                            var currentUnits = existingStock?.AvailableUnits ?? 0;
+
+                            <div class="col-6 col-md-3">
+                                <div class="p-3 border rounded bg-white h-100">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="badge-blood">@bg</span>
+                                        <small class="text-muted">Units</small>
+                                    </div>
+
+                                    <label class="form-label small text-muted">Available Quantity</label>
+                                    <input type="number"
+                                           name="units[@bg]"
+                                           class="form-control text-center fw-semibold fs-5"
+                                           value="@currentUnits"
+                                           min="0"
+                                           max="10000"
+                                           required />
+                                    
+                                    <div class="small text-muted text-center mt-1" style="font-size: 0.75rem;">
+                                        @(currentUnits == 0 ? "Depleted (0)" : currentUnits <= 5 ? "Limited (<=5)" : "In Stock")
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="alert alert-secondary small mb-3">
+                        Threshold Notice: Quantities at or below 5 units are flagged as "Limited Stock" across search results and the Admin Control Center.
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary px-4">
+                            Save Stock Quantities
+                        </button>
+                        <a asp-action="HospitalStock" asp-route-hospitalId="@Model.Id" class="btn btn-secondary px-3">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>

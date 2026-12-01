@@ -1,0 +1,38 @@
+﻿@model MediConnect.Models.Doctor
+
+<h2>Add New Doctor</h2>
+
+<form asp-action="Create" method="post">
+
+    <div>
+        <label>Name</label>
+        <input asp-for="Name" />
+        <span asp-validation-for="Name"></span>
+    </div>
+
+    <div>
+        <label>Specialization</label>
+        <input asp-for="Specialization" />
+        <span asp-validation-for="Specialization"></span>
+    </div>
+
+    <div>
+        <label>Hospital</label>
+        <input asp-for="Hospital" />
+    </div>
+
+    <div>
+        <label>Consultation Fee</label>
+        <input asp-for="ConsultationFee" type="number" />
+    </div>
+
+    <div>
+        <label>Availability</label>
+        <input asp-for="Availability" />
+    </div>
+
+    <button type="submit">Save Doctor</button>
+</form>
+
+<a asp-action="Index">Back to Doctors</a>
+

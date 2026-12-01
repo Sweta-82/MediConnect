@@ -1,0 +1,283 @@
+﻿@model List<MediConnect.Models.Hospital>
+
+@{
+    ViewData["Title"] = "Hospital Bed Availability";
+
+    var totalBeds = Model.Sum(h => h.TotalBeds);
+    var availableBeds = Model.Sum(h => h.AvailableBeds);
+    var occupiedBeds = Math.Max(0, totalBeds - availableBeds);
+    var totalICUBeds = Model.Sum(h => h.ICUTotalBeds);
+    var availableICUBeds = Model.Sum(h => h.ICUAvailableBeds);
+
+    var cities = ViewBag.Cities as List<string> ?? new List<string>();
+    var currentCity = ViewBag.CurrentCity as string ?? string.Empty;
+    var currentSearch = ViewBag.CurrentSearch as string ?? string.Empty;
+
+    string GetStatusClass(int available, int total)
+    {
+        if (total == 0 || available == 0) return "badge-full";
+        if (available <= 5) return "badge-limited";
+        return "badge-available";
+    }
+
+    string GetStatusText(int available, int total)
+    {
+        if (total == 0 || available == 0) return "Full";
+        if (available <= 5) return "Limited";
+        return "Available";
+    }
+}
+
+<div class="container my-3">
+
+    <!-- Success Notification -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show mb-3" role="alert">
+            <strong>Success:</strong> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Header Section -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+            <h1 class="mb-1">Hospital Bed Availability</h1>
+            <p class="text-muted small mb-0">
+                Real-time bed counts across General Wards, Intensive Care Units (ICU), and Emergency Departments.
+            </p>
+        </div>
+
+        @if (User.IsInRole("Admin"))
+        {
+            <div>
+                <a asp-action="Create" class="btn btn-primary btn-sm">
+                    Add Hospital
+                </a>
+            </div>
+        }
+    </div>
+
+    <!-- 4-Column Metric Summary Strip -->
+    <div class="row g-3 mb-3">
+        <div class="col-6 col-lg-3">
+            <div class="mc-metric">
+                <div class="mc-metric-label">Hospitals Listed</div>
+                <div class="mc-metric-value">@Model.Count</div>
+                <div class="mc-metric-sub">In current view</div>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="mc-metric">
+                <div class="mc-metric-label">Total Bed Capacity</div>
+                <div class="mc-metric-value">@totalBeds</div>
+                <div class="mc-metric-sub">Occupied: @occupiedBeds</div>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="mc-metric">
+                <div class="mc-metric-label">Available Beds</div>
+                <div class="mc-metric-value" style="color: var(--mc-available);">@availableBeds</div>
+                <div class="mc-metric-sub">Ready for admission</div>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="mc-metric">
+                <div class="mc-metric-label">Available ICU Beds</div>
+                <div class="mc-metric-value">@availableICUBeds</div>
+                <div class="mc-metric-sub">Total ICU capacity: @totalICUBeds</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search & Filter Bar -->
+    <div class="mc-filter-bar">
+        <form method="get" asp-action="Index" class="row g-2 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label" for="hospitalSearch">Search Hospital or Address</label>
+                <input type="text"
+                       name="search"
+                       id="hospitalSearch"
+                       class="form-control"
+                       value="@currentSearch"
+                       placeholder="Enter hospital name or location..." />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label" for="cityFilter">City</label>
+                <select name="city" id="cityFilter" class="form-select">
+                    <option value="">All Cities</option>
+                    @foreach (var city in cities)
+                    {
+                        if (string.Equals(city, currentCity, StringComparison.OrdinalIgnoreCase))
+                        {
+                            <option value="@city" selected>@city</option>
+                        }
+                        else
+                        {
+                            <option value="@city">@city</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary w-100">Filter</button>
+                @if (!string.IsNullOrEmpty(currentSearch) || !string.IsNullOrEmpty(currentCity))
+                {
+                    <a asp-action="Index" class="btn btn-secondary">Reset</a>
+                }
+            </div>
+        </form>
+    </div>
+
+    <!-- Hospital Table / Dense Data Grid -->
+    <div class="mc-table-container">
+        <div class="p-3 border-bottom d-flex justify-content-between align-items-center bg-white">
+            <h4 class="mc-card-title">Hospital Directory &amp; Live Counts</h4>
+            <small class="text-muted">Showing @Model.Count facilities</small>
+        </div>
+
+        @if (Model.Any())
+        {
+            <table class="mc-table mc-table-responsive" id="hospitalTable">
+                <thead>
+                    <tr>
+                        <th>Hospital &amp; Location</th>
+                        <th>General Ward</th>
+                        <th>ICU Beds</th>
+                        <th>Emergency Beds</th>
+                        <th>Total Available</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var h in Model)
+                    {
+                        var statusClass = GetStatusClass(h.AvailableBeds, h.TotalBeds);
+                        var statusText = GetStatusText(h.AvailableBeds, h.TotalBeds);
+
+                        <tr class="hospital-row"
+                            data-search="@h.HospitalName @h.City @h.Address"
+                            data-city="@h.City.ToLowerInvariant()">
+
+                            <td data-label="Hospital">
+                                <div class="fw-semibold">
+                                    <a asp-action="Details" asp-route-id="@h.Id" class="text-decoration-none">
+                                        @h.HospitalName
+                                    </a>
+                                </div>
+                                <small class="text-muted">@h.Address, @h.City &bull; Ph: @h.ContactNumber</small>
+                            </td>
+
+                            <td data-label="General Ward">
+                                <strong>@h.GeneralAvailableBeds</strong>
+                                <span class="text-muted small">/ @h.GeneralTotalBeds</span>
+                            </td>
+
+                            <td data-label="ICU Beds">
+                                <strong>@h.ICUAvailableBeds</strong>
+                                <span class="text-muted small">/ @h.ICUTotalBeds</span>
+                            </td>
+
+                            <td data-label="Emergency Beds">
+                                <strong>@h.EmergencyAvailableBeds</strong>
+                                <span class="text-muted small">/ @h.EmergencyTotalBeds</span>
+                            </td>
+
+                            <td data-label="Total Available">
+                                <span class="fw-semibold" style="font-size: 0.95rem;">@h.AvailableBeds</span>
+                                <span class="text-muted small">/ @h.TotalBeds</span>
+                            </td>
+
+                            <td data-label="Status">
+                                <span class="badge-status @statusClass">
+                                    <span class="status-dot"></span>
+                                    @statusText
+                                </span>
+                            </td>
+
+                            <td data-label="Actions" class="text-end">
+                                <div class="btn-group btn-group-sm">
+                                    <a asp-action="Details" asp-route-id="@h.Id" class="btn btn-secondary">
+                                        Details
+                                    </a>
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <a asp-action="Edit" asp-route-id="@h.Id" class="btn btn-secondary">
+                                            Edit
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@h.Id" class="btn btn-outline-danger">
+                                            Delete
+                                        </a>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="empty-state">
+                <div class="empty-state-title">No Hospitals Found</div>
+                <div class="empty-state-text">
+                    No hospital records matched your filter criteria. Try adjusting the city or search term.
+                </div>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-action="Create" class="btn btn-primary btn-sm">
+                        Add Hospital
+                    </a>
+                }
+            </div>
+        }
+    </div>
+
+    <!-- Client-side filter no results message -->
+    <div id="noClientResults" class="empty-state d-none">
+        <div class="empty-state-title">No Matching Results On This Page</div>
+        <div class="empty-state-text">Please modify your search keyword or city selection.</div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        const searchInput = document.getElementById("hospitalSearch");
+        const cityFilter = document.getElementById("cityFilter");
+        const hospitalRows = document.querySelectorAll(".hospital-row");
+        const noResults = document.getElementById("noClientResults");
+
+        function filterRows() {
+            const searchValue = searchInput ? searchInput.value.toLowerCase().trim() : "";
+            const selectedCity = cityFilter ? cityFilter.value.toLowerCase().trim() : "";
+            let visibleCount = 0;
+
+            hospitalRows.forEach(row => {
+                const searchText = (row.dataset.search || "").toLowerCase();
+                const rowCity = (row.dataset.city || "").toLowerCase();
+
+                const matchesSearch = !searchValue || searchText.includes(searchValue);
+                const matchesCity = !selectedCity || rowCity === selectedCity;
+
+                const isVisible = matchesSearch && matchesCity;
+                row.style.display = isVisible ? "" : "none";
+
+                if (isVisible) visibleCount++;
+            });
+
+            if (noResults) {
+                noResults.classList.toggle("d-none", visibleCount !== 0);
+            }
+        }
+
+        if (searchInput) searchInput.addEventListener("input", filterRows);
+        if (cityFilter) cityFilter.addEventListener("change", filterRows);
+    </script>
+}

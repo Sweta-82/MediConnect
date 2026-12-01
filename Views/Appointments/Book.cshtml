@@ -1,0 +1,28 @@
+﻿@model MediConnect.Models.Appointment
+
+<h2>Book Appointment</h2>
+
+<h4>Doctor: @ViewBag.DoctorName</h4>
+
+<form asp-action="Book" method="post">
+
+    <input type="hidden" name="doctorId" value="@Model.DoctorId" />
+
+    <div>
+        <label>Appointment Date & Time</label>
+
+        <input type="datetime-local"
+               name="appointmentDate"
+               value="@Model.AppointmentDate.ToString("yyyy-MM-ddTHH:mm")"
+               required />
+    </div>
+
+    <div asp-validation-summary="All"></div>
+
+    <button type="submit">Book Appointment</button>
+
+</form>
+
+<a asp-controller="Doctors" asp-action="Index">
+    Back to Doctors
+</a>

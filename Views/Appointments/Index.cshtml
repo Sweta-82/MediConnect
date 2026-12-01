@@ -1,0 +1,75 @@
+﻿@model IEnumerable<MediConnect.Models.Appointment>
+
+<h2>My Appointments</h2>
+
+@if (!Model.Any())
+{
+    <p>You have not booked any appointments yet.</p>
+
+    <a asp-controller="Doctors" asp-action="Index">
+        Find Doctors
+    </a>
+}
+else
+{
+    <table class="table table-bordered">
+
+        <thead>
+            <tr>
+                <th>Doctor Name</th>
+                <th>Specialization</th>
+                <th>Hospital</th>
+                <th>Appointment Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var appointment in Model)
+            {
+                <tr>
+                    <td>@appointment.Doctor?.Name</td>
+
+                    <td>@appointment.Doctor?.Specialization</td>
+
+                    <td>@appointment.Doctor?.Hospital</td>
+
+                    <td>@appointment.AppointmentDate.ToString("dd-MM-yyyy hh:mm tt")</td>
+
+                    <td>
+                        @if (appointment.Status == "Cancelled")
+                        {
+                            <span class="text-danger">Cancelled</span>
+                        }
+                        else
+                        {
+                            <span class="text-success">@appointment.Status</span>
+                        }
+                    </td>
+                    <td>
+                        @if (appointment.Status != "Cancelled")
+                        {
+                            <form asp-action="Cancel"
+                                  asp-route-id="@appointment.Id"
+                                  method="post">
+
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit">
+                                    Cancel Appointment
+                                </button>
+
+                            </form>
+                        }
+                        else
+                        {
+                            <span>Cancelled</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+}

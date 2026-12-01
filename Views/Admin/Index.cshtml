@@ -1,0 +1,361 @@
+﻿@model MediConnect.Models.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Control Center - MediConnect";
+    var bedPercent = Model.TotalBeds > 0 ? (Model.TotalAvailableBeds * 100.0 / Model.TotalBeds) : 0;
+}
+
+<div class="container py-4">
+
+    <!-- Success Message -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <strong>Success:</strong> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Header Banner -->
+    <div class="card border-0 shadow-sm p-4 p-md-5 mb-4 text-white" style="background: linear-gradient(135deg, #0b2545 0%, #13315c 60%, #1769aa 100%); border-radius: 18px;">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <span class="badge bg-light text-primary px-3 py-2 rounded-pill fw-bold mb-2">ADMINISTRATIVE DASHBOARD</span>
+                <h1 class="fw-bold text-white mt-1 mb-2">Healthcare Resource Control Center 🏥</h1>
+                <p class="text-white-50 fs-5 mb-0">
+                    Real-time monitoring and centralized management of hospital beds, blood bank inventories, and emergency resources.
+                </p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <a asp-controller="Hospital" asp-action="Create" class="btn btn-light btn-lg px-4 fw-semibold shadow-sm">
+                    + Add New Hospital
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core KPI Summary Row -->
+    <div class="row g-3 mb-4">
+        <!-- Total Hospitals -->
+        <div class="col-6 col-lg-2">
+            <div class="card p-3 h-100 border-0 shadow-sm text-center" style="border-radius: 14px;">
+                <span class="text-secondary small fw-bold text-uppercase">Hospitals</span>
+                <h2 class="fw-bold text-navy my-1">@Model.TotalHospitals</h2>
+                <small class="text-muted">Registered</small>
+            </div>
+        </div>
+
+        <!-- Registered Users -->
+        <div class="col-6 col-lg-2">
+            <div class="card p-3 h-100 border-0 shadow-sm text-center" style="border-radius: 14px;">
+                <span class="text-secondary small fw-bold text-uppercase">Total Users</span>
+                <h2 class="fw-bold text-navy my-1">@Model.TotalUsers</h2>
+                <small class="text-muted">Citizens registered</small>
+            </div>
+        </div>
+
+        <!-- Available Beds -->
+        <div class="col-6 col-lg-2">
+            <div class="card p-3 h-100 border-0 shadow-sm text-center" style="border-radius: 14px;">
+                <span class="text-secondary small fw-bold text-uppercase">Beds Available</span>
+                <h2 class="fw-bold text-success my-1">@Model.TotalAvailableBeds</h2>
+                <small class="text-muted">of @Model.TotalBeds Total</small>
+            </div>
+        </div>
+
+        <!-- Available ICU -->
+        <div class="col-6 col-lg-2">
+            <div class="card p-3 h-100 border-0 shadow-sm text-center" style="border-radius: 14px;">
+                <span class="text-secondary small fw-bold text-uppercase">ICU Beds Ready</span>
+                <h2 class="fw-bold @(Model.TotalICUAvailableBeds > 0 ? "text-primary" : "text-danger") my-1">
+                    @Model.TotalICUAvailableBeds
+                </h2>
+                <small class="text-muted">Critical care units</small>
+            </div>
+        </div>
+
+        <!-- Total Blood Units -->
+        <div class="col-6 col-lg-2">
+            <div class="card p-3 h-100 border-0 shadow-sm text-center" style="border-radius: 14px;">
+                <span class="text-secondary small fw-bold text-uppercase">Blood Units</span>
+                <h2 class="fw-bold text-danger my-1">@Model.TotalBloodUnits</h2>
+                <small class="text-muted">Across 8 groups</small>
+            </div>
+        </div>
+
+        <!-- Available Ambulances -->
+        <div class="col-6 col-lg-2">
+            <div class="card p-3 h-100 border-0 shadow-sm text-center" style="border-radius: 14px;">
+                <span class="text-secondary small fw-bold text-uppercase">Ambulances Ready</span>
+                <h2 class="fw-bold @(Model.AvailableAmbulances > 0 ? "text-success" : "text-danger") my-1">
+                    @Model.AvailableAmbulances
+                </h2>
+                <small class="text-muted">of @Model.TotalAmbulances fleet</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Secondary Detail Grid: Bed Overview & Blood Group Distribution -->
+    <div class="row g-4 mb-4">
+
+        <!-- Bed Capacity Meter -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm p-4 h-100" style="border-radius: 16px;">
+                <h5 class="fw-bold text-navy mb-3">🛏️ Hospital Bed Utilization Summary</h5>
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-secondary">Overall Available Beds:</span>
+                    <strong class="text-success">@Model.TotalAvailableBeds (@(Math.Round(bedPercent, 1))%)</strong>
+                </div>
+                <div class="progress mb-4" style="height: 12px; border-radius: 6px;">
+                    <div class="progress-bar bg-success" style="width: @(Math.Clamp(bedPercent, 0, 100))%"></div>
+                </div>
+
+                <div class="row g-3 text-center">
+                    <div class="col-4">
+                        <div class="p-3 bg-light rounded">
+                            <small class="text-secondary d-block">General Ward</small>
+                            <h4 class="fw-bold text-navy my-1">@Model.TotalGeneralAvailableBeds</h4>
+                            <span class="small text-muted">Available</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-3 bg-light rounded">
+                            <small class="text-secondary d-block">ICU Beds</small>
+                            <h4 class="fw-bold @(Model.TotalICUAvailableBeds > 0 ? "text-primary" : "text-danger") my-1">
+                                @Model.TotalICUAvailableBeds
+                            </h4>
+                            <span class="small text-muted">Available</span>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-3 bg-light rounded">
+                            <small class="text-secondary d-block">Emergency ER</small>
+                            <h4 class="fw-bold @(Model.TotalEmergencyAvailableBeds > 0 ? "text-warning" : "text-danger") my-1">
+                                @Model.TotalEmergencyAvailableBeds
+                            </h4>
+                            <span class="small text-muted">Available</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
+                    <span class="text-muted small">Total Occupied Beds: <strong>@Model.TotalOccupiedBeds</strong></span>
+                    <a asp-controller="Hospital" asp-action="Index" class="btn btn-sm btn-outline-primary">
+                        Browse Hospital Bed Directory &rarr;
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Blood Stock by Group Distribution -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm p-4 h-100" style="border-radius: 16px;">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold text-navy mb-0">🩸 Blood Stock by Group (Total Network)</h5>
+                    <a asp-controller="BloodBank" asp-action="Index" class="btn btn-sm btn-outline-danger">
+                        View Blood Search &rarr;
+                    </a>
+                </div>
+
+                <div class="row g-2 mb-3">
+                    @foreach (var bg in MediConnect.Models.BloodStock.ValidBloodGroups)
+                    {
+                        var units = Model.BloodStockByGroup.TryGetValue(bg, out int u) ? u : 0;
+                        <div class="col-3">
+                            <div class="p-2 rounded text-center border @(units == 0 ? "bg-danger-subtle border-danger" : units <= 5 ? "bg-warning-subtle" : "bg-light")">
+                                <span class="badge bg-danger rounded-pill px-2">@bg</span>
+                                <h4 class="fw-bold my-1 @(units == 0 ? "text-danger" : "text-navy")">@units</h4>
+                                <small class="text-muted d-block" style="font-size: 10px;">Units</small>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="p-3 rounded bg-light d-flex justify-content-around text-center small">
+                    <div>
+                        <span class="text-muted">Total Units:</span>
+                        <strong class="text-navy ms-1">@Model.TotalBloodUnits</strong>
+                    </div>
+                    <div>
+                        <span class="text-muted">Low Stock Alerts:</span>
+                        <strong class="text-warning ms-1">@Model.LowStockBloodCount</strong>
+                    </div>
+                    <div>
+                        <span class="text-muted">Out of Stock:</span>
+                        <strong class="text-danger ms-1">@Model.OutOfStockBloodCount</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Centralized Hospital Management Table -->
+    <div class="card border-0 shadow-sm p-0 mb-4" style="border-radius: 16px; overflow: hidden;">
+        <div class="p-4 border-bottom bg-light d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="fw-bold text-navy mb-0">🏥 Hospital Resource Administration</h5>
+                <small class="text-secondary">Manage bed allocations, blood stock units, and emergency dispatch per hospital</small>
+            </div>
+            <a asp-controller="Hospital" asp-action="Create" class="btn btn-sm btn-primary">
+                + Add Hospital
+            </a>
+        </div>
+
+        @if (Model.Hospitals.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light text-secondary small text-uppercase">
+                        <tr>
+                            <th class="ps-4">Hospital &amp; City</th>
+                            <th>Total Beds</th>
+                            <th>Available Beds</th>
+                            <th>ICU Beds</th>
+                            <th>Ambulances</th>
+                            <th>Oxygen</th>
+                            <th class="text-end pe-4">Management Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var h in Model.Hospitals)
+                        {
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="fw-bold text-navy">
+                                        <a asp-controller="Hospital" asp-action="Details" asp-route-id="@h.Id" class="text-navy text-decoration-none">
+                                            @h.HospitalName
+                                        </a>
+                                    </div>
+                                    <small class="text-secondary">📍 @h.City | 📞 @h.ContactNumber</small>
+                                </td>
+                                <td>@h.TotalBeds</td>
+                                <td>
+                                    <span class="badge @(h.AvailableBeds > 0 ? "bg-success-subtle text-success" : "bg-danger-subtle text-danger") px-3 py-1 rounded-pill">
+                                        @h.AvailableBeds
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="fw-bold @(h.ICUAvailableBeds > 0 ? "text-primary" : "text-danger")">
+                                        @h.ICUAvailableBeds
+                                    </span>
+                                    <small class="text-muted">/ @h.ICUTotalBeds</small>
+                                </td>
+                                <td>
+                                    <span class="fw-bold @((h.EmergencyResource?.AvailableAmbulances ?? 0) > 0 ? "text-success" : "text-muted")">
+                                        @(h.EmergencyResource?.AvailableAmbulances ?? 0)
+                                    </span>
+                                    <small class="text-muted">/ @(h.EmergencyResource?.TotalAmbulances ?? 0)</small>
+                                </td>
+                                <td>
+                                    <span class="fw-bold @((h.EmergencyResource?.OxygenCylindersAvailable ?? 0) > 0 ? "text-primary" : "text-danger")">
+                                        @(h.EmergencyResource?.OxygenCylindersAvailable ?? 0)
+                                    </span>
+                                    <small class="text-muted">cylinders</small>
+                                </td>
+                                <td class="text-end pe-4">
+                                    <div class="btn-group btn-group-sm">
+                                        <a asp-controller="Hospital" asp-action="Edit" asp-route-id="@h.Id" class="btn btn-outline-secondary" title="Edit Beds">
+                                            🛏️ Beds
+                                        </a>
+                                        <a asp-controller="BloodBank" asp-action="ManageStock" asp-route-hospitalId="@h.Id" class="btn btn-outline-danger" title="Manage Blood Stock">
+                                            🩸 Blood
+                                        </a>
+                                        <a asp-controller="Emergency" asp-action="Manage" asp-route-hospitalId="@h.Id" class="btn btn-outline-warning text-dark" title="Manage Emergency Fleet">
+                                            🚑 Emergency
+                                        </a>
+                                        <a asp-controller="Hospital" asp-action="Delete" asp-route-id="@h.Id" class="btn btn-outline-danger" title="Delete Hospital">
+                                            🗑️
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <p class="text-secondary mb-2">No hospitals registered yet.</p>
+                <a asp-controller="Hospital" asp-action="Create" class="btn btn-primary btn-sm">
+                    Add First Hospital
+                </a>
+            </div>
+        }
+    </div>
+
+    <!-- Appointment Requests Section (Preserved) -->
+    <div class="card border-0 shadow-sm p-4" style="border-radius: 16px;">
+        <h5 class="fw-bold text-navy mb-3">📅 Recent Consultation Requests</h5>
+
+        @if (!Model.RecentAppointments.Any())
+        {
+            <p class="text-muted mb-0">No appointment bookings recorded.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light text-secondary small text-uppercase">
+                        <tr>
+                            <th>Patient ID</th>
+                            <th>Doctor</th>
+                            <th>Specialization</th>
+                            <th>Date &amp; Time</th>
+                            <th>Status</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var appt in Model.RecentAppointments)
+                        {
+                            <tr>
+                                <td>#@appt.UserId</td>
+                                <td>@appt.Doctor?.Name</td>
+                                <td>@appt.Doctor?.Specialization</td>
+                                <td>@appt.AppointmentDate.ToString("g")</td>
+                                <td>
+                                    @if (appt.Status == "Approved")
+                                    {
+                                        <span class="badge bg-success-subtle text-success px-3 py-1 rounded-pill">Approved</span>
+                                    }
+                                    else if (appt.Status == "Rejected")
+                                    {
+                                        <span class="badge bg-danger-subtle text-danger px-3 py-1 rounded-pill">Rejected</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning-subtle text-warning px-3 py-1 rounded-pill">Pending</span>
+                                    }
+                                </td>
+                                <td class="text-end">
+                                    @if (appt.Status == "Pending")
+                                    {
+                                        <div class="d-inline-flex gap-1">
+                                            <form asp-action="Approve" asp-route-id="@appt.Id" method="post">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                                            </form>
+                                            <form asp-action="Reject" asp-route-id="@appt.Id" method="post">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-sm btn-danger">Reject</button>
+                                            </form>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">Completed</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+
+</div>

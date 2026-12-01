@@ -1,0 +1,147 @@
+﻿@{
+    ViewData["Title"] = "My Healthcare Dashboard";
+    var displayName = User.Identity?.Name ?? "User";
+}
+
+<!-- Page hero -->
+<section class="page-hero">
+    <div class="container">
+        <h1 class="page-hero-title">Welcome, <strong>@displayName</strong></h1>
+
+        <p class="page-hero-text">
+            Real-time access to hospital beds, blood bank inventories
+            and emergency life support.
+        </p>
+
+        <div class="page-hero-actions">
+            <a asp-controller="Emergency" asp-action="Index" class="btn-mc-red">
+                Emergency Dispatch
+            </a>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-controller="Admin" asp-action="Index" class="btn-mc-dark">
+                    Admin Control Center
+                </a>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Resource cards -->
+<section class="mc-section">
+    <div class="container">
+
+        <h2 class="mc-section-title">Live Resource <strong>Availability</strong></h2>
+
+        <div class="row g-4">
+
+            <!-- 1. Hospital Beds -->
+            <div class="col-md-6 col-lg-4">
+                <div class="mc-card">
+                    <span class="mc-card-num">01</span>
+                    <h3 class="mc-card-title">Hospital Beds</h3>
+                    <p class="mc-card-tag">General, ICU &amp; Emergency</p>
+                    <p class="mc-card-text">
+                        Check live bed capacity, ward occupancy and critical care
+                        ICU availability across registered hospitals.
+                    </p>
+                    <a asp-controller="Hospital" asp-action="Index" class="mc-card-link stretched-link">
+                        Check Bed Availability &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- 2. Blood Bank -->
+            <div class="col-md-6 col-lg-4">
+                <div class="mc-card">
+                    <span class="mc-card-num">02</span>
+                    <h3 class="mc-card-title">Blood Bank</h3>
+                    <p class="mc-card-tag">All 8 Blood Groups</p>
+                    <p class="mc-card-text">
+                        Find hospitals with immediate stock units for A+, A-, B+, B-,
+                        AB+, AB-, O+ and O- with low-stock alerts.
+                    </p>
+                    <a asp-controller="BloodBank" asp-action="Index" class="mc-card-link stretched-link">
+                        Search Blood Availability &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3. Emergency Support -->
+            <div class="col-md-6 col-lg-4">
+                <div class="mc-card">
+                    <span class="mc-card-num">03</span>
+                    <h3 class="mc-card-title">Emergency Support</h3>
+                    <p class="mc-card-tag">Ambulance &amp; Oxygen</p>
+                    <p class="mc-card-text">
+                        Locate available ambulances on standby, oxygen cylinder
+                        supply reserves and 24/7 emergency hotlines.
+                    </p>
+                    <a asp-controller="Emergency" asp-action="Index" class="mc-card-link stretched-link">
+                        View Emergency Services &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- 4. Doctor Consultation -->
+            <div class="col-md-6 col-lg-4">
+                <div class="mc-card">
+                    <span class="mc-card-num">04</span>
+                    <h3 class="mc-card-title">Doctor Consultation</h3>
+                    <p class="mc-card-tag">Specialists &amp; General</p>
+                    <p class="mc-card-text">
+                        Explore available doctors by specialization, compare
+                        consultation fees and schedule medical appointments.
+                    </p>
+                    <a asp-controller="Doctors" asp-action="Index" class="mc-card-link stretched-link">
+                        Find Doctors &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- 5. My Appointments -->
+            <div class="col-md-6 col-lg-4">
+                <div class="mc-card">
+                    <span class="mc-card-num">05</span>
+                    <h3 class="mc-card-title">My Appointments</h3>
+                    <p class="mc-card-tag">Booking Tracking</p>
+                    <p class="mc-card-text">
+                        Review your scheduled appointments, consultation dates and
+                        follow approval statuses from medical staff.
+                    </p>
+                    <a asp-controller="Appointments" asp-action="Index" class="mc-card-link stretched-link">
+                        View My Appointments &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- 6. My Profile -->
+            <div class="col-md-6 col-lg-4">
+                <div class="mc-card">
+                    <span class="mc-card-num">06</span>
+                    <h3 class="mc-card-title">My Profile</h3>
+                    <p class="mc-card-tag">Security &amp; Information</p>
+                    <p class="mc-card-text">
+                        Manage your personal details, email address, password
+                        security and active session configurations.
+                    </p>
+                    <a asp-controller="Account" asp-action="Profile" class="mc-card-link stretched-link">
+                        Manage Profile &rarr;
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Sign out row -->
+        <div class="mc-footer-row">
+            <span>MediConnect &bull; Healthcare Resource Platform</span>
+
+            <form asp-controller="Account" asp-action="Logout" method="post">
+                <button type="submit" class="btn-mc-dark btn-mc-sm">Sign Out</button>
+            </form>
+        </div>
+
+    </div>
+</section>

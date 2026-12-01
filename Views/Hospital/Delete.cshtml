@@ -1,0 +1,59 @@
+@model MediConnect.Models.Hospital
+
+@{
+    ViewData["Title"] = $"Delete Hospital Facility - {Model.HospitalName}";
+}
+
+<div class="container my-3">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb small mb-0">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+            <li class="breadcrumb-item"><a asp-controller="Hospital" asp-action="Index">Hospitals</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Delete Hospital</li>
+        </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+
+            <div class="mc-card">
+
+                <div class="mb-3 pb-2 border-bottom">
+                    <h1 class="h4 mb-1" style="color: var(--mc-full);">Confirm Hospital Facility Deletion</h1>
+                    <p class="text-muted small mb-0">
+                        Please review the facility details before permanently removing this record.
+                    </p>
+                </div>
+
+                <div class="p-3 border rounded bg-white mb-3">
+                    <div class="fw-bold mb-1">@Model.HospitalName</div>
+                    <div class="small text-muted mb-2">Address: @Model.Address, @Model.City</div>
+                    <div class="small text-muted">
+                        Total Capacity: <strong>@Model.TotalBeds</strong> beds &bull; Currently Available: <strong>@Model.AvailableBeds</strong> beds
+                    </div>
+                </div>
+
+                <div class="alert alert-warning small mb-3">
+                    <strong>Notice:</strong> Deleting this hospital will permanently remove all associated ward records, blood bank inventories, and emergency dispatch tracking. This operation cannot be undone.
+                </div>
+
+                <form asp-action="Delete" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-outline-danger w-100 py-2">
+                            Confirm Permanent Deletion
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary w-100 py-2">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>

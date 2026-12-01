@@ -1,0 +1,289 @@
+﻿@{
+    var controllerName = ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty;
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+    var displayName = User.Identity?.Name ?? string.Empty;
+    var initial = string.IsNullOrWhiteSpace(displayName)
+        ? "U"
+        : displayName.Trim()[0].ToString().ToUpperInvariant();
+
+    string NavActive(string controller) =>
+        string.Equals(controllerName, controller, StringComparison.OrdinalIgnoreCase)
+            ? "active"
+            : string.Empty;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+
+    <title>@ViewData["Title"] - MediConnect</title>
+
+    <!-- Google Fonts: Montserrat (Weights 300, 400, 500, 600, 700) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body>
+
+    <!-- Section 1: Navigation Header (Full Black, Wordmark "MEDICONNECT", Red Active Nav) -->
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg mc-navbar">
+            <div class="container">
+
+                <!-- Wordmark on the left -->
+                <a class="mc-brand-wordmark" asp-controller="Home" asp-action="Index">
+                    MEDICONNECT
+                </a>
+
+                <!-- Mobile Hamburger Toggle -->
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Navigation Links & User Menu on the right -->
+                <div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
+
+                    <ul class="navbar-nav align-items-lg-center gap-lg-1 my-2 my-lg-0">
+
+                        <li class="nav-item">
+                            <a class="nav-link @NavActive("Hospital")"
+                               asp-controller="Hospital"
+                               asp-action="Index">
+                                Hospital Beds
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @NavActive("BloodBank")"
+                               asp-controller="BloodBank"
+                               asp-action="Index">
+                                Blood Bank
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @NavActive("Emergency")"
+                               asp-controller="Emergency"
+                               asp-action="Index">
+                                Emergency Resources
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @NavActive("Doctors")"
+                               asp-controller="Doctors"
+                               asp-action="Index">
+                                Doctors
+                            </a>
+                        </li>
+
+                        @if (isAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @NavActive("Appointments")"
+                                   asp-controller="Appointments"
+                                   asp-action="Index">
+                                    Appointments
+                                </a>
+                            </li>
+                        }
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @NavActive("Admin")"
+                                   asp-controller="Admin"
+                                   asp-action="Index">
+                                    Admin Panel
+                                </a>
+                            </li>
+                        }
+
+                    </ul>
+
+                    <div class="d-flex align-items-lg-center gap-2 ms-lg-3 mt-2 mt-lg-0">
+
+                        @if (isAuthenticated)
+                        {
+                            <div class="dropdown">
+                                <button class="btn btn-mc-outline btn-sm dropdown-toggle"
+                                        type="button"
+                                        data-bs-toggle="dropdown"
+                                        aria-expanded="false">
+                                    <span>@displayName</span>
+                                </button>
+
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-controller="Account"
+                                           asp-action="Dashboard">
+                                            Dashboard
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-controller="Account"
+                                           asp-action="Profile">
+                                            My Profile
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-controller="Appointments"
+                                           asp-action="Index">
+                                            My Appointments
+                                        </a>
+                                    </li>
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <li><hr class="dropdown-divider" /></li>
+                                        <li>
+                                            <a class="dropdown-item"
+                                               asp-controller="Admin"
+                                               asp-action="Index"
+                                               style="color: var(--mc-red); font-weight: 600;">
+                                                Admin Control Center
+                                            </a>
+                                        </li>
+                                    }
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li>
+                                        <form asp-controller="Account"
+                                              asp-action="Logout"
+                                              method="post">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="dropdown-item text-danger">
+                                                Sign Out
+                                            </button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        }
+                        else
+                        {
+                            <a class="btn btn-mc-outline btn-sm"
+                               asp-controller="Account"
+                               asp-action="Login">
+                                Sign In
+                            </a>
+
+                            <a class="btn btn-mc-red btn-sm"
+                               asp-controller="Account"
+                               asp-action="Register">
+                                Register
+                            </a>
+                        }
+
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <!-- Section 10: Footer (Surface #121212, Giant Cropped Wordmark) -->
+    <footer class="mc-footer">
+        <div class="container mc-footer-inner">
+            <div class="row g-4">
+
+                <!-- Left Column: Wordmark & Copyright -->
+                <div class="col-lg-5">
+                    <div class="mc-footer-brand">
+                        MEDICONNECT
+                    </div>
+                    <p class="mc-footer-desc">
+                        Real-time hospital bed, blood bank, and emergency resource availability platform. Connecting healthcare facilities with verified life-saving data.
+                    </p>
+                    <div class="mc-footer-copyright">
+                        &copy; @DateTime.Now.Year MediConnect. All rights reserved.
+                    </div>
+                </div>
+
+                <!-- Right Column 1: Links -->
+                <div class="col-6 col-lg-3 offset-lg-1">
+                    <div class="mc-footer-col-title">Links</div>
+                    <ul class="mc-footer-links">
+                        <li>
+                            <a asp-controller="Hospital" asp-action="Index">Hospital Beds</a>
+                        </li>
+                        <li>
+                            <a asp-controller="BloodBank" asp-action="Index">Blood Bank</a>
+                        </li>
+                        <li>
+                            <a asp-controller="Emergency" asp-action="Index">Emergency Resources</a>
+                        </li>
+                        <li>
+                            <a asp-controller="Doctors" asp-action="Index">Doctors</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Right Column 2: Account -->
+                <div class="col-6 col-lg-3">
+                    <div class="mc-footer-col-title">Account</div>
+                    <ul class="mc-footer-links">
+                        @if (isAuthenticated)
+                        {
+                            <li>
+                                <a asp-controller="Account" asp-action="Dashboard">Dashboard</a>
+                            </li>
+                            <li>
+                                <a asp-controller="Account" asp-action="Profile">Profile Settings</a>
+                            </li>
+                            <li>
+                                <a asp-controller="Appointments" asp-action="Index">Appointments</a>
+                            </li>
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li>
+                                    <a asp-controller="Admin" asp-action="Index" style="color: var(--mc-red);">Admin Panel</a>
+                                </li>
+                            }
+                        }
+                        else
+                        {
+                            <li>
+                                <a asp-controller="Account" asp-action="Login">Sign In</a>
+                            </li>
+                            <li>
+                                <a asp-controller="Account" asp-action="Register">Create Account</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Giant Cropped Wordmark at the Bottom Edge (Reference Style) -->
+        <div class="mc-footer-giant-wordmark" aria-hidden="true">
+            MEDICONNECT
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>
