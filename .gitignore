@@ -23,3 +23,14 @@ obj/
 # OS files
 .DS_Store
 Thumbs.db
+
+
+# User secrets and local database files
+appsettings.Development.json
+*.db
+*.sqlite
+*.sqlite3
+
+# Publish output
+publish/
+artifacts/
