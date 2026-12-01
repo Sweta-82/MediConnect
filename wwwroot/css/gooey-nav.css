@@ -1,0 +1,311 @@
+/* ==========================================================================
+   MediConnect GooeyNav & Gooey Button Liquid Particle System
+   Light Editorial Paper Canvas + Hospital Blood Red (#B4271F) Accents
+   ========================================================================== */
+
+.gooey-svg-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.gooey-nav-container {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(17, 20, 19, 0.045);
+    border: 1px solid rgba(17, 20, 19, 0.08);
+    isolation: isolate;
+}
+
+.gooey-nav-container nav.gooey-nav {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+}
+
+.gooey-nav-container nav.gooey-nav ul {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    position: relative;
+}
+
+.gooey-nav-container nav.gooey-nav li {
+    position: relative;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.gooey-nav-container nav.gooey-nav li a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0.48rem 0.95rem;
+    font-family: var(--sans-hero, "Hanken Grotesk", sans-serif);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    color: var(--ink, #111413);
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+.gooey-nav-container nav.gooey-nav li.is-emergency a {
+    color: var(--blood, #B4271F);
+}
+
+.gooey-nav-container nav.gooey-nav li.is-emergency a::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 0 rgba(180, 39, 31, 0.45);
+    animation: beat 2.2s infinite;
+}
+
+.gooey-nav-container nav.gooey-nav li.active a,
+.gooey-nav-container nav.gooey-nav li.is-hovered a {
+    color: #ffffff;
+}
+
+.gooey-nav-container .effect {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    pointer-events: none;
+    display: grid;
+    place-items: center;
+    z-index: 1;
+    transition: left 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                top 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.25s ease;
+}
+
+.gooey-nav-container .effect.filter {
+    filter: url("#gooey-nav-filter");
+    z-index: 1;
+}
+
+.gooey-nav-container .effect.filter::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: var(--blood, #B4271F);
+}
+
+.gooey-nav-container .effect.text {
+    display: none;
+}
+
+.gooey-nav-container .effect.is-visible {
+    opacity: 1;
+}
+
+/* Liquid Burst Particles */
+.gooey-particle,
+.gooey-point {
+    display: block;
+    position: absolute;
+    pointer-events: none;
+    border-radius: 50%;
+}
+
+.gooey-particle {
+    top: calc(50% - 8px);
+    left: calc(50% - 8px);
+    width: 16px;
+    height: 16px;
+    animation: gooeyParticleFly var(--time, 700ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.gooey-point {
+    inset: 0;
+    background: var(--blood, #B4271F);
+    transform: scale(0);
+    animation: gooeyPointPop var(--time, 700ms) ease-out forwards;
+}
+
+@keyframes gooeyParticleFly {
+    0% {
+        transform: rotate(0deg) translate(calc(var(--start-x)), calc(var(--start-y)));
+        opacity: 1;
+    }
+    70% {
+        transform: rotate(calc(var(--rotate) * 0.6)) translate(calc(var(--end-x) * 1.15), calc(var(--end-y) * 1.15));
+        opacity: 0.9;
+    }
+    100% {
+        transform: rotate(var(--rotate)) translate(var(--end-x), var(--end-y));
+        opacity: 0;
+    }
+}
+
+@keyframes gooeyPointPop {
+    0% {
+        transform: scale(0);
+    }
+    30% {
+        transform: scale(calc(var(--scale, 1) * 0.9));
+    }
+    70% {
+        transform: scale(var(--scale, 1));
+    }
+    100% {
+        transform: scale(0);
+    }
+}
+
+/* ==========================================================================
+   Gooey Liquid Morph & Particle Hover on All Buttons (.ed-btn, .pill, .mc-blood-pill-link)
+   ========================================================================== */
+.ed-btn,
+.site-header .pill,
+.mc-blood-pill-link {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                color 0.3s ease,
+                background-color 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.ed-btn::after,
+.site-header .pill::after,
+.mc-blood-pill-link::after {
+    content: "";
+    position: absolute;
+    left: var(--gx, 50%);
+    top: var(--gy, 50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(180, 39, 31, 0.22) 0%, rgba(163, 0, 16, 0.08) 55%, transparent 75%);
+    transform: translate(-50%, -50%) scale(0);
+    pointer-events: none;
+    z-index: -1;
+    transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ed-btn:hover::after,
+.site-header .pill:hover::after,
+.mc-blood-pill-link:hover::after {
+    transform: translate(-50%, -50%) scale(16);
+}
+
+.ed-btn-dark::after,
+.ed-btn-blood::after,
+.ed-btn-burgundy::after {
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.06) 60%, transparent 80%);
+}
+
+.ed-btn:active,
+.site-header .pill:active {
+    transform: scale(0.97);
+}
+
+.gooey-btn-spark {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--blood, #B4271F);
+    pointer-events: none;
+    z-index: 4;
+    transform: translate(-50%, -50%) scale(0);
+    animation: gooeyBtnSpark 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ed-btn-dark .gooey-btn-spark,
+.ed-btn-blood .gooey-btn-spark,
+.ed-btn-burgundy .gooey-btn-spark {
+    background: rgba(255, 255, 255, 0.85);
+}
+
+@keyframes gooeyBtnSpark {
+    0% {
+        transform: translate(-50%, -50%) scale(0.3);
+        opacity: 0.9;
+    }
+    100% {
+        transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.1);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 900px) {
+    .gooey-nav-container {
+        width: 100%;
+        border-radius: 16px;
+        padding: 0;
+        background: transparent;
+        border: none;
+    }
+
+    .gooey-nav-container nav.gooey-nav,
+    .gooey-nav-container nav.gooey-nav ul {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+    }
+
+    .gooey-nav-container nav.gooey-nav li {
+        width: 100%;
+        border-radius: 0;
+    }
+
+    .gooey-nav-container nav.gooey-nav li a {
+        width: 100%;
+        padding: 14px 0;
+        font-size: 0.8rem;
+        border-radius: 0;
+        border-bottom: 1px solid #dcdcd6;
+    }
+
+    .gooey-nav-container nav.gooey-nav li.active a,
+    .gooey-nav-container nav.gooey-nav li.is-hovered a {
+        color: var(--blood, #B4271F);
+    }
+
+    .gooey-nav-container .effect {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gooey-nav-container .effect,
+    .ed-btn::after,
+    .site-header .pill::after,
+    .mc-blood-pill-link::after {
+        transition: none !important;
+    }
+
+    .gooey-particle,
+    .gooey-point,
+    .gooey-btn-spark,
+    .gooey-nav-container nav.gooey-nav li.is-emergency a::before {
+        animation: none !important;
+    }
+}

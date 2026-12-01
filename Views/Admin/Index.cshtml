@@ -8,23 +8,28 @@
     var maxBloodGroupUnits = Model.BloodStockByGroup.Values.Any() ? Math.Max(1, Model.BloodStockByGroup.Values.Max()) : 1;
 }
 
-<!-- Admin Hero Header -->
-<section class="mc-page-hero">
+<!-- Admin Editorial Hero -->
+<section class="ed-page-band ed-band-charcoal">
     <div class="container">
         <div class="row align-items-end g-4">
             <div class="col-lg-8">
-                <div class="mc-eyebrow">Administrative Control Center</div>
-                <h1 class="mc-page-hero-title">Healthcare Resource <em>Control Center.</em></h1>
-                <p class="mc-page-hero-desc">
+                <div class="ed-kicker" style="color: #F2B8B5;">
+                    <span class="ed-kicker-line"></span>
+                    Administrative Control Center
+                </div>
+                <h1 class="ed-section-heading mb-3">
+                    Healthcare Resource <span class="serif-alt" style="color: #F2B8B5;">Control Center.</span>
+                </h1>
+                <p class="ed-body-copy mb-0">
                     Centralized monitoring and management of hospital beds, blood bank inventories, emergency fleets, and consultation approvals.
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
                 <div class="d-flex flex-wrap justify-content-lg-end gap-2">
-                    <a asp-controller="Hospital" asp-action="Create" class="mc-btn mc-btn-primary mc-btn-sm">
+                    <a asp-controller="Hospital" asp-action="Create" class="ed-btn ed-btn-blood ed-btn-sm">
                         + Add Hospital
                     </a>
-                    <a asp-controller="Doctors" asp-action="Create" class="mc-btn mc-btn-outline mc-btn-sm">
+                    <a asp-controller="Doctors" asp-action="Create" class="ed-btn ed-btn-ivory-outline ed-btn-sm">
                         + Add Doctor
                     </a>
                 </div>
@@ -44,53 +49,83 @@
             </div>
         }
 
-        <!-- 6-Metric Platform KPI Overview -->
-        <div class="row g-3 mb-5 js-stagger-group">
-            <div class="col-6 col-md-4 col-lg-2 js-stagger-item">
-                <div class="mc-surface p-3 h-100">
-                    <div class="mc-kpi-label">Hospitals</div>
-                    <div class="mc-kpi-value js-counter" data-target="@Model.TotalHospitals">@Model.TotalHospitals</div>
-                    <div class="mc-kpi-sub">Registered facilities</div>
+        <!-- Split Workspace: Sidebar Quick Navigation + Primary 4-KPI Strip + Secondary Fleet Strip -->
+        <div class="row g-4 align-items-start mb-5">
+            <div class="col-lg-3">
+                <div class="ed-sidebar-nav">
+                    <div class="ed-kicker mb-3"><span class="ed-kicker-line"></span>Quick Actions</div>
+                    <a asp-controller="Hospital" asp-action="Create" class="ed-sidebar-link">
+                        <span>Add Hospital</span>
+                        <span>+</span>
+                    </a>
+                    <a asp-controller="Doctors" asp-action="Create" class="ed-sidebar-link">
+                        <span>Add Specialist</span>
+                        <span>+</span>
+                    </a>
+                    <a asp-controller="Hospital" asp-action="Index" class="ed-sidebar-link">
+                        <span>Hospital Directory</span>
+                        <span>&rarr;</span>
+                    </a>
+                    <a asp-controller="BloodBank" asp-action="Index" class="ed-sidebar-link">
+                        <span>Blood Network</span>
+                        <span>&rarr;</span>
+                    </a>
+                    <a asp-controller="Emergency" asp-action="Index" class="ed-sidebar-link">
+                        <span>Emergency Desk</span>
+                        <span>&rarr;</span>
+                    </a>
                 </div>
             </div>
 
-            <div class="col-6 col-md-4 col-lg-2 js-stagger-item">
-                <div class="mc-surface p-3 h-100">
-                    <div class="mc-kpi-label">Users</div>
-                    <div class="mc-kpi-value js-counter" data-target="@Model.TotalUsers">@Model.TotalUsers</div>
-                    <div class="mc-kpi-sub">Registered accounts</div>
-                </div>
-            </div>
+            <div class="col-lg-9">
+                <div class="ed-kpi-row mb-3 js-stagger-group">
+                    <div class="ed-kpi-box js-stagger-item">
+                        <div class="ed-kpi-title">Hospitals</div>
+                        <div class="ed-kpi-num js-counter" data-target="@Model.TotalHospitals">@Model.TotalHospitals</div>
+                        <div class="small text-muted">Registered facilities</div>
+                    </div>
 
-            <div class="col-6 col-md-4 col-lg-2 js-stagger-item">
-                <div class="mc-surface p-3 h-100">
-                    <div class="mc-kpi-label">Available Beds</div>
-                    <div class="mc-kpi-value js-counter" data-target="@Model.TotalAvailableBeds">@Model.TotalAvailableBeds</div>
-                    <div class="mc-kpi-sub">of @Model.TotalBeds total</div>
-                </div>
-            </div>
+                    <div class="ed-kpi-box js-stagger-item">
+                        <div class="ed-kpi-title">Users</div>
+                        <div class="ed-kpi-num js-counter" data-target="@Model.TotalUsers">@Model.TotalUsers</div>
+                        <div class="small text-muted">Registered accounts</div>
+                    </div>
 
-            <div class="col-6 col-md-4 col-lg-2 js-stagger-item">
-                <div class="mc-surface p-3 h-100">
-                    <div class="mc-kpi-label">ICU Beds Ready</div>
-                    <div class="mc-kpi-value js-counter" data-target="@Model.TotalICUAvailableBeds">@Model.TotalICUAvailableBeds</div>
-                    <div class="mc-kpi-sub">Critical care vacant</div>
-                </div>
-            </div>
+                    <div class="ed-kpi-box js-stagger-item">
+                        <div class="ed-kpi-title">Available Beds</div>
+                        <div class="ed-kpi-num js-counter" data-target="@Model.TotalAvailableBeds">@Model.TotalAvailableBeds</div>
+                        <div class="small text-muted">of @Model.TotalBeds total</div>
+                    </div>
 
-            <div class="col-6 col-md-4 col-lg-2 js-stagger-item">
-                <div class="mc-surface p-3 h-100">
-                    <div class="mc-kpi-label">Blood Units</div>
-                    <div class="mc-kpi-value js-counter" data-target="@Model.TotalBloodUnits">@Model.TotalBloodUnits</div>
-                    <div class="mc-kpi-sub">Across 8 groups</div>
+                    <div class="ed-kpi-box js-stagger-item">
+                        <div class="ed-kpi-title">ICU Beds Ready</div>
+                        <div class="ed-kpi-num js-counter" data-target="@Model.TotalICUAvailableBeds">@Model.TotalICUAvailableBeds</div>
+                        <div class="small text-muted">Critical care vacant</div>
+                    </div>
                 </div>
-            </div>
 
-            <div class="col-6 col-md-4 col-lg-2 js-stagger-item">
-                <div class="mc-surface p-3 h-100">
-                    <div class="mc-kpi-label">Ambulances</div>
-                    <div class="mc-kpi-value js-counter" data-target="@Model.AvailableAmbulances">@Model.AvailableAmbulances</div>
-                    <div class="mc-kpi-sub">of @Model.TotalAmbulances fleet</div>
+                <div class="ed-panel-sand d-flex flex-wrap justify-content-between align-items-center gap-4">
+                    <div>
+                        <span class="ed-kicker mb-1"><span class="ed-kicker-line"></span>Blood Units Across 8 Groups</span>
+                        <div class="font-instrument fs-1 lh-1">
+                            <span class="js-counter" data-target="@Model.TotalBloodUnits">@Model.TotalBloodUnits</span>
+                            <span class="font-dm fs-6 text-muted ms-1">units total</span>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="ed-kicker mb-1"><span class="ed-kicker-line"></span>Ambulance Fleet Ready</span>
+                        <div class="font-instrument fs-1 lh-1">
+                            <span class="js-counter" data-target="@Model.AvailableAmbulances">@Model.AvailableAmbulances</span>
+                            <span class="font-dm fs-6 text-muted ms-1">of @Model.TotalAmbulances fleet</span>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="ed-kicker mb-1"><span class="ed-kicker-line"></span>Oxygen Cylinders</span>
+                        <div class="font-instrument fs-1 lh-1">
+                            <span class="js-counter" data-target="@Model.AvailableOxygenCylinders">@Model.AvailableOxygenCylinders</span>
+                            <span class="font-dm fs-6 text-muted ms-1">of @Model.TotalOxygenCylinders cylinders</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -100,14 +135,14 @@
 
             <!-- Bed & Emergency Utilization Summary -->
             <div class="col-lg-6">
-                <div class="mc-surface mc-surface-padded h-100">
+                <div class="ed-panel h-100">
                     <div class="d-flex justify-content-between align-items-start mb-4">
                         <div>
-                            <div class="mc-eyebrow">Ward &amp; Fleet Overview</div>
-                            <h2 class="font-serif h3 mb-0">Hospital Bed &amp; Emergency Capacity</h2>
+                            <div class="ed-kicker mb-1"><span class="ed-kicker-line"></span>Ward &amp; Fleet Overview</div>
+                            <h2 class="font-playfair h3 mb-0">Hospital Bed &amp; Emergency Capacity</h2>
                         </div>
-                        <a asp-controller="Hospital" asp-action="Index" class="mc-editorial-link small">
-                            Directory <span class="mc-arrow">&rarr;</span>
+                        <a asp-controller="Hospital" asp-action="Index" class="ed-link small">
+                            Directory <span class="ed-arrow" aria-hidden="true">&rarr;</span>
                         </a>
                     </div>
 
@@ -117,8 +152,8 @@
                             <span>Overall Available Beds</span>
                             <strong>@Model.TotalAvailableBeds / @Model.TotalBeds (@bedPercent%)</strong>
                         </div>
-                        <div class="mc-progress-track">
-                            <div class="mc-progress-fill" style="width: @bedPercent%"></div>
+                        <div class="ed-progress-track">
+                            <div class="ed-progress-fill" style="width: @bedPercent%; background-color: var(--color-sage);"></div>
                         </div>
                         <div class="small text-muted mt-1">Occupied Beds: @Model.TotalOccupiedBeds</div>
                     </div>
@@ -126,23 +161,23 @@
                     <!-- 3 Ward Boxes -->
                     <div class="row g-3 mb-4">
                         <div class="col-4">
-                            <div class="p-3 border rounded text-center" style="background-color: var(--color-ivory);">
+                            <div class="p-3 border text-center" style="background-color: var(--color-ivory);">
                                 <div class="small text-muted">General</div>
-                                <div class="font-serif fs-3 text-navy">@Model.TotalGeneralAvailableBeds</div>
+                                <div class="font-instrument fs-2 lh-1 my-1">@Model.TotalGeneralAvailableBeds</div>
                                 <div class="small text-muted">Available</div>
                             </div>
                         </div>
                         <div class="col-4">
-                            <div class="p-3 border rounded text-center" style="background-color: var(--color-ivory);">
+                            <div class="p-3 border text-center" style="background-color: var(--color-ivory);">
                                 <div class="small text-muted">ICU</div>
-                                <div class="font-serif fs-3 text-navy">@Model.TotalICUAvailableBeds</div>
+                                <div class="font-instrument fs-2 lh-1 my-1">@Model.TotalICUAvailableBeds</div>
                                 <div class="small text-muted">Available</div>
                             </div>
                         </div>
                         <div class="col-4">
-                            <div class="p-3 border rounded text-center" style="background-color: var(--color-ivory);">
+                            <div class="p-3 border text-center" style="background-color: var(--color-ivory);">
                                 <div class="small text-muted">Emergency</div>
-                                <div class="font-serif fs-3 text-navy">@Model.TotalEmergencyAvailableBeds</div>
+                                <div class="font-instrument fs-2 lh-1 my-1">@Model.TotalEmergencyAvailableBeds</div>
                                 <div class="small text-muted">Available</div>
                             </div>
                         </div>
@@ -154,16 +189,16 @@
                             <span>Ambulance Fleet Ready</span>
                             <strong>@Model.AvailableAmbulances / @Model.TotalAmbulances (@ambulancePercent%)</strong>
                         </div>
-                        <div class="mc-progress-track mb-3">
-                            <div class="mc-progress-fill" style="width: @ambulancePercent%; background-color: var(--color-earth);"></div>
+                        <div class="ed-progress-track mb-3">
+                            <div class="ed-progress-fill" style="width: @ambulancePercent%; background-color: var(--color-clay);"></div>
                         </div>
 
                         <div class="d-flex justify-content-between small mb-1">
                             <span>Oxygen Cylinders Ready</span>
                             <strong>@Model.AvailableOxygenCylinders / @Model.TotalOxygenCylinders (@oxygenPercent%)</strong>
                         </div>
-                        <div class="mc-progress-track">
-                            <div class="mc-progress-fill" style="width: @oxygenPercent%"></div>
+                        <div class="ed-progress-track">
+                            <div class="ed-progress-fill" style="width: @oxygenPercent%; background-color: var(--color-dusty-blue);"></div>
                         </div>
                     </div>
                 </div>
@@ -171,30 +206,30 @@
 
             <!-- Blood Stock Distribution Chart & Grid -->
             <div class="col-lg-6">
-                <div class="mc-surface mc-surface-padded h-100 d-flex flex-column justify-content-between">
+                <div class="ed-panel h-100 d-flex flex-column justify-content-between">
                     <div>
                         <div class="d-flex justify-content-between align-items-start mb-4">
                             <div>
-                                <div class="mc-eyebrow">Blood Bank Analytics</div>
-                                <h2 class="font-serif h3 mb-0">Stock Distribution Across 8 Groups</h2>
+                                <div class="ed-kicker mb-1"><span class="ed-kicker-line"></span>Blood Bank Analytics</div>
+                                <h2 class="font-playfair h3 mb-0">Stock Distribution Across 8 Groups</h2>
                             </div>
-                            <a asp-controller="BloodBank" asp-action="Index" class="mc-editorial-link small">
-                                Search Stock <span class="mc-arrow">&rarr;</span>
+                            <a asp-controller="BloodBank" asp-action="Index" class="ed-link small">
+                                Search Stock <span class="ed-arrow" aria-hidden="true">&rarr;</span>
                             </a>
                         </div>
 
-                        <!-- Clean Editorial Bar Chart -->
+                        <!-- Editorial Bar Chart -->
                         <div class="mb-4">
                             @foreach (var bg in MediConnect.Models.BloodStock.ValidBloodGroups)
                             {
                                 var units = Model.BloodStockByGroup.TryGetValue(bg, out int u) ? u : 0;
                                 var barPct = Math.Clamp(Math.Round((units * 100.0) / maxBloodGroupUnits), 0, 100);
-                                var statusColor = units == 0 ? "var(--status-unavailable)" : units <= 5 ? "var(--status-limited)" : "var(--color-forest)";
+                                var statusColor = units == 0 ? "var(--status-unavailable)" : units <= 5 ? "var(--status-limited)" : "var(--color-burgundy)";
 
                                 <div class="d-flex align-items-center gap-3 mb-2">
-                                    <span class="font-serif fw-semibold text-navy" style="width: 36px;">@bg</span>
-                                    <div class="mc-progress-track flex-grow-1">
-                                        <div class="mc-progress-fill" style="width: @barPct%; background-color: @statusColor;"></div>
+                                    <span class="font-cormorant fw-semibold fs-5" style="width: 40px;">@bg</span>
+                                    <div class="ed-progress-track flex-grow-1">
+                                        <div class="ed-progress-fill" style="width: @barPct%; background-color: @statusColor;"></div>
                                     </div>
                                     <span class="small fw-semibold text-end" style="width: 68px;">@units units</span>
                                 </div>
@@ -202,7 +237,7 @@
                         </div>
                     </div>
 
-                    <div class="p-3 border rounded d-flex flex-wrap justify-content-around text-center small" style="background-color: var(--color-ivory);">
+                    <div class="p-3 border d-flex flex-wrap justify-content-around text-center small" style="background-color: var(--color-ivory);">
                         <div>
                             <span class="text-muted">Total Units:</span>
                             <strong class="ms-1">@Model.TotalBloodUnits</strong>
@@ -222,20 +257,20 @@
         </div>
 
         <!-- Hospital Administration Table -->
-        <div class="mc-table-wrap mb-5">
+        <div class="ed-table-wrap mb-5">
             <div class="p-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <div>
-                    <div class="mc-eyebrow mb-1">Facility Operations</div>
-                    <h2 class="font-serif h3 mb-0">Hospital Resource Administration</h2>
+                    <div class="ed-kicker mb-1"><span class="ed-kicker-line"></span>Facility Operations</div>
+                    <h2 class="font-playfair h3 mb-0">Hospital Resource Administration</h2>
                 </div>
-                <a asp-controller="Hospital" asp-action="Create" class="mc-btn mc-btn-primary mc-btn-sm">
+                <a asp-controller="Hospital" asp-action="Create" class="ed-btn ed-btn-dark ed-btn-sm">
                     + Add Hospital
                 </a>
             </div>
 
             @if (Model.Hospitals.Any())
             {
-                <table class="mc-table mc-table-responsive">
+                <table class="ed-table mc-table-responsive">
                     <thead>
                         <tr>
                             <th>Hospital &amp; City</th>
@@ -260,8 +295,8 @@
                                 </td>
 
                                 <td data-label="Beds">
-                                    <span class="mc-status-badge @(h.AvailableBeds > 0 ? "mc-status-available" : h.TotalBeds == 0 ? "mc-status-neutral" : "mc-status-unavailable")">
-                                        <span class="mc-status-dot"></span>
+                                    <span class="ed-status @(h.AvailableBeds > 0 ? "ed-status-available" : h.TotalBeds == 0 ? "ed-status-neutral" : "ed-status-unavailable")">
+                                        <span class="ed-status-dot"></span>
                                         @h.AvailableBeds / @h.TotalBeds
                                     </span>
                                 </td>
@@ -282,13 +317,13 @@
 
                                 <td data-label="Actions" class="text-end">
                                     <div class="d-inline-flex flex-wrap gap-1 justify-content-end">
-                                        <a asp-controller="Hospital" asp-action="Edit" asp-route-id="@h.Id" class="mc-btn mc-btn-outline mc-btn-sm">
+                                        <a asp-controller="Hospital" asp-action="Edit" asp-route-id="@h.Id" class="ed-btn ed-btn-outline ed-btn-sm">
                                             Beds
                                         </a>
-                                        <a asp-controller="BloodBank" asp-action="ManageStock" asp-route-hospitalId="@h.Id" class="mc-btn mc-btn-outline mc-btn-sm">
+                                        <a asp-controller="BloodBank" asp-action="ManageStock" asp-route-hospitalId="@h.Id" class="ed-btn ed-btn-outline ed-btn-sm">
                                             Blood
                                         </a>
-                                        <a asp-controller="Emergency" asp-action="Manage" asp-route-hospitalId="@h.Id" class="mc-btn mc-btn-outline mc-btn-sm">
+                                        <a asp-controller="Emergency" asp-action="Manage" asp-route-hospitalId="@h.Id" class="ed-btn ed-btn-outline ed-btn-sm">
                                             Emergency
                                         </a>
                                         <a asp-controller="Hospital" asp-action="Delete" asp-route-id="@h.Id" class="btn btn-outline-danger btn-sm">
@@ -303,10 +338,10 @@
             }
             else
             {
-                <div class="mc-empty border-0">
-                    <h3 class="mc-empty-title">No Hospitals Registered</h3>
-                    <p class="mc-empty-text">Add a hospital facility to begin managing beds, blood stock, and emergency fleets.</p>
-                    <a asp-controller="Hospital" asp-action="Create" class="mc-btn mc-btn-primary mc-btn-sm">
+                <div class="ed-empty border-0">
+                    <h3 class="ed-empty-title">No Hospitals Registered</h3>
+                    <p class="small text-muted mb-3">Add a hospital facility to begin managing beds, blood stock, and emergency fleets.</p>
+                    <a asp-controller="Hospital" asp-action="Create" class="ed-btn ed-btn-dark ed-btn-sm">
                         Add First Hospital
                     </a>
                 </div>
@@ -314,21 +349,21 @@
         </div>
 
         <!-- Appointment Management Table -->
-        <div class="mc-table-wrap">
+        <div class="ed-table-wrap">
             <div class="p-4 border-bottom">
-                <div class="mc-eyebrow mb-1">Consultations</div>
-                <h2 class="font-serif h3 mb-0">Recent Appointment Requests</h2>
+                <div class="ed-kicker mb-1"><span class="ed-kicker-line"></span>Consultations</div>
+                <h2 class="font-playfair h3 mb-0">Recent Appointment Requests</h2>
             </div>
 
             @if (!Model.RecentAppointments.Any())
             {
-                <div class="mc-empty border-0">
-                    <div class="mc-empty-text mb-0">No appointment requests recorded yet.</div>
+                <div class="ed-empty border-0">
+                    <div class="small text-muted mb-0">No appointment requests recorded yet.</div>
                 </div>
             }
             else
             {
-                <table class="mc-table mc-table-responsive">
+                <table class="ed-table mc-table-responsive">
                     <thead>
                         <tr>
                             <th>Patient ID</th>
@@ -343,10 +378,10 @@
                         @foreach (var appt in Model.RecentAppointments)
                         {
                             var statusClass = appt.Status == "Approved"
-                                ? "mc-status-available"
+                                ? "ed-status-available"
                                 : appt.Status == "Rejected"
-                                    ? "mc-status-unavailable"
-                                    : "mc-status-limited";
+                                    ? "ed-status-unavailable"
+                                    : "ed-status-limited";
 
                             <tr>
                                 <td data-label="Patient ID">#@appt.UserId</td>
@@ -354,8 +389,8 @@
                                 <td data-label="Specialization">@appt.Doctor?.Specialization</td>
                                 <td data-label="Date & Time">@appt.AppointmentDate.ToString("dd MMM yyyy, hh:mm tt")</td>
                                 <td data-label="Status">
-                                    <span class="mc-status-badge @statusClass">
-                                        <span class="mc-status-dot"></span>
+                                    <span class="ed-status @statusClass">
+                                        <span class="ed-status-dot"></span>
                                         @appt.Status
                                     </span>
                                 </td>
@@ -365,7 +400,7 @@
                                         <div class="d-inline-flex gap-2">
                                             <form asp-action="Approve" asp-route-id="@appt.Id" method="post">
                                                 @Html.AntiForgeryToken()
-                                                <button type="submit" class="mc-btn mc-btn-primary mc-btn-sm">Approve</button>
+                                                <button type="submit" class="ed-btn ed-btn-dark ed-btn-sm">Approve</button>
                                             </form>
                                             <form asp-action="Reject" asp-route-id="@appt.Id" method="post">
                                                 @Html.AntiForgeryToken()

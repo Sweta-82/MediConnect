@@ -1,0 +1,100 @@
+@{
+    var controllerName = ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty;
+    var actionName = ViewContext.RouteData.Values["action"]?.ToString() ?? string.Empty;
+    var isHomeHero = string.Equals(controllerName, "Home", StringComparison.OrdinalIgnoreCase)
+                     && string.Equals(actionName, "Index", StringComparison.OrdinalIgnoreCase);
+
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+    var displayName = User.Identity?.Name ?? string.Empty;
+    var initial = string.IsNullOrWhiteSpace(displayName)
+        ? "U"
+        : displayName.Trim()[0].ToString().ToUpperInvariant();
+
+    var navItems = new List<NavItem>
+    {
+        new("Home", "/"),
+        new("Hospitals", "/Hospital"),
+        new("Blood bank", "/BloodBank"),
+        new("Emergency", "/Emergency", IsEmergency: true),
+        new("Doctors", "/Doctors")
+    };
+
+    if (isAuthenticated)
+    {
+        navItems.Add(new NavItem("Appointments", "/Appointments"));
+        if (User.IsInRole("Admin"))
+        {
+            navItems.Add(new NavItem("Admin", "/Admin"));
+        }
+    }
+    else
+    {
+        navItems.Add(new NavItem("Login", "/Account/Login"));
+    }
+}
+
+<header class="site-header @(isHomeHero ? "site-header--hero" : "site-header--inner")" id="mcHeader">
+    <a class="wordmark" asp-controller="Home" asp-action="Index" aria-label="MediConnect Home">
+        <img src="~/images/brand/mediconnect-logo.png" alt="MediConnect" class="ed-brand-logo" />
+    </a>
+
+    <div class="nav" id="nav">
+        @await Component.InvokeAsync("GooeyNav", new { items = navItems })
+
+        @if (isAuthenticated)
+        {
+            <div class="dropdown d-inline-block">
+                <button class="pill dropdown-toggle"
+                        type="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                        style="background: transparent; cursor: pointer;">
+                    @initial &middot; @displayName
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end mc-dropdown-menu">
+                    <li><a class="dropdown-item" asp-controller="Account" asp-action="Dashboard">Dashboard</a></li>
+                    <li><a class="dropdown-item" asp-controller="Account" asp-action="Profile">Profile &amp; Security</a></li>
+                    <li><a class="dropdown-item" asp-controller="Appointments" asp-action="Index">My Appointments</a></li>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li><hr class="dropdown-divider" /></li>
+                        <li>
+                            <a class="dropdown-item fw-semibold"
+                               asp-controller="Admin"
+                               asp-action="Index"
+                               style="color: var(--color-blood);">
+                                Admin Control Center
+                            </a>
+                        </li>
+                    }
+                    <li><hr class="dropdown-divider" /></li>
+                    <li>
+                        <form asp-controller="Account" asp-action="Logout" method="post">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="dropdown-item text-danger">Sign Out</button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        }
+        else
+        {
+            <a class="pill" asp-controller="Hospital" asp-action="Index">Find a hospital</a>
+        }
+    </div>
+
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+
+<script>
+    (function () {
+        var nav = document.getElementById('nav');
+        var toggle = document.getElementById('navToggle');
+        if (!nav || !toggle) return;
+        toggle.addEventListener('click', function () {
+            var open = nav.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', open);
+            toggle.textContent = open ? 'Close' : 'Menu';
+        });
+    })();
+</script>

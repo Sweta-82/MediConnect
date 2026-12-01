@@ -5,7 +5,7 @@
     var res = Model.EmergencyResource ?? new MediConnect.Models.EmergencyResource();
 }
 
-<section class="mc-page-hero">
+<section class="ed-page-band ed-band-charcoal">
     <div class="container">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -15,9 +15,9 @@
                 <li class="breadcrumb-item active" aria-current="page">Manage</li>
             </ol>
         </nav>
-        <div class="mc-eyebrow">Emergency Administration</div>
-        <h1 class="mc-page-hero-title">Update <em>emergency resources.</em></h1>
-        <p class="mc-page-hero-desc">
+        <div class="ed-kicker" style="color: var(--color-clay);"><span class="ed-kicker-line"></span>Emergency Administration</div>
+        <h1 class="ed-section-heading mb-2">Update <span class="serif-alt" style="color: var(--color-clay);">emergency resources.</span></h1>
+        <p class="ed-body-copy mb-0">
             Manage ambulance fleet numbers, oxygen cylinder reserves, and emergency contact lines for <strong>@Model.HospitalName</strong>.
         </p>
     </div>
@@ -27,40 +27,41 @@
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-lg-8">
-                <div class="mc-surface mc-surface-padded">
+                <div class="ed-panel">
                     <form asp-action="Update" asp-route-hospitalId="@Model.Id" method="post">
                         @Html.AntiForgeryToken()
 
                         <div asp-validation-summary="All" class="alert alert-danger mb-4"></div>
 
-                        <div class="mc-eyebrow">1. Ambulance Fleet</div>
+                        <div class="ed-kicker" style="color: var(--color-clay);"><span class="ed-kicker-line"></span>1. Ambulance Fleet</div>
                         <div class="row g-3 mb-4">
                             <div class="col-md-6">
-                                <label class="form-label">Total Ambulances</label>
-                                <input type="number" name="resource.TotalAmbulances" class="form-control" value="@res.TotalAmbulances" min="0" max="500" required />
+                                <label class="form-label" for="ambTotal">Total Ambulances</label>
+                                <input id="ambTotal" type="number" name="resource.TotalAmbulances" class="form-control" value="@res.TotalAmbulances" min="0" max="500" required />
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label">Available Ambulances</label>
-                                <input type="number" name="resource.AvailableAmbulances" class="form-control" value="@res.AvailableAmbulances" min="0" max="500" required />
+                                <label class="form-label" for="ambAvail">Available Ambulances</label>
+                                <input id="ambAvail" type="number" name="resource.AvailableAmbulances" class="form-control" value="@res.AvailableAmbulances" min="0" max="500" required />
                             </div>
                         </div>
 
-                        <div class="mc-eyebrow">2. Oxygen Supply</div>
+                        <div class="ed-kicker" style="color: var(--color-clay);"><span class="ed-kicker-line"></span>2. Oxygen Supply</div>
                         <div class="row g-3 mb-4">
                             <div class="col-md-6">
-                                <label class="form-label">Total Oxygen Cylinders</label>
-                                <input type="number" name="resource.OxygenCylindersTotal" class="form-control" value="@res.OxygenCylindersTotal" min="0" max="5000" required />
+                                <label class="form-label" for="o2Total">Total Oxygen Cylinders</label>
+                                <input id="o2Total" type="number" name="resource.OxygenCylindersTotal" class="form-control" value="@res.OxygenCylindersTotal" min="0" max="5000" required />
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label">Available Oxygen Cylinders</label>
-                                <input type="number" name="resource.OxygenCylindersAvailable" class="form-control" value="@res.OxygenCylindersAvailable" min="0" max="5000" required />
+                                <label class="form-label" for="o2Avail">Available Oxygen Cylinders</label>
+                                <input id="o2Avail" type="number" name="resource.OxygenCylindersAvailable" class="form-control" value="@res.OxygenCylindersAvailable" min="0" max="5000" required />
                             </div>
                         </div>
 
-                        <div class="mc-eyebrow">3. Contact &amp; Hours</div>
+                        <div class="ed-kicker" style="color: var(--color-clay);"><span class="ed-kicker-line"></span>3. Contact &amp; Hours</div>
                         <div class="mb-3">
-                            <label class="form-label">Emergency Hotline</label>
-                            <input type="text"
+                            <label class="form-label" for="emgHotline">Emergency Hotline</label>
+                            <input id="emgHotline"
+                                   type="text"
                                    name="resource.EmergencyHotline"
                                    class="form-control"
                                    value="@(string.IsNullOrWhiteSpace(res.EmergencyHotline) ? Model.ContactNumber : res.EmergencyHotline)"
@@ -80,8 +81,8 @@
                         </div>
 
                         <div class="d-flex flex-wrap gap-3">
-                            <button type="submit" class="mc-btn mc-btn-primary">Save Resource Updates</button>
-                            <a asp-controller="Hospital" asp-action="Details" asp-route-id="@Model.Id" class="mc-btn mc-btn-outline">Cancel</a>
+                            <button type="submit" class="ed-btn ed-btn-dark">Save Resource Updates</button>
+                            <a asp-controller="Hospital" asp-action="Details" asp-route-id="@Model.Id" class="ed-btn ed-btn-outline">Cancel</a>
                         </div>
                     </form>
                 </div>

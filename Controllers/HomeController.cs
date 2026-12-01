@@ -40,14 +40,54 @@ namespace MediConnect.Controllers
                 .OrderBy(c => c)
                 .ToList();
 
-            ViewBag.TotalBloodUnits = await _context.BloodStocks.SumAsync(b => b.AvailableUnits);
-            ViewBag.AvailableAmbulances = await _context.EmergencyResources.SumAsync(e => e.AvailableAmbulances);
+            // Blood bank totals per group (real database counts across all 8 groups)
+            var bloodTotals = await _context.BloodStocks
+                .AsNoTracking()
+                .GroupBy(b => b.BloodGroup)
+                .Select(g => new { Group = g.Key, Units = g.Sum(x => x.AvailableUnits) })
+                .ToListAsync();
 
+            var bloodMap = BloodStock.ValidBloodGroups.ToDictionary(g => g, _ => 0);
+            foreach (var item in bloodTotals)
+            {
+                if (bloodMap.ContainsKey(item.Group))
+                {
+                    bloodMap[item.Group] = item.Units;
+                }
+            }
+
+            ViewBag.BloodStockByGroup = bloodMap;
+            ViewBag.TotalBloodUnits = bloodMap.Values.Sum();
+
+            // Emergency resource fleet & oxygen totals
+            var emergencySummary = await _context.EmergencyResources
+                .AsNoTracking()
+                .Select(e => new
+                {
+                    e.AvailableAmbulances,
+                    e.TotalAmbulances,
+                    e.OxygenCylindersAvailable,
+                    e.OxygenCylindersTotal
+                })
+                .ToListAsync();
+
+            ViewBag.AvailableAmbulances = emergencySummary.Sum(e => e.AvailableAmbulances);
+            ViewBag.TotalAmbulances = emergencySummary.Sum(e => e.TotalAmbulances);
+            ViewBag.AvailableOxygen = emergencySummary.Sum(e => e.OxygenCylindersAvailable);
+            ViewBag.TotalOxygen = emergencySummary.Sum(e => e.OxygenCylindersTotal);
+
+            // Featured hospitals & doctors directly from database
             var topHospitals = await _context.Hospitals
                 .Include(h => h.EmergencyResource)
                 .OrderByDescending(h => h.AvailableBeds)
-                .Take(6)
+                .Take(4)
                 .AsNoTracking()
+                .ToListAsync();
+
+            ViewBag.FeaturedDoctors = await _context.Doctors
+                .AsNoTracking()
+                .OrderBy(d => d.Id)
+                .Take(4)
                 .ToListAsync();
 
             return View(topHospitals);

@@ -4,17 +4,17 @@
     ViewData["Title"] = $"Delete {Model.HospitalName}";
 }
 
-<section class="mc-page-hero">
+<section class="ed-page-band ed-band-sand">
     <div class="container">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
                 <li class="breadcrumb-item"><a asp-controller="Hospital" asp-action="Index">Hospitals</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Remove Facility</li>
+                <li class="breadcrumb-item active" aria-current="page">Delete</li>
             </ol>
         </nav>
-        <div class="mc-eyebrow">Confirm Removal</div>
-        <h1 class="mc-page-hero-title">Remove <em>@Model.HospitalName?</em></h1>
+        <div class="ed-kicker"><span class="ed-kicker-line"></span>Confirm Removal</div>
+        <h1 class="ed-section-heading mb-0">Remove <span class="serif-alt">@Model.HospitalName?</span></h1>
     </div>
 </section>
 
@@ -22,30 +22,23 @@
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-md-8 col-lg-6">
-                <div class="mc-surface mc-surface-padded">
-                    <div class="p-3 border rounded mb-4" style="background-color: var(--color-ivory);">
-                        <div class="font-serif fs-4 text-navy mb-1">@Model.HospitalName</div>
+                <div class="ed-panel">
+                    <div class="ed-panel-sand mb-4">
+                        <div class="font-playfair h4 mb-1">@Model.HospitalName</div>
                         <div class="small text-muted mb-2">@Model.Address, @Model.City</div>
-                        <div class="small">
-                            Total Beds: <strong>@Model.TotalBeds</strong> &bull; Available: <strong>@Model.AvailableBeds</strong>
-                        </div>
+                        <div class="small">Total Beds: <strong>@Model.TotalBeds</strong> &bull; Available: <strong>@Model.AvailableBeds</strong></div>
                     </div>
 
                     <div class="alert alert-warning small mb-4">
-                        Deleting this facility permanently removes its ward counts, blood stock inventories, and emergency resource records.
+                        Deleting this facility removes all associated ward counts, blood stock entries, and emergency fleet records permanently.
                     </div>
 
                     <form asp-action="Delete" method="post">
                         @Html.AntiForgeryToken()
                         <input type="hidden" asp-for="Id" />
-
                         <div class="d-flex flex-wrap gap-3">
-                            <button type="submit" class="btn btn-outline-danger flex-grow-1 py-2">
-                                Confirm Permanent Deletion
-                            </button>
-                            <a asp-action="Index" class="mc-btn mc-btn-outline flex-grow-1">
-                                Cancel
-                            </a>
+                            <button type="submit" class="btn btn-outline-danger flex-grow-1 py-2">Confirm Deletion</button>
+                            <a asp-action="Index" class="ed-btn ed-btn-outline flex-grow-1">Cancel</a>
                         </div>
                     </form>
                 </div>

@@ -1,0 +1,19 @@
+@model MediConnect.ViewComponents.GooeyNavViewModel
+
+<div class="gooey-nav-container" data-initial-active="@Model.ActiveIndex">
+    <nav class="gooey-nav" aria-label="Primary Navigation">
+        <ul>
+            @for (var i = 0; i < Model.Items.Count; i++)
+            {
+                var item = Model.Items[i];
+                var isActive = i == Model.ActiveIndex;
+                <li class="@(isActive ? "active" : string.Empty) @(item.IsEmergency ? "is-emergency" : string.Empty)">
+                    <a href="@item.Href" data-index="@i">@item.Label</a>
+                </li>
+            }
+        </ul>
+    </nav>
+
+    <span class="effect filter" aria-hidden="true"></span>
+    <span class="effect text" aria-hidden="true"></span>
+</div>

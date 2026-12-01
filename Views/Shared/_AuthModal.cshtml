@@ -1,0 +1,152 @@
+<!-- Blue Editorial Auth Modal (Login & Create Account) -->
+<div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 490px;">
+        <div class="modal-content ed-auth-modal-content">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <div class="ed-kicker mb-1" style="color: #FFD6D2;">
+                        <span class="ed-kicker-line"></span>
+                        MediConnect Portal
+                    </div>
+                    <h2 class="font-playfair h2 text-white mb-0" id="authModalTitle">
+                        Welcome <span class="font-cormorant fst-italic" style="color: #FFD6D2;">back.</span>
+                    </h2>
+                </div>
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+            </div>
+
+            <!-- Mode Switcher -->
+            <div class="ed-auth-tabs mb-4" role="tablist" aria-label="Authentication mode">
+                <button type="button"
+                        class="ed-auth-tab is-active"
+                        id="authTabLogin"
+                        onclick="mcSwitchAuthTab('login')"
+                        role="tab"
+                        aria-selected="true">
+                    Login
+                </button>
+                <button type="button"
+                        class="ed-auth-tab"
+                        id="authTabRegister"
+                        onclick="mcSwitchAuthTab('register')"
+                        role="tab"
+                        aria-selected="false">
+                    Create Account
+                </button>
+            </div>
+
+            <!-- Login Pane -->
+            <div id="authPaneLogin">
+                <form asp-controller="Account" asp-action="Login" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-3">
+                        <label class="form-label ed-auth-label" for="modalLoginEmail">Email Address</label>
+                        <input type="email"
+                               id="modalLoginEmail"
+                               name="email"
+                               class="form-control"
+                               placeholder="name@example.com"
+                               required />
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label ed-auth-label" for="modalLoginPassword">Password</label>
+                        <div class="input-group">
+                            <input type="password"
+                                   id="modalLoginPassword"
+                                   name="password"
+                                   class="form-control"
+                                   placeholder="Enter your password"
+                                   required />
+                            <button type="button"
+                                    class="ed-btn ed-btn-ivory-outline ed-btn-sm rounded-0 rounded-end"
+                                    onclick="mcTogglePassword('modalLoginPassword', this)"
+                                    aria-label="Toggle password visibility">
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="ed-btn ed-btn-blood w-100 mb-3">
+                        Sign In
+                    </button>
+
+                    <div class="text-center pt-3 border-top border-light border-opacity-25 small text-white-50">
+                        New to MediConnect?
+                        <button type="button"
+                                class="btn btn-link btn-sm p-0 ms-1 text-white fw-semibold text-decoration-underline"
+                                onclick="mcSwitchAuthTab('register')">
+                            Create an account &rarr;
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Register Pane -->
+            <div id="authPaneRegister" class="d-none">
+                <form asp-controller="Account" asp-action="Register" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-3">
+                        <label class="form-label ed-auth-label" for="modalRegFullName">Full Name *</label>
+                        <input type="text"
+                               id="modalRegFullName"
+                               name="FullName"
+                               class="form-control"
+                               placeholder="e.g. Aarav Sharma"
+                               required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label ed-auth-label" for="modalRegEmail">Email Address *</label>
+                        <input type="email"
+                               id="modalRegEmail"
+                               name="Email"
+                               class="form-control"
+                               placeholder="name@example.com"
+                               required />
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label ed-auth-label" for="modalRegPassword">Password *</label>
+                        <div class="input-group">
+                            <input type="password"
+                                   id="modalRegPassword"
+                                   name="Password"
+                                   class="form-control"
+                                   placeholder="Minimum 8 characters"
+                                   minlength="8"
+                                   required />
+                            <button type="button"
+                                    class="ed-btn ed-btn-ivory-outline ed-btn-sm rounded-0 rounded-end"
+                                    onclick="mcTogglePassword('modalRegPassword', this)"
+                                    aria-label="Toggle password visibility">
+                                Show
+                            </button>
+                        </div>
+                        <div class="small mt-1" style="color: rgba(255,255,255,0.75); font-size: 0.76rem;">
+                            Minimum 8 characters with uppercase, lowercase, number &amp; symbol.
+                        </div>
+                    </div>
+
+                    <button type="submit" class="ed-btn ed-btn-blood w-100 mb-3">
+                        Create Account
+                    </button>
+
+                    <div class="text-center pt-3 border-top border-light border-opacity-25 small text-white-50">
+                        Already have an account?
+                        <button type="button"
+                                class="btn btn-link btn-sm p-0 ms-1 text-white fw-semibold text-decoration-underline"
+                                onclick="mcSwitchAuthTab('login')">
+                            Sign In &rarr;
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,10 +1,10 @@
 ﻿@model MediConnect.Models.Hospital
 
 @{
-    ViewData["Title"] = "Add Hospital Facility";
+    ViewData["Title"] = "Add Hospital";
 }
 
-<section class="mc-page-hero">
+<section class="ed-page-band ed-band-sage">
     <div class="container">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -13,11 +13,8 @@
                 <li class="breadcrumb-item active" aria-current="page">Add Facility</li>
             </ol>
         </nav>
-        <div class="mc-eyebrow">Hospital Administration</div>
-        <h1 class="mc-page-hero-title">Add <em>hospital</em> facility.</h1>
-        <p class="mc-page-hero-desc">
-            Register a hospital facility, set General, ICU and Emergency ward capacities, and provision tracking.
-        </p>
+        <div class="ed-kicker"><span class="ed-kicker-line"></span>Administration</div>
+        <h1 class="ed-section-heading mb-0">Add <span class="serif-alt">hospital</span> facility.</h1>
     </div>
 </section>
 
@@ -25,13 +22,12 @@
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-lg-8">
-                <div class="mc-surface mc-surface-padded">
+                <div class="ed-panel">
                     <form asp-action="Create" method="post">
                         @Html.AntiForgeryToken()
-
                         <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-4"></div>
 
-                        <div class="mc-eyebrow">1. Facility Identity</div>
+                        <div class="ed-kicker" style="color: var(--color-clay);"><span class="ed-kicker-line"></span>Facility Identity</div>
 
                         <div class="mb-3">
                             <label asp-for="HospitalName" class="form-label">Hospital Name *</label>
@@ -41,8 +37,8 @@
 
                         <div class="row g-3 mb-3">
                             <div class="col-md-7">
-                                <label asp-for="Address" class="form-label">Street Address *</label>
-                                <input asp-for="Address" class="form-control" placeholder="e.g. 102 Healthcare Avenue" required />
+                                <label asp-for="Address" class="form-label">Address *</label>
+                                <input asp-for="Address" class="form-control" placeholder="Street & district" required />
                                 <span asp-validation-for="Address" class="text-danger"></span>
                             </div>
                             <div class="col-md-5">
@@ -54,18 +50,17 @@
 
                         <div class="mb-4">
                             <label asp-for="ContactNumber" class="form-label">Contact Number</label>
-                            <input asp-for="ContactNumber" class="form-control" placeholder="e.g. +91 9876543210" />
+                            <input asp-for="ContactNumber" class="form-control" placeholder="+91 ..." />
                             <span asp-validation-for="ContactNumber" class="text-danger"></span>
                         </div>
 
                         <hr class="my-4" />
-                        <div class="mc-eyebrow">2. Ward Bed Allocations</div>
-                        <p class="small text-muted mb-3">Available beds must never exceed total ward capacity.</p>
+                        <div class="ed-kicker" style="color: var(--color-clay);"><span class="ed-kicker-line"></span>Ward Capacities</div>
 
                         <div class="row g-3 mb-4">
                             <div class="col-md-4">
-                                <div class="p-3 border rounded" style="background-color: var(--color-ivory);">
-                                    <div class="fw-semibold text-navy small text-uppercase mb-3">General Ward</div>
+                                <div class="ed-panel-sand p-3">
+                                    <div class="font-manrope small fw-semibold text-uppercase mb-3">General Ward</div>
                                     <div class="mb-2">
                                         <label asp-for="GeneralTotalBeds" class="form-label">Total</label>
                                         <input asp-for="GeneralTotalBeds" type="number" min="0" class="form-control" />
@@ -80,8 +75,8 @@
                             </div>
 
                             <div class="col-md-4">
-                                <div class="p-3 border rounded" style="background-color: var(--color-ivory);">
-                                    <div class="fw-semibold text-navy small text-uppercase mb-3">ICU Beds</div>
+                                <div class="ed-panel-sand p-3">
+                                    <div class="font-manrope small fw-semibold text-uppercase mb-3">ICU Beds</div>
                                     <div class="mb-2">
                                         <label asp-for="ICUTotalBeds" class="form-label">Total</label>
                                         <input asp-for="ICUTotalBeds" type="number" min="0" class="form-control" />
@@ -96,8 +91,8 @@
                             </div>
 
                             <div class="col-md-4">
-                                <div class="p-3 border rounded" style="background-color: var(--color-ivory);">
-                                    <div class="fw-semibold text-navy small text-uppercase mb-3">Emergency ER</div>
+                                <div class="ed-panel-sand p-3">
+                                    <div class="font-manrope small fw-semibold text-uppercase mb-3">Emergency ER</div>
                                     <div class="mb-2">
                                         <label asp-for="EmergencyTotalBeds" class="form-label">Total</label>
                                         <input asp-for="EmergencyTotalBeds" type="number" min="0" class="form-control" />
@@ -112,13 +107,9 @@
                             </div>
                         </div>
 
-                        <div class="alert mb-4 small">
-                            Saving automatically initializes tracking for all 8 blood groups and emergency resource capacities.
-                        </div>
-
                         <div class="d-flex flex-wrap gap-3">
-                            <button type="submit" class="mc-btn mc-btn-primary">Save Hospital</button>
-                            <a asp-action="Index" class="mc-btn mc-btn-outline">Cancel</a>
+                            <button type="submit" class="ed-btn ed-btn-dark">Save Hospital</button>
+                            <a asp-action="Index" class="ed-btn ed-btn-outline">Cancel</a>
                         </div>
                     </form>
                 </div>

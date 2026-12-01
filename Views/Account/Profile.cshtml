@@ -4,7 +4,7 @@
     ViewData["Title"] = "Profile & Security";
 }
 
-<section class="mc-page-hero">
+<section class="ed-page-band ed-band-sand">
     <div class="container">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -13,8 +13,8 @@
                 <li class="breadcrumb-item active" aria-current="page">Profile</li>
             </ol>
         </nav>
-        <div class="mc-eyebrow">Account Settings</div>
-        <h1 class="mc-page-hero-title">Profile &amp; <em>security.</em></h1>
+        <div class="ed-kicker" style="color: var(--color-blood);"><span class="ed-kicker-line"></span>Account Settings</div>
+        <h1 class="ed-section-heading mb-0">Profile &amp; <span class="serif-alt" style="color: var(--color-blood);">security.</span></h1>
     </div>
 </section>
 
@@ -22,7 +22,7 @@
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-lg-7">
-                <div class="mc-surface mc-surface-padded">
+                <div class="ed-panel">
 
                     @if (TempData["Success"] != null)
                     {
@@ -37,7 +37,7 @@
 
                         <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3"></div>
 
-                        <div class="mc-eyebrow">Personal Information</div>
+                        <div class="ed-kicker" style="color: var(--color-clay);"><span class="ed-kicker-line"></span>Personal Information</div>
 
                         <div class="mb-3">
                             <label asp-for="FullName" class="form-label">Full Name</label>
@@ -52,12 +52,12 @@
                         </div>
 
                         <div class="mb-4">
-                            <label class="form-label">Account Role</label>
-                            <input value="@Model.Role" class="form-control" readonly />
+                            <label class="form-label" for="accountRoleDisplay">Account Role</label>
+                            <input id="accountRoleDisplay" value="@Model.Role" class="form-control" readonly />
                         </div>
 
                         <hr class="my-4" />
-                        <div class="mc-eyebrow">Change Password</div>
+                        <div class="ed-kicker" style="color: var(--color-clay);"><span class="ed-kicker-line"></span>Change Password</div>
                         <p class="small text-muted mb-3">
                             Leave password fields blank if you do not wish to update your password.
                         </p>
@@ -66,7 +66,7 @@
                             <label asp-for="CurrentPassword" class="form-label">Current Password</label>
                             <div class="input-group">
                                 <input asp-for="CurrentPassword" type="password" id="currentPassword" class="form-control" autocomplete="current-password" />
-                                <button type="button" class="mc-btn mc-btn-outline mc-btn-sm rounded-0 rounded-end" onclick="mcTogglePassword('currentPassword', this)">Show</button>
+                                <button type="button" class="ed-btn ed-btn-outline ed-btn-sm rounded-0 rounded-end" onclick="mcTogglePassword('currentPassword', this)">Show</button>
                             </div>
                             <span asp-validation-for="CurrentPassword" class="text-danger"></span>
                         </div>
@@ -75,7 +75,7 @@
                             <label asp-for="NewPassword" class="form-label">New Password</label>
                             <div class="input-group">
                                 <input asp-for="NewPassword" type="password" id="newPassword" class="form-control" autocomplete="new-password" />
-                                <button type="button" class="mc-btn mc-btn-outline mc-btn-sm rounded-0 rounded-end" onclick="mcTogglePassword('newPassword', this)">Show</button>
+                                <button type="button" class="ed-btn ed-btn-outline ed-btn-sm rounded-0 rounded-end" onclick="mcTogglePassword('newPassword', this)">Show</button>
                             </div>
                             <span asp-validation-for="NewPassword" class="text-danger"></span>
                         </div>
@@ -84,14 +84,14 @@
                             <label asp-for="ConfirmPassword" class="form-label">Confirm New Password</label>
                             <div class="input-group">
                                 <input asp-for="ConfirmPassword" type="password" id="confirmPassword" class="form-control" autocomplete="new-password" />
-                                <button type="button" class="mc-btn mc-btn-outline mc-btn-sm rounded-0 rounded-end" onclick="mcTogglePassword('confirmPassword', this)">Show</button>
+                                <button type="button" class="ed-btn ed-btn-outline ed-btn-sm rounded-0 rounded-end" onclick="mcTogglePassword('confirmPassword', this)">Show</button>
                             </div>
                             <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
                         </div>
 
                         <div class="d-flex flex-wrap gap-3">
-                            <button type="submit" class="mc-btn mc-btn-primary">Save Changes</button>
-                            <a asp-controller="Account" asp-action="Dashboard" class="mc-btn mc-btn-outline">Back to Dashboard</a>
+                            <button type="submit" class="ed-btn ed-btn-dark">Save Changes</button>
+                            <a asp-controller="Account" asp-action="Dashboard" class="ed-btn ed-btn-outline">Back to Dashboard</a>
                         </div>
                     </form>
 

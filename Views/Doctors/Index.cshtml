@@ -6,21 +6,26 @@
     var doctorList = Model?.ToList() ?? new List<MediConnect.Models.Doctor>();
 }
 
-<!-- Page Editorial Hero -->
-<section class="mc-page-hero">
+<!-- Dusty Blue Editorial Hero -->
+<section class="ed-page-band ed-band-blue">
     <div class="container">
         <div class="row align-items-end g-4">
             <div class="col-lg-8">
-                <div class="mc-eyebrow">Medical Specialists</div>
-                <h1 class="mc-page-hero-title">Care begins with the right <em>connection.</em></h1>
-                <p class="mc-page-hero-desc">
-                    Explore doctors and discover their areas of specialization, hospital affiliation, and consultation availability.
+                <div class="ed-kicker" style="color: #F6DCDC;">
+                    <span class="ed-kicker-line"></span>
+                    Medical Specialists
+                </div>
+                <h1 class="ed-section-heading mb-3">
+                    Care begins with the right <span class="serif-alt" style="color: #F6DCDC;">connection.</span>
+                </h1>
+                <p class="ed-body-copy mb-0">
+                    Explore registered specialists and discover their areas of practice, hospital affiliation, and consultation schedules.
                 </p>
             </div>
             @if (User.IsInRole("Admin"))
             {
                 <div class="col-lg-4 text-lg-end">
-                    <a asp-controller="Doctors" asp-action="Create" class="mc-btn mc-btn-primary">
+                    <a asp-controller="Doctors" asp-action="Create" class="ed-btn ed-btn-blood">
                         + Add Doctor
                     </a>
                 </div>
@@ -32,8 +37,16 @@
 <section class="py-5">
     <div class="container">
 
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                <strong>Success:</strong> @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
         <!-- Search Filter -->
-        <div class="mc-surface mc-surface-padded mb-5">
+        <div class="ed-panel mb-5">
             <form asp-action="Index" method="get" class="row g-3 align-items-end">
                 <div class="col-md-8">
                     <label class="form-label" for="doctorSearch">Search by Name or Specialization</label>
@@ -45,10 +58,10 @@
                            placeholder="e.g. Cardiology, Dr. Sharma..." />
                 </div>
                 <div class="col-md-4 d-flex gap-2">
-                    <button type="submit" class="mc-btn mc-btn-primary w-100">Search</button>
+                    <button type="submit" class="ed-btn ed-btn-blood w-100">Search</button>
                     @if (!string.IsNullOrEmpty(searchString))
                     {
-                        <a asp-action="Index" class="mc-btn mc-btn-outline">Clear</a>
+                        <a asp-action="Index" class="ed-btn ed-btn-outline">Clear</a>
                     }
                 </div>
             </form>
@@ -56,68 +69,80 @@
 
         @if (doctorList.Any())
         {
-            <div class="row g-4 js-stagger-group">
-                @foreach (var doctor in doctorList)
-                {
-                    <div class="col-md-6 col-lg-4 js-stagger-item">
-                        <article class="mc-surface mc-surface-padded h-100 d-flex flex-column justify-content-between">
-                            <div>
-                                <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
-                                    <span class="small fw-semibold text-uppercase" style="color: var(--color-earth); letter-spacing: 0.1em;">
-                                        @doctor.Specialization
-                                    </span>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="ed-kicker mb-0" style="color: var(--color-blood);"><span class="ed-kicker-line"></span>Specialist Ledger</div>
+                <span class="small text-muted">@doctorList.Count specialist@(doctorList.Count == 1 ? "" : "s") listed</span>
+            </div>
+
+            <div class="scroll-stack">
+                <div class="scroll-stack__inner px-0">
+                    @foreach (var doctor in doctorList)
+                    {
+                        <div class="scroll-stack__slot">
+                            <article class="scroll-stack-card scroll-stack-card--blue d-flex flex-column justify-content-between" style="min-height: 15rem;">
+                                <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+                                    <div>
+                                        <div class="ed-doctor-spec mb-1" style="color: var(--color-blood);">@doctor.Specialization</div>
+                                        <h2 class="ed-doctor-name mb-1" style="font-size: clamp(1.6rem, 2.5vw, 2.2rem); color: var(--color-blood);">@doctor.Name</h2>
+                                        <div class="small text-muted">
+                                            @(string.IsNullOrWhiteSpace(doctor.Hospital) ? "Partner Facility" : doctor.Hospital)
+                                        </div>
+                                    </div>
+
                                     @if (!string.IsNullOrWhiteSpace(doctor.Availability))
                                     {
-                                        <span class="mc-status-badge mc-status-available">
-                                            <span class="mc-status-dot"></span>
+                                        <span class="ed-status ed-status-available">
+                                            <span class="ed-status-dot"></span>
                                             @doctor.Availability
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="ed-status ed-status-neutral">
+                                            <span class="ed-status-dot"></span>
+                                            By Schedule
                                         </span>
                                     }
                                 </div>
 
-                                <h2 class="font-serif h3 mb-1">@doctor.Name</h2>
-                                <p class="small text-muted mb-3">
-                                    @(string.IsNullOrWhiteSpace(doctor.Hospital) ? "Partner Facility" : doctor.Hospital)
-                                </p>
-                            </div>
+                                <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 pt-4 mt-4 border-top">
+                                    <div>
+                                        <div class="small text-muted">Consultation Fee</div>
+                                        <div class="font-instrument fs-2 lh-1" style="color: var(--color-blood);">&#8377;@doctor.ConsultationFee</div>
+                                    </div>
 
-                            <div class="pt-3 border-top">
-                                <div class="d-flex justify-content-between align-items-center mb-3">
-                                    <span class="small text-muted">Consultation Fee</span>
-                                    <strong class="font-serif fs-4 text-navy">&#8377;@doctor.ConsultationFee</strong>
-                                </div>
+                                    <div class="d-flex flex-wrap align-items-center gap-2">
+                                        <a asp-controller="Appointments"
+                                           asp-action="Book"
+                                           asp-route-doctorId="@doctor.Id"
+                                           class="ed-btn ed-btn-blood ed-btn-sm">
+                                            Book Appointment
+                                        </a>
 
-                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-                                    <a asp-controller="Appointments"
-                                       asp-action="Book"
-                                       asp-route-doctorId="@doctor.Id"
-                                       class="mc-editorial-link">
-                                        Book Appointment <span class="mc-arrow" aria-hidden="true">&rarr;</span>
-                                    </a>
-
-                                    @if (User.IsInRole("Admin"))
-                                    {
-                                        <div class="d-inline-flex gap-2">
-                                            <a asp-action="Edit" asp-route-id="@doctor.Id" class="mc-btn mc-btn-outline mc-btn-sm">Edit</a>
+                                        @if (User.IsInRole("Admin"))
+                                        {
+                                            <a asp-action="Edit" asp-route-id="@doctor.Id" class="ed-btn ed-btn-outline ed-btn-sm">Edit</a>
                                             <form asp-action="Delete" asp-route-id="@doctor.Id" method="post" class="d-inline">
                                                 @Html.AntiForgeryToken()
                                                 <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
                                             </form>
-                                        </div>
-                                    }
+                                        }
+                                    </div>
                                 </div>
-                            </div>
-                        </article>
-                    </div>
-                }
+
+                                <div class="scroll-stack-card__shade" aria-hidden="true"></div>
+                            </article>
+                        </div>
+                    }
+                </div>
             </div>
         }
         else
         {
-            <div class="mc-empty">
-                <h2 class="mc-empty-title">No Doctors Found</h2>
-                <p class="mc-empty-text">No specialist profiles matched your search query.</p>
-                <a asp-action="Index" class="mc-btn mc-btn-outline mc-btn-sm">View All Doctors</a>
+            <div class="ed-empty">
+                <h2 class="ed-empty-title" style="color: var(--color-blood);">No Doctors Found</h2>
+                <p class="small text-muted mb-3">No specialist profiles matched your search query.</p>
+                <a asp-action="Index" class="ed-btn ed-btn-outline ed-btn-sm">View All Doctors</a>
             </div>
         }
 

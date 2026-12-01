@@ -7,10 +7,10 @@
 
     string GetStatusClass(int available, int total)
     {
-        if (total == 0) return "mc-status-neutral";
-        if (available == 0) return "mc-status-unavailable";
-        if (available <= 5) return "mc-status-limited";
-        return "mc-status-available";
+        if (total == 0) return "ed-status-neutral";
+        if (available == 0) return "ed-status-unavailable";
+        if (available <= 5) return "ed-status-limited";
+        return "ed-status-available";
     }
 
     string GetStatusText(int available, int total)
@@ -28,8 +28,7 @@
     }
 }
 
-<!-- Page Editorial Hero -->
-<section class="mc-page-hero">
+<section class="ed-page-band ed-band-sage">
     <div class="container">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -42,21 +41,24 @@
         <div class="row align-items-end g-4">
             <div class="col-lg-8">
                 <div class="d-flex flex-wrap align-items-center gap-3 mb-2">
-                    <span class="mc-eyebrow mb-0">@Model.City</span>
-                    <span class="mc-status-badge @GetStatusClass(Model.AvailableBeds, Model.TotalBeds)">
-                        <span class="mc-status-dot"></span>
+                    <span class="ed-kicker mb-0">
+                        <span class="ed-kicker-line"></span>
+                        @Model.City
+                    </span>
+                    <span class="ed-status @GetStatusClass(Model.AvailableBeds, Model.TotalBeds)">
+                        <span class="ed-status-dot"></span>
                         @GetStatusText(Model.AvailableBeds, Model.TotalBeds)
                     </span>
                 </div>
-                <h1 class="mc-page-hero-title">@Model.HospitalName</h1>
-                <p class="mc-page-hero-desc">
+                <h1 class="ed-section-heading mb-2">@Model.HospitalName</h1>
+                <p class="mb-0">
                     @Model.Address, @Model.City
                     @if (!string.IsNullOrWhiteSpace(Model.ContactNumber))
                     {
                         <span> &bull; Contact: <strong>@Model.ContactNumber</strong></span>
                     }
                     <br />
-                    <small class="text-muted">Last updated: @Model.LastUpdated.ToLocalTime().ToString("dd MMM yyyy, HH:mm")</small>
+                    <small>Last updated: @Model.LastUpdated.ToLocalTime().ToString("dd MMM yyyy, HH:mm")</small>
                 </p>
             </div>
 
@@ -64,14 +66,14 @@
                 <div class="d-flex flex-wrap justify-content-lg-end gap-2">
                     @if (!string.IsNullOrWhiteSpace(Model.EmergencyResource?.EmergencyHotline))
                     {
-                        <a href="tel:@Model.EmergencyResource.EmergencyHotline" class="mc-btn mc-btn-earth mc-btn-sm">
-                            Emergency Line: @Model.EmergencyResource.EmergencyHotline
+                        <a href="tel:@Model.EmergencyResource.EmergencyHotline" class="ed-btn ed-btn-clay ed-btn-sm">
+                            Hotline: @Model.EmergencyResource.EmergencyHotline
                         </a>
                     }
                     @if (User.IsInRole("Admin"))
                     {
-                        <a asp-action="Edit" asp-route-id="@Model.Id" class="mc-btn mc-btn-primary mc-btn-sm">
-                            Edit Facility
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="ed-btn ed-btn-dark ed-btn-sm">
+                            Edit Beds
                         </a>
                     }
                 </div>
@@ -91,99 +93,88 @@
             </div>
         }
 
-        <!-- Bed Capacity Breakdown -->
+        <!-- Bed Capacity Summary -->
         <div class="mb-5">
             <div class="d-flex flex-wrap justify-content-between align-items-end mb-3">
                 <div>
-                    <div class="mc-eyebrow">Ward Availability</div>
-                    <h2 class="font-serif h2 mb-0">Hospital Bed Capacity</h2>
+                    <div class="ed-kicker mb-1" style="color: var(--color-clay);"><span class="ed-kicker-line"></span>Bed Capacity</div>
+                    <h2 class="font-playfair h2 mb-0">Ward Availability</h2>
                 </div>
-                <span class="small text-muted">Total: @Model.TotalBeds Beds &bull; Occupied: @occupiedBeds</span>
+                <span class="small text-muted">Total: @Model.TotalBeds &bull; Occupied: @occupiedBeds</span>
             </div>
 
             <div class="row g-4">
-                <!-- General Ward -->
                 <div class="col-md-4">
-                    <div class="mc-surface mc-surface-padded h-100">
+                    <div class="ed-panel h-100">
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <span class="small fw-semibold text-uppercase" style="letter-spacing:0.08em; color: var(--color-earth);">General Ward</span>
-                            <span class="mc-status-badge @GetStatusClass(Model.GeneralAvailableBeds, Model.GeneralTotalBeds)">
-                                <span class="mc-status-dot"></span>
+                            <span class="font-manrope small fw-semibold text-uppercase" style="letter-spacing: 0.08em;">General Ward</span>
+                            <span class="ed-status @GetStatusClass(Model.GeneralAvailableBeds, Model.GeneralTotalBeds)">
+                                <span class="ed-status-dot"></span>
                                 @GetStatusText(Model.GeneralAvailableBeds, Model.GeneralTotalBeds)
                             </span>
                         </div>
-                        <div class="font-serif display-6 text-navy mb-2">
-                            @Model.GeneralAvailableBeds <span class="fs-6 text-muted font-sans">/ @Model.GeneralTotalBeds Available</span>
+                        <div class="font-instrument display-5 mb-2">
+                            @Model.GeneralAvailableBeds <span class="fs-6 text-muted font-dm">/ @Model.GeneralTotalBeds</span>
                         </div>
-                        <div class="mc-progress-track mb-2">
-                            <div class="mc-progress-fill" style="width: @GetPercent(Model.GeneralAvailableBeds, Model.GeneralTotalBeds)%"></div>
+                        <div class="ed-progress-track mb-2">
+                            <div class="ed-progress-fill" style="width: @GetPercent(Model.GeneralAvailableBeds, Model.GeneralTotalBeds)%; background-color: var(--color-sage);"></div>
                         </div>
-                        <div class="small text-muted">
-                            Occupied: @Math.Max(0, Model.GeneralTotalBeds - Model.GeneralAvailableBeds) beds
-                        </div>
+                        <div class="small text-muted">Occupied: @Math.Max(0, Model.GeneralTotalBeds - Model.GeneralAvailableBeds)</div>
                     </div>
                 </div>
 
-                <!-- ICU -->
                 <div class="col-md-4">
-                    <div class="mc-surface mc-surface-padded h-100">
+                    <div class="ed-panel h-100">
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <span class="small fw-semibold text-uppercase" style="letter-spacing:0.08em; color: var(--color-earth);">ICU Beds</span>
-                            <span class="mc-status-badge @GetStatusClass(Model.ICUAvailableBeds, Model.ICUTotalBeds)">
-                                <span class="mc-status-dot"></span>
+                            <span class="font-manrope small fw-semibold text-uppercase" style="letter-spacing: 0.08em;">ICU Beds</span>
+                            <span class="ed-status @GetStatusClass(Model.ICUAvailableBeds, Model.ICUTotalBeds)">
+                                <span class="ed-status-dot"></span>
                                 @GetStatusText(Model.ICUAvailableBeds, Model.ICUTotalBeds)
                             </span>
                         </div>
-                        <div class="font-serif display-6 text-navy mb-2">
-                            @Model.ICUAvailableBeds <span class="fs-6 text-muted font-sans">/ @Model.ICUTotalBeds Available</span>
+                        <div class="font-instrument display-5 mb-2">
+                            @Model.ICUAvailableBeds <span class="fs-6 text-muted font-dm">/ @Model.ICUTotalBeds</span>
                         </div>
-                        <div class="mc-progress-track mb-2">
-                            <div class="mc-progress-fill" style="width: @GetPercent(Model.ICUAvailableBeds, Model.ICUTotalBeds)%"></div>
+                        <div class="ed-progress-track mb-2">
+                            <div class="ed-progress-fill" style="width: @GetPercent(Model.ICUAvailableBeds, Model.ICUTotalBeds)%; background-color: var(--color-dusty-blue);"></div>
                         </div>
-                        <div class="small text-muted">
-                            Occupied: @Math.Max(0, Model.ICUTotalBeds - Model.ICUAvailableBeds) beds
-                        </div>
+                        <div class="small text-muted">Occupied: @Math.Max(0, Model.ICUTotalBeds - Model.ICUAvailableBeds)</div>
                     </div>
                 </div>
 
-                <!-- Emergency ER -->
                 <div class="col-md-4">
-                    <div class="mc-surface mc-surface-padded h-100">
+                    <div class="ed-panel h-100">
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <span class="small fw-semibold text-uppercase" style="letter-spacing:0.08em; color: var(--color-earth);">Emergency ER</span>
-                            <span class="mc-status-badge @GetStatusClass(Model.EmergencyAvailableBeds, Model.EmergencyTotalBeds)">
-                                <span class="mc-status-dot"></span>
+                            <span class="font-manrope small fw-semibold text-uppercase" style="letter-spacing: 0.08em;">Emergency ER</span>
+                            <span class="ed-status @GetStatusClass(Model.EmergencyAvailableBeds, Model.EmergencyTotalBeds)">
+                                <span class="ed-status-dot"></span>
                                 @GetStatusText(Model.EmergencyAvailableBeds, Model.EmergencyTotalBeds)
                             </span>
                         </div>
-                        <div class="font-serif display-6 text-navy mb-2">
-                            @Model.EmergencyAvailableBeds <span class="fs-6 text-muted font-sans">/ @Model.EmergencyTotalBeds Available</span>
+                        <div class="font-instrument display-5 mb-2">
+                            @Model.EmergencyAvailableBeds <span class="fs-6 text-muted font-dm">/ @Model.EmergencyTotalBeds</span>
                         </div>
-                        <div class="mc-progress-track mb-2">
-                            <div class="mc-progress-fill" style="width: @GetPercent(Model.EmergencyAvailableBeds, Model.EmergencyTotalBeds)%"></div>
+                        <div class="ed-progress-track mb-2">
+                            <div class="ed-progress-fill" style="width: @GetPercent(Model.EmergencyAvailableBeds, Model.EmergencyTotalBeds)%; background-color: var(--color-clay);"></div>
                         </div>
-                        <div class="small text-muted">
-                            Occupied: @Math.Max(0, Model.EmergencyTotalBeds - Model.EmergencyAvailableBeds) beds
-                        </div>
+                        <div class="small text-muted">Occupied: @Math.Max(0, Model.EmergencyTotalBeds - Model.EmergencyAvailableBeds)</div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Blood Bank & Emergency Resource Grid -->
+        <!-- Blood Bank & Emergency Section -->
         <div class="row g-4 mb-5">
-
-            <!-- Blood Bank Inventory -->
             <div class="col-lg-7">
-                <div class="mc-surface mc-surface-padded h-100">
+                <div class="ed-panel h-100">
                     <div class="d-flex justify-content-between align-items-start mb-4">
                         <div>
-                            <div class="mc-eyebrow">Hematology Inventory</div>
-                            <h2 class="font-serif h3 mb-0">Blood Bank Availability</h2>
+                            <div class="ed-kicker mb-1" style="color: var(--color-burgundy);"><span class="ed-kicker-line"></span>Blood Bank</div>
+                            <h2 class="font-playfair h3 mb-0">Facility Blood Reserves</h2>
                         </div>
                         @if (User.IsInRole("Admin"))
                         {
-                            <a asp-controller="BloodBank" asp-action="ManageStock" asp-route-hospitalId="@Model.Id" class="mc-btn mc-btn-outline mc-btn-sm">
+                            <a asp-controller="BloodBank" asp-action="ManageStock" asp-route-hospitalId="@Model.Id" class="ed-btn ed-btn-burgundy ed-btn-sm">
                                 Manage Stock
                             </a>
                         }
@@ -194,16 +185,16 @@
                         <div class="row g-3">
                             @foreach (var blood in Model.BloodStocks.OrderBy(b => b.BloodGroup))
                             {
-                                var bStatusClass = blood.IsOutOfStock ? "mc-status-unavailable" : blood.IsLowStock ? "mc-status-limited" : "mc-status-available";
+                                var bStatusClass = blood.IsOutOfStock ? "ed-status-unavailable" : blood.IsLowStock ? "ed-status-limited" : "ed-status-available";
                                 var bStatusText = blood.IsOutOfStock ? "Out of Stock" : blood.IsLowStock ? "Low Stock" : "In Stock";
 
                                 <div class="col-6 col-sm-3">
                                     <div class="mc-blood-card h-100">
                                         <div class="mc-blood-type">@blood.BloodGroup</div>
-                                        <div class="mc-blood-units">@blood.AvailableUnits <span class="small fw-normal text-muted">units</span></div>
+                                        <div class="mc-blood-units">@blood.AvailableUnits <span class="small font-dm text-muted">units</span></div>
                                         <div>
-                                            <span class="mc-status-badge @bStatusClass" style="font-size:0.65rem; padding: 0.2rem 0.45rem;">
-                                                <span class="mc-status-dot"></span>
+                                            <span class="ed-status @bStatusClass" style="font-size: 0.62rem; padding: 0.2rem 0.45rem;">
+                                                <span class="ed-status-dot"></span>
                                                 @bStatusText
                                             </span>
                                         </div>
@@ -214,87 +205,81 @@
                     }
                     else
                     {
-                        <div class="mc-empty">
-                            <div class="mc-empty-text mb-0">No blood bank stock records available for this hospital.</div>
+                        <div class="ed-empty">
+                            <p class="small text-muted mb-0">No blood stock entries recorded yet.</p>
                         </div>
                     }
                 </div>
             </div>
 
-            <!-- Emergency Resources -->
             <div class="col-lg-5">
-                <div class="mc-surface mc-surface-padded h-100 d-flex flex-column justify-content-between">
+                <div class="ed-panel-sand h-100 d-flex flex-column justify-content-between">
                     <div>
                         <div class="d-flex justify-content-between align-items-start mb-4">
                             <div>
-                                <div class="mc-eyebrow">Urgent Support</div>
-                                <h2 class="font-serif h3 mb-0">Emergency Resources</h2>
+                                <div class="ed-kicker mb-1" style="color: var(--color-charcoal);"><span class="ed-kicker-line"></span>Emergency Care</div>
+                                <h2 class="font-playfair h3 mb-0">Emergency Resources</h2>
                             </div>
                             @if (User.IsInRole("Admin"))
                             {
-                                <a asp-controller="Emergency" asp-action="Manage" asp-route-hospitalId="@Model.Id" class="mc-btn mc-btn-outline mc-btn-sm">
-                                    Update Fleet
+                                <a asp-controller="Emergency" asp-action="Manage" asp-route-hospitalId="@Model.Id" class="ed-btn ed-btn-outline ed-btn-sm">
+                                    Update
                                 </a>
                             }
                         </div>
 
                         @if (Model.EmergencyResource != null)
                         {
-                            <div class="p-3 border rounded mb-3" style="background-color: var(--color-ivory);">
+                            <div class="ed-panel mb-3 py-3">
                                 <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <span class="small fw-semibold text-uppercase" style="letter-spacing:0.06em;">Ambulances</span>
-                                    <span class="mc-status-badge @(Model.EmergencyResource.IsAmbulanceAvailable ? "mc-status-available" : "mc-status-unavailable")">
-                                        <span class="mc-status-dot"></span>
+                                    <span class="font-manrope small fw-semibold text-uppercase">Ambulances</span>
+                                    <span class="ed-status @(Model.EmergencyResource.IsAmbulanceAvailable ? "ed-status-available" : "ed-status-unavailable")">
+                                        <span class="ed-status-dot"></span>
                                         @(Model.EmergencyResource.IsAmbulanceAvailable ? "Available" : "Unavailable")
                                     </span>
                                 </div>
-                                <div class="font-serif fs-3 text-navy">
-                                    @Model.EmergencyResource.AvailableAmbulances
-                                    <span class="fs-6 text-muted font-sans">/ @Model.EmergencyResource.TotalAmbulances total</span>
+                                <div class="font-instrument fs-2">
+                                    @Model.EmergencyResource.AvailableAmbulances <span class="fs-6 text-muted font-dm">/ @Model.EmergencyResource.TotalAmbulances total</span>
                                 </div>
                             </div>
 
-                            <div class="p-3 border rounded mb-3" style="background-color: var(--color-ivory);">
+                            <div class="ed-panel mb-3 py-3">
                                 <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <span class="small fw-semibold text-uppercase" style="letter-spacing:0.06em;">Oxygen Cylinders</span>
-                                    <span class="mc-status-badge @(Model.EmergencyResource.IsOxygenAvailable ? "mc-status-available" : "mc-status-unavailable")">
-                                        <span class="mc-status-dot"></span>
+                                    <span class="font-manrope small fw-semibold text-uppercase">Oxygen Cylinders</span>
+                                    <span class="ed-status @(Model.EmergencyResource.IsOxygenAvailable ? "ed-status-available" : "ed-status-unavailable")">
+                                        <span class="ed-status-dot"></span>
                                         @(Model.EmergencyResource.IsOxygenAvailable ? "Available" : "Out of Stock")
                                     </span>
                                 </div>
-                                <div class="font-serif fs-3 text-navy">
-                                    @Model.EmergencyResource.OxygenCylindersAvailable
-                                    <span class="fs-6 text-muted font-sans">/ @Model.EmergencyResource.OxygenCylindersTotal cylinders</span>
+                                <div class="font-instrument fs-2">
+                                    @Model.EmergencyResource.OxygenCylindersAvailable <span class="fs-6 text-muted font-dm">/ @Model.EmergencyResource.OxygenCylindersTotal cylinders</span>
                                 </div>
                             </div>
 
                             <div class="small text-muted mb-3">
-                                24/7 Emergency Support: <strong>@(Model.EmergencyResource.Has24HourEmergency ? "Active" : "Standard Hours")</strong>
+                                24/7 Emergency Department: <strong>@(Model.EmergencyResource.Has24HourEmergency ? "Active" : "Standard Hours")</strong>
                             </div>
                         }
                         else
                         {
-                            <p class="text-muted">No emergency resource details recorded yet.</p>
+                            <p class="small text-muted">No emergency resource tracking recorded yet.</p>
                         }
                     </div>
 
                     @if (!string.IsNullOrWhiteSpace(Model.EmergencyResource?.EmergencyHotline))
                     {
-                        <a href="tel:@Model.EmergencyResource.EmergencyHotline" class="mc-btn mc-btn-earth w-100">
-                            Call Hospital Line: @Model.EmergencyResource.EmergencyHotline
+                        <a href="tel:@Model.EmergencyResource.EmergencyHotline" class="ed-btn ed-btn-dark w-100">
+                            Call Hotline: @Model.EmergencyResource.EmergencyHotline
                         </a>
                     }
                 </div>
             </div>
-
         </div>
 
-        <!-- Action Footer -->
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-3 border-top">
-            <a asp-action="Index" class="mc-editorial-link">
-                &larr; Back to Hospital Directory
+            <a asp-action="Index" class="ed-link">
+                &larr; Back to Hospitals
             </a>
-
             @if (User.IsInRole("Admin"))
             {
                 <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger btn-sm">
@@ -302,6 +287,5 @@
                 </a>
             }
         </div>
-
     </div>
 </section>

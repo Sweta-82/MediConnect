@@ -3,21 +3,26 @@
     var displayName = User.Identity?.Name ?? "User";
 }
 
-<section class="mc-page-hero">
+<section class="ed-page-band ed-band-sand">
     <div class="container">
         <div class="row align-items-end g-4">
             <div class="col-lg-8">
-                <div class="mc-eyebrow">Personal Portal</div>
-                <h1 class="mc-page-hero-title">Your healthcare <em>space.</em></h1>
-                <p class="mc-page-hero-desc">
+                <div class="ed-kicker" style="color: var(--color-blood);">
+                    <span class="ed-kicker-line"></span>
+                    Personal Portal
+                </div>
+                <h1 class="ed-section-heading mb-3">
+                    Your healthcare <span class="serif-alt" style="color: var(--color-blood);">space.</span>
+                </h1>
+                <p class="ed-body-copy mb-0">
                     Welcome, <strong>@displayName</strong>. Access real-time hospital availability, blood stock, doctors, and appointments from one place.
                 </p>
             </div>
             @if (User.IsInRole("Admin"))
             {
                 <div class="col-lg-4 text-lg-end">
-                    <a asp-controller="Admin" asp-action="Index" class="mc-btn mc-btn-earth">
-                        Open Admin Dashboard
+                    <a asp-controller="Admin" asp-action="Index" class="ed-btn ed-btn-clay">
+                        Open Admin Console
                     </a>
                 </div>
             }
@@ -27,108 +32,152 @@
 
 <section class="py-5">
     <div class="container">
+        <div class="row g-4 align-items-start">
 
-        <div class="row g-4 js-stagger-group">
-
-            <div class="col-md-6 col-lg-4 js-stagger-item">
-                <article class="mc-surface mc-surface-padded h-100 d-flex flex-column justify-content-between">
-                    <div>
-                        <span class="home-chapter-index">01</span>
-                        <h2 class="font-serif h3 mb-2">Hospitals &amp; Beds</h2>
-                        <p class="small text-muted mb-4">
-                            Search registered hospitals and review General, ICU, and Emergency bed counts.
-                        </p>
-                    </div>
-                    <a asp-controller="Hospital" asp-action="Index" class="mc-editorial-link">
-                        Explore Hospitals <span class="mc-arrow" aria-hidden="true">&rarr;</span>
+            <!-- Left Editorial Sidebar Navigation -->
+            <div class="col-lg-4">
+                <div class="ed-sidebar-nav mb-4">
+                    <div class="ed-kicker mb-3"><span class="ed-kicker-line"></span>Quick Workspace</div>
+                    <a asp-controller="Hospital" asp-action="Index" class="ed-sidebar-link">
+                        <span>Hospital Beds</span>
+                        <span>&rarr;</span>
                     </a>
-                </article>
+                    <a asp-controller="BloodBank" asp-action="Index" class="ed-sidebar-link">
+                        <span>Blood Bank Network</span>
+                        <span>&rarr;</span>
+                    </a>
+                    <a asp-controller="Emergency" asp-action="Index" class="ed-sidebar-link">
+                        <span>Emergency Fleet</span>
+                        <span>&rarr;</span>
+                    </a>
+                    <a asp-controller="Doctors" asp-action="Index" class="ed-sidebar-link">
+                        <span>Specialist Directory</span>
+                        <span>&rarr;</span>
+                    </a>
+                    <a asp-controller="Appointments" asp-action="Index" class="ed-sidebar-link">
+                        <span>My Appointments</span>
+                        <span>&rarr;</span>
+                    </a>
+                    <a asp-controller="Account" asp-action="Profile" class="ed-sidebar-link">
+                        <span>Profile &amp; Security</span>
+                        <span>&rarr;</span>
+                    </a>
+                </div>
+
+                <div class="ed-panel">
+                    <div class="ed-kicker mb-2"><span class="ed-kicker-line"></span>Account Session</div>
+                    <p class="small text-muted mb-3">
+                        Signed in as <strong>@displayName</strong>.
+                    </p>
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="ed-btn ed-btn-outline ed-btn-sm w-100">Sign Out</button>
+                    </form>
+                </div>
             </div>
 
-            <div class="col-md-6 col-lg-4 js-stagger-item">
-                <article class="mc-surface mc-surface-padded h-100 d-flex flex-column justify-content-between">
-                    <div>
-                        <span class="home-chapter-index">02</span>
-                        <h2 class="font-serif h3 mb-2">Blood Bank</h2>
-                        <p class="small text-muted mb-4">
-                            Check hospital blood reserves across all eight blood groups and stock alerts.
-                        </p>
-                    </div>
-                    <a asp-controller="BloodBank" asp-action="Index" class="mc-editorial-link">
-                        Find Blood Stock <span class="mc-arrow" aria-hidden="true">&rarr;</span>
-                    </a>
-                </article>
-            </div>
+            <!-- Right Scroll Stack Workspace Cards -->
+            <div class="col-lg-8">
+                <div class="scroll-stack">
+                    <div class="scroll-stack__inner px-0">
 
-            <div class="col-md-6 col-lg-4 js-stagger-item">
-                <article class="mc-surface mc-surface-padded h-100 d-flex flex-column justify-content-between">
-                    <div>
-                        <span class="home-chapter-index">03</span>
-                        <h2 class="font-serif h3 mb-2">Emergency Resources</h2>
-                        <p class="small text-muted mb-4">
-                            View ambulance fleet readiness, oxygen cylinders, and emergency hotlines.
-                        </p>
-                    </div>
-                    <a asp-controller="Emergency" asp-action="Index" class="mc-editorial-link">
-                        View Emergency Services <span class="mc-arrow" aria-hidden="true">&rarr;</span>
-                    </a>
-                </article>
-            </div>
+                        <div class="scroll-stack__slot">
+                            <article class="scroll-stack-card scroll-stack-card--sage d-flex flex-column justify-content-between" style="min-height: 16rem;">
+                                <div>
+                                    <div class="ed-kicker mb-2"><span class="ed-kicker-line"></span>01 &middot; Primary Directory</div>
+                                    <h2 class="font-playfair h2 mb-2">Hospitals &amp; Live Bed Ledger</h2>
+                                    <p class="small mb-4" style="max-width: 48ch;">
+                                        Search registered hospitals and review General Ward, ICU, and Emergency bed counts across cities.
+                                    </p>
+                                </div>
+                                <div>
+                                    <a asp-controller="Hospital" asp-action="Index" class="ed-btn ed-btn-dark">
+                                        Explore Hospitals
+                                    </a>
+                                </div>
+                                <div class="scroll-stack-card__shade" aria-hidden="true"></div>
+                            </article>
+                        </div>
 
-            <div class="col-md-6 col-lg-4 js-stagger-item">
-                <article class="mc-surface mc-surface-padded h-100 d-flex flex-column justify-content-between">
-                    <div>
-                        <span class="home-chapter-index">04</span>
-                        <h2 class="font-serif h3 mb-2">Doctors</h2>
-                        <p class="small text-muted mb-4">
-                            Browse medical specialists, check availability, and request consultations.
-                        </p>
-                    </div>
-                    <a asp-controller="Doctors" asp-action="Index" class="mc-editorial-link">
-                        Find Doctors <span class="mc-arrow" aria-hidden="true">&rarr;</span>
-                    </a>
-                </article>
-            </div>
+                        <div class="scroll-stack__slot">
+                            <article class="scroll-stack-card scroll-stack-card--rose d-flex flex-column justify-content-between" style="min-height: 16rem;">
+                                <div>
+                                    <div class="ed-kicker mb-2" style="color: var(--color-burgundy);"><span class="ed-kicker-line"></span>02 &middot; Reserve Network</div>
+                                    <h2 class="font-playfair h2 mb-2">Blood Bank Inventory</h2>
+                                    <p class="small text-muted mb-4" style="max-width: 48ch;">
+                                        Check hospital blood reserves across all eight blood groups and urgent stock alerts.
+                                    </p>
+                                </div>
+                                <div>
+                                    <a asp-controller="BloodBank" asp-action="Index" class="ed-btn ed-btn-burgundy">
+                                        Find Blood Stock
+                                    </a>
+                                </div>
+                                <div class="scroll-stack-card__shade" aria-hidden="true"></div>
+                            </article>
+                        </div>
 
-            <div class="col-md-6 col-lg-4 js-stagger-item">
-                <article class="mc-surface mc-surface-padded h-100 d-flex flex-column justify-content-between">
-                    <div>
-                        <span class="home-chapter-index">05</span>
-                        <h2 class="font-serif h3 mb-2">My Appointments</h2>
-                        <p class="small text-muted mb-4">
-                            Review your consultation requests, dates, and current approval statuses.
-                        </p>
-                    </div>
-                    <a asp-controller="Appointments" asp-action="Index" class="mc-editorial-link">
-                        View Appointments <span class="mc-arrow" aria-hidden="true">&rarr;</span>
-                    </a>
-                </article>
-            </div>
+                        <div class="scroll-stack__slot">
+                            <article class="scroll-stack-card scroll-stack-card--stone d-flex flex-column justify-content-between" style="min-height: 16rem;">
+                                <div>
+                                    <div class="ed-kicker mb-2" style="color: var(--color-clay);"><span class="ed-kicker-line"></span>03 &middot; Rapid Response</div>
+                                    <h2 class="font-playfair h2 mb-2">Emergency Fleet &amp; O&#8322;</h2>
+                                    <p class="small text-muted mb-4" style="max-width: 48ch;">
+                                        View ambulance readiness, oxygen cylinder supply, and 24/7 emergency hotlines.
+                                    </p>
+                                </div>
+                                <div>
+                                    <a asp-controller="Emergency" asp-action="Index" class="ed-btn ed-btn-dark">
+                                        Emergency Desk
+                                    </a>
+                                </div>
+                                <div class="scroll-stack-card__shade" aria-hidden="true"></div>
+                            </article>
+                        </div>
 
-            <div class="col-md-6 col-lg-4 js-stagger-item">
-                <article class="mc-surface mc-surface-padded h-100 d-flex flex-column justify-content-between">
-                    <div>
-                        <span class="home-chapter-index">06</span>
-                        <h2 class="font-serif h3 mb-2">Profile &amp; Security</h2>
-                        <p class="small text-muted mb-4">
-                            Update your account details, email address, and password settings.
-                        </p>
+                        <div class="scroll-stack__slot">
+                            <article class="scroll-stack-card scroll-stack-card--blue d-flex flex-column justify-content-between" style="min-height: 16rem;">
+                                <div>
+                                    <div class="ed-kicker mb-2" style="color: var(--color-dusty-blue);"><span class="ed-kicker-line"></span>04 &middot; Specialists</div>
+                                    <h2 class="font-playfair h2 mb-2">Doctors &amp; Consultations</h2>
+                                    <p class="small text-muted mb-4" style="max-width: 48ch;">
+                                        Browse specialist profiles, check hospital affiliations, and book consultation requests.
+                                    </p>
+                                </div>
+                                <div>
+                                    <a asp-controller="Doctors" asp-action="Index" class="ed-btn ed-btn-dark">
+                                        Find Doctors
+                                    </a>
+                                </div>
+                                <div class="scroll-stack-card__shade" aria-hidden="true"></div>
+                            </article>
+                        </div>
+
+                        <div class="scroll-stack__slot">
+                            <article class="scroll-stack-card scroll-stack-card--linen d-flex flex-column justify-content-between" style="min-height: 16rem;">
+                                <div>
+                                    <div class="ed-kicker mb-2"><span class="ed-kicker-line"></span>05 &middot; Schedule</div>
+                                    <h2 class="font-playfair h2 mb-2">Appointments &amp; Profile</h2>
+                                    <p class="small text-muted mb-4" style="max-width: 48ch;">
+                                        Review your scheduled consultation approvals and maintain your security credentials.
+                                    </p>
+                                </div>
+                                <div class="d-flex flex-wrap gap-3">
+                                    <a asp-controller="Appointments" asp-action="Index" class="ed-btn ed-btn-dark ed-btn-sm">
+                                        Appointments
+                                    </a>
+                                    <a asp-controller="Account" asp-action="Profile" class="ed-btn ed-btn-outline ed-btn-sm">
+                                        Profile Settings
+                                    </a>
+                                </div>
+                                <div class="scroll-stack-card__shade" aria-hidden="true"></div>
+                            </article>
+                        </div>
+
                     </div>
-                    <a asp-controller="Account" asp-action="Profile" class="mc-editorial-link">
-                        Manage Profile <span class="mc-arrow" aria-hidden="true">&rarr;</span>
-                    </a>
-                </article>
+                </div>
             </div>
 
         </div>
-
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-4 mt-5 border-top">
-            <span class="small text-muted">Signed in as <strong>@displayName</strong></span>
-            <form asp-controller="Account" asp-action="Logout" method="post">
-                @Html.AntiForgeryToken()
-                <button type="submit" class="mc-btn mc-btn-outline mc-btn-sm">Sign Out</button>
-            </form>
-        </div>
-
     </div>
 </section>

@@ -17,20 +17,25 @@
     var availableEmergencyBeds = (int)(ViewBag.AvailableEmergencyBeds ?? 0);
 }
 
-<!-- Page Editorial Hero -->
-<section class="mc-page-hero">
+<!-- Charcoal Editorial Hero -->
+<section class="ed-page-band ed-band-charcoal">
     <div class="container">
         <div class="row align-items-end g-4">
             <div class="col-lg-8">
-                <div class="mc-eyebrow">Urgent Healthcare Support</div>
-                <h1 class="mc-page-hero-title">Help when every <em>moment matters.</em></h1>
-                <p class="mc-page-hero-desc">
+                <div class="ed-kicker" style="color: #F2B8B5;">
+                    <span class="ed-kicker-line"></span>
+                    Urgent Healthcare Support
+                </div>
+                <h1 class="ed-section-heading mb-3">
+                    Help when every <span class="serif-alt" style="color: #F2B8B5;">moment matters.</span>
+                </h1>
+                <p class="ed-body-copy mb-0">
                     Explore emergency facilities and essential resources available at hospitals across ambulance fleets, oxygen reserves, ICU and emergency beds.
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
-                <a href="tel:112" class="mc-btn mc-btn-earth">
-                    National Emergency Helpline: 112
+                <a href="tel:112" class="ed-btn ed-btn-blood">
+                    National Helpline &middot; 112
                 </a>
             </div>
         </div>
@@ -49,34 +54,34 @@
         }
 
         <!-- 4-Column Resource Overview -->
-        <div class="mc-kpi-strip mb-4 js-stagger-group">
-            <div class="mc-kpi-cell js-stagger-item">
-                <div class="mc-kpi-label">Ambulances Ready</div>
-                <div class="mc-kpi-value js-counter" data-target="@availableAmbulances">@availableAmbulances</div>
-                <div class="mc-kpi-sub">of @totalAmbulances total fleet</div>
+        <div class="ed-kpi-row mb-5 js-stagger-group">
+            <div class="ed-kpi-box js-stagger-item">
+                <div class="ed-kpi-title">Ambulances Ready</div>
+                <div class="ed-kpi-num js-counter" data-target="@availableAmbulances">@availableAmbulances</div>
+                <div class="small text-muted">of @totalAmbulances total fleet</div>
             </div>
 
-            <div class="mc-kpi-cell js-stagger-item">
-                <div class="mc-kpi-label">Oxygen Cylinders</div>
-                <div class="mc-kpi-value js-counter" data-target="@availableOxygen">@availableOxygen</div>
-                <div class="mc-kpi-sub">of @totalOxygen total supply</div>
+            <div class="ed-kpi-box js-stagger-item">
+                <div class="ed-kpi-title">Oxygen Cylinders</div>
+                <div class="ed-kpi-num js-counter" data-target="@availableOxygen">@availableOxygen</div>
+                <div class="small text-muted">of @totalOxygen total supply</div>
             </div>
 
-            <div class="mc-kpi-cell js-stagger-item">
-                <div class="mc-kpi-label">ICU Beds Available</div>
-                <div class="mc-kpi-value js-counter" data-target="@availableICUBeds">@availableICUBeds</div>
-                <div class="mc-kpi-sub">Critical care availability</div>
+            <div class="ed-kpi-box js-stagger-item">
+                <div class="ed-kpi-title">ICU Beds Ready</div>
+                <div class="ed-kpi-num js-counter" data-target="@availableICUBeds">@availableICUBeds</div>
+                <div class="small text-muted">Critical care availability</div>
             </div>
 
-            <div class="mc-kpi-cell js-stagger-item">
-                <div class="mc-kpi-label">Emergency ER Beds</div>
-                <div class="mc-kpi-value js-counter" data-target="@availableEmergencyBeds">@availableEmergencyBeds</div>
-                <div class="mc-kpi-sub">Reported urgent care capacity</div>
+            <div class="ed-kpi-box js-stagger-item">
+                <div class="ed-kpi-title">Emergency ER Beds</div>
+                <div class="ed-kpi-num js-counter" data-target="@availableEmergencyBeds">@availableEmergencyBeds</div>
+                <div class="small text-muted">Reported urgent care capacity</div>
             </div>
         </div>
 
         <!-- Search & Availability Filters -->
-        <div class="mc-surface mc-surface-padded mb-5">
+        <div class="ed-panel mb-5">
             <form method="get" asp-action="Index" class="row g-3 align-items-end">
                 <div class="col-md-4">
                     <label class="form-label" for="emgCitySelect">Filter by City</label>
@@ -112,28 +117,28 @@
                 </div>
 
                 <div class="col-md-3 d-flex gap-2">
-                    <button type="submit" class="mc-btn mc-btn-primary w-100">Apply Filter</button>
+                    <button type="submit" class="ed-btn ed-btn-dark w-100">Apply Filter</button>
                     @if (!string.IsNullOrEmpty(selectedCity) || ambulanceOnly || oxygenOnly || icuOnly)
                     {
-                        <a asp-action="Index" class="mc-btn mc-btn-outline">Reset</a>
+                        <a asp-action="Index" class="ed-btn ed-btn-outline">Reset</a>
                     }
                 </div>
             </form>
         </div>
 
         <!-- Emergency Resources Table -->
-        <div class="mc-table-wrap">
+        <div class="ed-table-wrap">
             <div class="p-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <div>
-                    <div class="mc-eyebrow mb-1">Facility Emergency Overview</div>
-                    <h2 class="font-serif h3 mb-0">Hospital Emergency Resources</h2>
+                    <div class="ed-kicker mb-1"><span class="ed-kicker-line"></span>Facility Emergency Overview</div>
+                    <h2 class="font-playfair h3 mb-0">Hospital Emergency Resources</h2>
                 </div>
                 <span class="small text-muted">Showing @Model.Count facilities</span>
             </div>
 
             @if (Model.Any())
             {
-                <table class="mc-table mc-table-responsive">
+                <table class="ed-table mc-table-responsive">
                     <thead>
                         <tr>
                             <th>Hospital &amp; City</th>
@@ -165,15 +170,15 @@
                                 </td>
 
                                 <td data-label="Ambulances">
-                                    <span class="mc-status-badge @(ambAvailable > 0 ? "mc-status-available" : ambTotal == 0 ? "mc-status-neutral" : "mc-status-unavailable")">
-                                        <span class="mc-status-dot"></span>
+                                    <span class="ed-status @(ambAvailable > 0 ? "ed-status-available" : ambTotal == 0 ? "ed-status-neutral" : "ed-status-unavailable")">
+                                        <span class="ed-status-dot"></span>
                                         @ambAvailable / @ambTotal
                                     </span>
                                 </td>
 
                                 <td data-label="Oxygen">
-                                    <span class="mc-status-badge @(o2Available > 0 ? "mc-status-available" : o2Total == 0 ? "mc-status-neutral" : "mc-status-unavailable")">
-                                        <span class="mc-status-dot"></span>
+                                    <span class="ed-status @(o2Available > 0 ? "ed-status-available" : o2Total == 0 ? "ed-status-neutral" : "ed-status-unavailable")">
+                                        <span class="ed-status-dot"></span>
                                         @o2Available / @o2Total
                                     </span>
                                 </td>
@@ -203,12 +208,12 @@
 
                                 <td data-label="Actions" class="text-end">
                                     <div class="d-inline-flex gap-2">
-                                        <a asp-controller="Hospital" asp-action="Details" asp-route-id="@h.Id" class="mc-btn mc-btn-outline mc-btn-sm">
+                                        <a asp-controller="Hospital" asp-action="Details" asp-route-id="@h.Id" class="ed-btn ed-btn-outline ed-btn-sm">
                                             Details
                                         </a>
                                         @if (User.IsInRole("Admin"))
                                         {
-                                            <a asp-action="Manage" asp-route-hospitalId="@h.Id" class="mc-btn mc-btn-primary mc-btn-sm">
+                                            <a asp-action="Manage" asp-route-hospitalId="@h.Id" class="ed-btn ed-btn-dark ed-btn-sm">
                                                 Manage
                                             </a>
                                         }
@@ -221,12 +226,12 @@
             }
             else
             {
-                <div class="mc-empty border-0">
-                    <h3 class="mc-empty-title">No Emergency Resource Records Found</h3>
-                    <p class="mc-empty-text">
+                <div class="ed-empty border-0">
+                    <h3 class="ed-empty-title">No Emergency Resource Records Found</h3>
+                    <p class="small text-muted mb-3">
                         No hospitals matched the selected city or resource filters.
                     </p>
-                    <a asp-action="Index" class="mc-btn mc-btn-outline mc-btn-sm">Reset Filters</a>
+                    <a asp-action="Index" class="ed-btn ed-btn-outline ed-btn-sm">Reset Filters</a>
                 </div>
             }
         </div>

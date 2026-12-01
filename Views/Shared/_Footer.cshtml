@@ -1,0 +1,67 @@
+@{
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+}
+
+<footer class="mc-footer">
+    <div class="container">
+        <div class="row g-4">
+
+            <div class="col-lg-5 js-footer-col">
+                <a asp-controller="Home" asp-action="Index" class="mc-footer-brand">
+                    MediConnect
+                </a>
+                <p class="mc-footer-desc">
+                    An editorial healthcare availability platform connecting patients, families, and clinics with live hospital beds, blood bank reserves, emergency resources, and specialists.
+                </p>
+                <p class="small mb-0" style="color: var(--color-clay); font-family: var(--font-manrope);">
+                    Emergency Assistance Helpline: <strong>112</strong>
+                </p>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg-2 offset-lg-1 js-footer-col">
+                <div class="mc-footer-heading">Platform</div>
+                <ul class="mc-footer-links">
+                    <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                    <li><a asp-controller="Hospital" asp-action="Index">Hospitals</a></li>
+                    <li><a asp-controller="BloodBank" asp-action="Index">Blood Bank</a></li>
+                    <li><a asp-controller="Emergency" asp-action="Index">Emergency</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg-2 js-footer-col">
+                <div class="mc-footer-heading">Care &amp; Trust</div>
+                <ul class="mc-footer-links">
+                    <li><a asp-controller="Doctors" asp-action="Index">Doctors</a></li>
+                    <li><a asp-controller="Home" asp-action="Privacy">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="col-12 col-md-4 col-lg-2 js-footer-col">
+                <div class="mc-footer-heading">Account</div>
+                <ul class="mc-footer-links">
+                    @if (isAuthenticated)
+                    {
+                        <li><a asp-controller="Account" asp-action="Dashboard">Dashboard</a></li>
+                        <li><a asp-controller="Appointments" asp-action="Index">Appointments</a></li>
+                        <li><a asp-controller="Account" asp-action="Profile">Profile</a></li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li><a asp-controller="Admin" asp-action="Index">Admin Panel</a></li>
+                        }
+                    }
+                    else
+                    {
+                        <li><a asp-controller="Account" asp-action="Login">Sign In</a></li>
+                        <li><a asp-controller="Account" asp-action="Register">Register</a></li>
+                    }
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="mc-footer-bottom">
+            <span>&copy; @DateTime.Now.Year MediConnect. Real-Time Hospital Bed, Blood Bank &amp; Emergency Resource Platform.</span>
+            <span class="font-cormorant fst-italic fs-6" style="color: var(--color-sand);">Healthcare, connected with clarity.</span>
+        </div>
+    </div>
+</footer>

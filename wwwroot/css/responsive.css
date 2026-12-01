@@ -1,38 +1,141 @@
 /* ==========================================================================
-   MediConnect Responsive Layout Rules
+   MediConnect Responsive Rules & Dashboard Styles
    ========================================================================== */
 
+/* ---------- Dashboard & Admin Shell ---------- */
+.ed-kpi-row {
+    background-color: #FFFFFF;
+    border: 1px solid rgb(0 0 0 / 0.06);
+    border-radius: 28px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    box-shadow:
+        0 -12px 40px -16px rgb(0 0 0 / 0.08),
+        0 24px 48px -24px rgb(0 0 0 / 0.14);
+}
+
+.ed-kpi-box {
+    padding: 1.45rem 1.5rem;
+    border-right: 1px solid var(--color-border-dark);
+}
+
+.ed-kpi-box:last-child {
+    border-right: none;
+}
+
+.ed-kpi-num {
+    font-family: var(--font-instrument);
+    font-size: 2.55rem;
+    line-height: 1;
+    color: var(--color-charcoal);
+    margin: 0.35rem 0;
+}
+
+.ed-kpi-title {
+    font-family: var(--font-manrope);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-blood);
+}
+
+.ed-sidebar-nav {
+    background-color: var(--color-sand);
+    border: 1px solid rgb(0 0 0 / 0.07);
+    border-radius: 28px;
+    padding: 1.75rem;
+    box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.14);
+}
+
+.ed-sidebar-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid rgba(41, 42, 40, 0.12);
+    font-family: var(--font-manrope);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-charcoal);
+}
+
+.ed-sidebar-link:last-child {
+    border-bottom: none;
+}
+
+.ed-sidebar-link:hover {
+    color: var(--color-burgundy);
+}
+
+/* ---------- Responsive Breakpoints ---------- */
 @media (max-width: 991.98px) {
-    .home-hero-inset-img {
+    .ed-hero-photo-inset {
         left: 1rem;
         width: 48%;
-        height: 170px;
+        height: 175px;
     }
 
-    .home-stat-cell {
+    .ed-blood-ledger {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ed-emergency-metric {
         border-right: none;
-        border-bottom: 1px solid rgba(52, 58, 53, 0.16);
+        border-bottom: 1px solid var(--color-border-light);
     }
 
-    .home-stat-cell:last-child {
+    .ed-emergency-metric:last-child {
         border-bottom: none;
+    }
+
+    .ed-doctor-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .ed-kpi-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ed-kpi-box:nth-child(2) {
+        border-right: none;
+    }
+
+    .ed-kpi-box:nth-child(1),
+    .ed-kpi-box:nth-child(2) {
+        border-bottom: 1px solid var(--color-border-dark);
     }
 }
 
 @media (max-width: 767.98px) {
-    .home-hero-inset-img {
+    .ed-hero-photo-inset {
         display: none;
     }
 
-    .home-hero-visual {
+    .ed-hero-visual-wrap {
         padding-bottom: 0;
     }
 
-    .home-hero-caption {
-        text-align: left;
+    .ed-doctor-row {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
     }
 
-    /* Responsive Stacked Tables on Mobile */
+    .ed-kpi-row {
+        grid-template-columns: 1fr;
+    }
+
+    .ed-kpi-box {
+        border-right: none;
+        border-bottom: 1px solid var(--color-border-dark);
+    }
+
+    .ed-kpi-box:last-child {
+        border-bottom: none;
+    }
+
+    /* Responsive Stacked Tables */
     .mc-table-responsive thead {
         display: none;
     }
@@ -47,10 +150,8 @@
 
     .mc-table-responsive tr {
         margin-bottom: 1rem;
-        border: 1px solid var(--color-stone);
-        border-radius: var(--radius-sm);
+        border: 1px solid var(--color-border-dark);
         background-color: var(--color-cream);
-        overflow: hidden;
     }
 
     .mc-table-responsive td {
@@ -59,16 +160,17 @@
         align-items: center;
         text-align: right;
         padding: 0.7rem 1rem !important;
-        border-bottom: 1px solid var(--color-stone-light) !important;
+        border-bottom: 1px solid rgba(41, 42, 40, 0.1) !important;
     }
 
     .mc-table-responsive td::before {
         content: attr(data-label);
+        font-family: var(--font-manrope);
         font-size: 0.72rem;
         font-weight: 600;
         text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: var(--color-forest);
+        letter-spacing: 0.08em;
+        color: var(--color-charcoal-soft);
         text-align: left;
         padding-right: 0.75rem;
     }

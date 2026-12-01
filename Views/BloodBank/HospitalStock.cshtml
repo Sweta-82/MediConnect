@@ -6,9 +6,9 @@
 
     string GetStatusClass(int units)
     {
-        if (units == 0) return "mc-status-unavailable";
-        if (units <= 5) return "mc-status-limited";
-        return "mc-status-available";
+        if (units == 0) return "ed-status-unavailable";
+        if (units <= 5) return "ed-status-limited";
+        return "ed-status-available";
     }
 
     string GetStatusText(int units)
@@ -19,7 +19,7 @@
     }
 }
 
-<section class="mc-page-hero">
+<section class="ed-page-band ed-band-burgundy">
     <div class="container">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -31,22 +31,14 @@
 
         <div class="row align-items-end g-4">
             <div class="col-lg-8">
-                <div class="mc-eyebrow">Facility Blood Reserves</div>
-                <h1 class="mc-page-hero-title">@Model.HospitalName</h1>
-                <p class="mc-page-hero-desc">
-                    @Model.Address, @Model.City
-                    @if (!string.IsNullOrWhiteSpace(Model.ContactNumber))
-                    {
-                        <span> &bull; Contact: <strong>@Model.ContactNumber</strong></span>
-                    }
-                    &bull; Total Units Available: <strong>@totalUnits</strong>
-                </p>
+                <div class="ed-kicker" style="color: var(--color-clay);"><span class="ed-kicker-line"></span>Facility Reserves</div>
+                <h1 class="ed-section-heading mb-2">@Model.HospitalName</h1>
+                <p class="mb-0">@Model.Address, @Model.City &bull; Total Available Units: <strong>@totalUnits</strong></p>
             </div>
-
             @if (User.IsInRole("Admin"))
             {
                 <div class="col-lg-4 text-lg-end">
-                    <a asp-action="ManageStock" asp-route-hospitalId="@Model.Id" class="mc-btn mc-btn-primary mc-btn-sm">
+                    <a asp-action="ManageStock" asp-route-hospitalId="@Model.Id" class="ed-btn ed-btn-ivory ed-btn-sm">
                         Update Blood Stock
                     </a>
                 </div>
@@ -57,7 +49,6 @@
 
 <section class="py-5">
     <div class="container">
-
         @if (TempData["Success"] != null)
         {
             <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
@@ -69,31 +60,24 @@
         <div class="mc-blood-grid mb-5">
             @foreach (var stock in Model.BloodStocks.OrderBy(b => b.BloodGroup))
             {
-                var statusClass = GetStatusClass(stock.AvailableUnits);
-                var statusText = GetStatusText(stock.AvailableUnits);
-
                 <div class="mc-blood-card">
                     <div class="mc-blood-type">@stock.BloodGroup</div>
-                    <div class="mc-blood-units">@stock.AvailableUnits <span class="small fw-normal text-muted">units</span></div>
+                    <div class="mc-blood-units">@stock.AvailableUnits <span class="small font-dm text-muted">units</span></div>
                     <div>
-                        <span class="mc-status-badge @statusClass" style="font-size:0.65rem; padding: 0.22rem 0.5rem;">
-                            <span class="mc-status-dot"></span>
-                            @statusText
+                        <span class="ed-status @GetStatusClass(stock.AvailableUnits)" style="font-size: 0.65rem;">
+                            <span class="ed-status-dot"></span>
+                            @GetStatusText(stock.AvailableUnits)
                         </span>
                     </div>
-                    <small class="text-muted" style="font-size: 0.72rem;">
-                        @stock.LastUpdated.ToLocalTime().ToString("dd MMM, HH:mm")
-                    </small>
+                    <small class="text-muted" style="font-size: 0.72rem;">@stock.LastUpdated.ToLocalTime().ToString("dd MMM, HH:mm")</small>
                 </div>
             }
         </div>
 
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-3 border-top">
-            <a asp-action="Index" class="mc-editorial-link">
-                &larr; Back to Blood Bank Search
-            </a>
-            <a asp-controller="Hospital" asp-action="Details" asp-route-id="@Model.Id" class="mc-editorial-link">
-                View Full Hospital Details <span class="mc-arrow" aria-hidden="true">&rarr;</span>
+        <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+            <a asp-action="Index" class="ed-link">&larr; Back to Blood Bank</a>
+            <a asp-controller="Hospital" asp-action="Details" asp-route-id="@Model.Id" class="ed-link">
+                Hospital Details <span class="ed-arrow">&rarr;</span>
             </a>
         </div>
     </div>

@@ -1,64 +1,58 @@
 /* ==========================================================================
-   MediConnect Design Tokens & Variables
-   Warm Ivory (#E9E6DF), Forest Green (#354A3D), Muted Stone (#C5BFB4),
-   Earthy Brown (#8A6043), Soft Cream (#F7F5F0), Charcoal (#343A35)
+   MediConnect Editorial Design System – Variables & Tokens
    ========================================================================== */
 
 :root {
-    /* Core Brand Palette */
-    --color-ivory: #E9E6DF;
-    --color-forest: #354A3D;
-    --color-forest-deep: #27372D;
-    --color-forest-tint: rgba(53, 74, 61, 0.08);
-    --color-stone: #C5BFB4;
-    --color-stone-light: #DBD6CC;
-    --color-earth: #8A6043;
-    --color-earth-tint: rgba(138, 96, 67, 0.12);
-    --color-cream: #F7F5F0;
-    --color-charcoal: #343A35;
-    --color-charcoal-muted: #585F59;
+    /* Core Section Color Identities */
+    --color-ivory: #F5F0E8;        /* Main background */
+    --color-charcoal: #292A28;     /* Typography & dark Emergency/Footer band */
+    --color-sage: #A7A99A;         /* Hospital Availability section */
+    --color-clay: #B98E70;         /* Highlights & subtle editorial accents */
+    --color-sand: #D9D0C3;         /* Secondary backgrounds & closing CTA */
+    --color-blood: #A31D1D;        /* Hospital & clinical blood-red primary accent */
+    --color-blood-soft: rgba(163, 29, 29, 0.08);
+    --color-burgundy: #8C1D1B;     /* Blood Bank & clinical crimson accent */
+    --color-dusty-blue: #657D83;   /* Doctors section */
 
-    /* Restrained & Accessible Resource Status Indicators */
-    --status-available: #355E44;
-    --status-available-bg: #DCE6DF;
-    --status-available-border: #B9CCB9;
+    /* Soft Warm Surface Tints */
+    --color-cream: #FAF7F2;
+    --color-charcoal-soft: #4B4D49;
+    --color-ivory-muted: rgba(245, 240, 232, 0.8);
+    --color-border-dark: rgba(41, 42, 40, 0.16);
+    --color-border-light: rgba(245, 240, 232, 0.24);
 
-    --status-limited: #8C5E2A;
-    --status-limited-bg: #EFE4D4;
-    --status-limited-border: #DEC7A6;
+    /* Restrained Accessible Status Colors */
+    --status-available: #2F523B;
+    --status-available-bg: #DCE6DD;
+    --status-limited: #87552B;
+    --status-limited-bg: #EFE2D2;
+    --status-unavailable: #A31D1D;
+    --status-unavailable-bg: #F6DCDC;
+    --status-neutral: #585A56;
+    --status-neutral-bg: #E5DFD6;
 
-    --status-unavailable: #8C3B3B;
-    --status-unavailable-bg: #EFE0DF;
-    --status-unavailable-border: #DFBDBB;
+    /* Expressive Multi-Font Typography Stack */
+    --font-playfair: 'Playfair Display', Georgia, serif;
+    --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+    --font-instrument: 'Instrument Serif', Georgia, serif;
+    --font-dm: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-manrope: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
 
-    --status-neutral: #585F59;
-    --status-neutral-bg: #E1DDD5;
-    --status-neutral-border: #C5BFB4;
-
-    /* Typography */
-    --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-
-    /* Spacing & Layout */
-    --nav-height: 84px;
-    --section-space-lg: clamp(4.5rem, 8vw, 7.5rem);
-    --section-space-md: clamp(3rem, 5vw, 5rem);
-    --radius-none: 0px;
-    --radius-xs: 2px;
-    --radius-sm: 4px;
-    --radius-md: 8px;
+    /* Layout & Geometry */
+    --nav-height: 80px;
+    --space-section: clamp(4.5rem, 8.5vw, 8rem);
+    --space-band: clamp(3.5rem, 6vw, 5.5rem);
+    --radius-sharp: 0px;
+    --radius-subtle: 2px;
+    --radius-soft: 4px;
     --radius-pill: 999px;
+    --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 
-    /* Borders & Transitions */
-    --border-hairline: 1px solid var(--color-stone);
-    --border-subtle: 1px solid rgba(52, 58, 53, 0.12);
-    --transition-smooth: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-
-    /* Bootstrap Overrides */
-    --bs-body-font-family: var(--font-sans);
+    /* Bootstrap System Overrides */
+    --bs-body-font-family: var(--font-dm);
     --bs-body-bg: var(--color-ivory);
     --bs-body-color: var(--color-charcoal);
-    --bs-border-color: var(--color-stone);
-    --bs-primary: var(--color-forest);
-    --bs-primary-rgb: 53, 74, 61;
+    --bs-border-color: var(--color-border-dark);
+    --bs-primary: var(--color-charcoal);
+    --bs-primary-rgb: 41, 42, 40;
 }

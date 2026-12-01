@@ -6,24 +6,30 @@
 
     string GetStatusBadge(string status) => status switch
     {
-        "Approved" => "mc-status-available",
-        "Rejected" or "Cancelled" => "mc-status-unavailable",
-        _ => "mc-status-limited"
+        "Approved" => "ed-status-available",
+        "Rejected" or "Cancelled" => "ed-status-unavailable",
+        _ => "ed-status-limited"
     };
 }
 
-<section class="mc-page-hero">
+<!-- Sand Editorial Hero -->
+<section class="ed-page-band ed-band-sand">
     <div class="container">
         <div class="row align-items-end g-4">
             <div class="col-lg-8">
-                <div class="mc-eyebrow">Consultation Schedule</div>
-                <h1 class="mc-page-hero-title">Your healthcare <em>appointments.</em></h1>
-                <p class="mc-page-hero-desc">
+                <div class="ed-kicker" style="color: var(--color-blood);">
+                    <span class="ed-kicker-line"></span>
+                    Consultation Schedule
+                </div>
+                <h1 class="ed-section-heading mb-3">
+                    Your healthcare <span class="serif-alt" style="color: var(--color-blood);">appointments.</span>
+                </h1>
+                <p class="ed-body-copy mb-0">
                     Track your consultation requests, scheduled dates, specialist details, and approval status.
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
-                <a asp-controller="Doctors" asp-action="Index" class="mc-btn mc-btn-primary">
+                <a asp-controller="Doctors" asp-action="Index" class="ed-btn ed-btn-dark">
                     Find a Doctor
                 </a>
             </div>
@@ -44,18 +50,25 @@
 
         @if (!list.Any())
         {
-            <div class="mc-empty">
-                <h2 class="mc-empty-title">No Appointments Yet</h2>
-                <p class="mc-empty-text">You have not requested any medical consultations yet.</p>
-                <a asp-controller="Doctors" asp-action="Index" class="mc-btn mc-btn-primary mc-btn-sm">
+            <div class="ed-empty">
+                <h2 class="ed-empty-title">No Appointments Yet</h2>
+                <p class="small text-muted mb-3">You have not requested any medical consultations yet.</p>
+                <a asp-controller="Doctors" asp-action="Index" class="ed-btn ed-btn-dark ed-btn-sm">
                     Explore Doctors
                 </a>
             </div>
         }
         else
         {
-            <div class="mc-table-wrap">
-                <table class="mc-table mc-table-responsive">
+            <div class="ed-table-wrap">
+                <div class="p-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                        <div class="ed-kicker mb-1"><span class="ed-kicker-line"></span>Patient Ledger</div>
+                        <h2 class="font-playfair h3 mb-0">Scheduled Consultations</h2>
+                    </div>
+                    <span class="small text-muted">@list.Count appointment@(list.Count == 1 ? "" : "s")</span>
+                </div>
+                <table class="ed-table mc-table-responsive">
                     <thead>
                         <tr>
                             <th>Doctor</th>
@@ -74,8 +87,8 @@
                                 <td data-label="Hospital">@appointment.Doctor?.Hospital</td>
                                 <td data-label="Appointment Date">@appointment.AppointmentDate.ToString("dd MMM yyyy, hh:mm tt")</td>
                                 <td data-label="Status">
-                                    <span class="mc-status-badge @GetStatusBadge(appointment.Status)">
-                                        <span class="mc-status-dot"></span>
+                                    <span class="ed-status @GetStatusBadge(appointment.Status)">
+                                        <span class="ed-status-dot"></span>
                                         @appointment.Status
                                     </span>
                                 </td>

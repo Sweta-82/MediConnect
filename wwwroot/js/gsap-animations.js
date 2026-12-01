@@ -34,18 +34,23 @@
         }
 
         // 2. Hero Editorial Word-by-Word Reveal
-        const heroHeading = document.querySelector(".js-hero-words");
-        if (heroHeading) {
-            splitHeadingWords(heroHeading);
-            const wordInners = heroHeading.querySelectorAll(".gsap-word-inner");
-            gsap.from(wordInners, {
-                yPercent: 110,
-                opacity: 0,
-                duration: 0.9,
-                stagger: 0.08,
-                ease: "power3.out",
-                clearProps: "transform,opacity"
+        const heroHeadings = document.querySelectorAll(".js-hero-words");
+        if (heroHeadings.length) {
+            const allInners = [];
+            heroHeadings.forEach((heading) => {
+                splitHeadingWords(heading);
+                heading.querySelectorAll(".gsap-word-inner").forEach((el) => allInners.push(el));
             });
+            if (allInners.length) {
+                gsap.from(allInners, {
+                    yPercent: 110,
+                    opacity: 0,
+                    duration: 0.9,
+                    stagger: 0.08,
+                    ease: "power3.out",
+                    clearProps: "transform,opacity"
+                });
+            }
         }
 
         // 3. Hero Supporting Content Fade & Slide
@@ -64,7 +69,7 @@
 
         // 4. Image Clip-Path Mask Reveals (Hero + Scroll Sections)
         document.querySelectorAll(".js-clip-reveal").forEach(function (el) {
-            const isHero = el.closest(".home-hero") !== null;
+            const isHero = el.closest(".ed-hero, .home-hero") !== null;
             const animConfig = {
                 clipPath: "inset(0% 0% 0% 0%)",
                 opacity: 1,
@@ -89,8 +94,45 @@
             }
         });
 
-        // 5. Scroll-Triggered Fade-Up Sections
+        // 5. Scroll-Triggered Low-to-High Opacity Color & Content Reveal per Section
         if (typeof ScrollTrigger !== "undefined") {
+            document.querySelectorAll(".js-color-band").forEach(function (band) {
+                gsap.fromTo(
+                    band,
+                    { "--band-alpha": 0.1 },
+                    {
+                        "--band-alpha": 1,
+                        ease: "none",
+                        scrollTrigger: {
+                            trigger: band,
+                            start: "top 92%",
+                            end: "top 32%",
+                            scrub: true
+                        }
+                    }
+                );
+
+                const inner = band.querySelector(".container");
+                if (inner) {
+                    gsap.fromTo(
+                        inner,
+                        { opacity: 0.2 },
+                        {
+                            opacity: 1,
+                            duration: 0.85,
+                            ease: "power2.out",
+                            clearProps: "opacity",
+                            scrollTrigger: {
+                                trigger: band,
+                                start: "top 86%",
+                                once: true
+                            }
+                        }
+                    );
+                }
+            });
+
+            // 6. Scroll-Triggered Fade-Up Elements
             document.querySelectorAll(".js-reveal-up").forEach(function (el) {
                 gsap.from(el, {
                     y: 28,

@@ -1,0 +1,134 @@
+/* ==========================================================================
+   MediConnect Typography System
+   Expressive combination of Playfair Display, Cormorant Garamond,
+   Instrument Serif, DM Sans, and Manrope.
+   ========================================================================== */
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    background-color: var(--paper, #F7F7F5);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-dm);
+    font-weight: 400;
+    background-color: var(--paper, #F7F7F5);
+    color: var(--color-charcoal);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+.font-playfair { font-family: var(--font-playfair); }
+.font-cormorant { font-family: var(--font-cormorant); }
+.font-instrument { font-family: var(--font-instrument); }
+.font-dm { font-family: var(--font-dm); }
+.font-manrope { font-family: var(--font-manrope); }
+
+/* Intentional hierarchy: avoid uniform bold headings */
+h1, h2 {
+    font-family: var(--font-playfair);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-top: 0;
+}
+
+h3, h4 {
+    font-family: var(--font-cormorant);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-top: 0;
+}
+
+h5, h6 {
+    font-family: var(--font-manrope);
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+p {
+    font-family: var(--font-dm);
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+/* Expressive Editorial Title Scales */
+.ed-kicker {
+    font-family: var(--font-manrope);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 1.15rem;
+}
+
+.ed-kicker-line {
+    width: 28px;
+    height: 1px;
+    background-color: currentColor;
+    opacity: 0.65;
+    display: inline-block;
+}
+
+.ed-hero-heading {
+    font-family: var(--font-playfair);
+    font-size: clamp(3.35rem, 8vw, 6.8rem);
+    font-weight: 400;
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+    color: var(--color-charcoal);
+}
+
+.ed-hero-display {
+    font-family: var(--font-cormorant);
+    font-size: clamp(3.35rem, 8.6vw, 7.8rem);
+    font-weight: 300;
+    line-height: 0.96;
+    letter-spacing: -0.025em;
+    color: #1F201E;
+}
+
+.ed-hero-heading .italic-accent {
+    font-family: var(--font-instrument);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--color-burgundy);
+}
+
+.ed-section-heading {
+    font-family: var(--font-playfair);
+    font-size: clamp(2.4rem, 4.8vw, 4.1rem);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+}
+
+.ed-section-heading .serif-alt {
+    font-family: var(--font-cormorant);
+    font-style: italic;
+    font-weight: 400;
+}
+
+.ed-sub-editorial {
+    font-family: var(--font-cormorant);
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    font-weight: 400;
+    line-height: 1.38;
+}
+
+.ed-body-copy {
+    font-family: var(--font-dm);
+    font-size: 1rem;
+    line-height: 1.72;
+    max-width: 54ch;
+}

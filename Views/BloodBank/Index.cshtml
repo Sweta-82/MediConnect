@@ -14,9 +14,9 @@
 
     string GetStatusClass(int units)
     {
-        if (units == 0) return "mc-status-unavailable";
-        if (units <= 5) return "mc-status-limited";
-        return "mc-status-available";
+        if (units == 0) return "ed-status-unavailable";
+        if (units <= 5) return "ed-status-limited";
+        return "ed-status-available";
     }
 
     string GetStatusText(int units)
@@ -27,18 +27,19 @@
     }
 }
 
-<!-- Page Editorial Hero -->
-<section class="mc-page-hero">
+<!-- Deep Burgundy Editorial Hero -->
+<section class="ed-page-band ed-band-burgundy">
     <div class="container">
-        <div class="row align-items-end g-4">
-            <div class="col-lg-8">
-                <div class="mc-eyebrow">Blood Bank Inventory</div>
-                <h1 class="mc-page-hero-title">Every drop <em>matters.</em></h1>
-                <p class="mc-page-hero-desc">
-                    Explore blood availability across hospitals and find the blood group you need across all eight standard types.
-                </p>
-            </div>
+        <div class="ed-kicker" style="color: #F6DCDC;">
+            <span class="ed-kicker-line"></span>
+            Blood Bank Availability
         </div>
+        <h1 class="ed-section-heading mb-3">
+            Every drop <span class="serif-alt" style="color: #F6DCDC;">matters.</span>
+        </h1>
+        <p class="ed-body-copy mb-0">
+            Explore blood stock availability across partner hospitals and locate the blood group you need across all eight types.
+        </p>
     </div>
 </section>
 
@@ -53,36 +54,32 @@
             </div>
         }
 
-        <!-- KPI Summary Strip -->
-        <div class="mc-kpi-strip mb-4 js-stagger-group" style="grid-template-columns: repeat(3, 1fr);">
-            <div class="mc-kpi-cell js-stagger-item">
-                <div class="mc-kpi-label">Available Units</div>
-                <div class="mc-kpi-value js-counter" data-target="@totalUnits">@totalUnits</div>
-                <div class="mc-kpi-sub">Across registered facilities</div>
+        <!-- Metrics Strip -->
+        <div class="ed-kpi-row mb-5 js-stagger-group" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="ed-kpi-box js-stagger-item">
+                <div class="ed-kpi-title">Available Units</div>
+                <div class="ed-kpi-num js-counter" data-target="@totalUnits">@totalUnits</div>
+                <div class="small text-muted">Across hospital blood banks</div>
             </div>
-
-            <div class="mc-kpi-cell js-stagger-item">
-                <div class="mc-kpi-label">Low Stock Alerts</div>
-                <div class="mc-kpi-value js-counter" data-target="@lowStockCount">@lowStockCount</div>
-                <div class="mc-kpi-sub">5 units or fewer remaining</div>
+            <div class="ed-kpi-box js-stagger-item">
+                <div class="ed-kpi-title">Low Stock</div>
+                <div class="ed-kpi-num js-counter" data-target="@lowStockCount">@lowStockCount</div>
+                <div class="small text-muted">5 units or fewer</div>
             </div>
-
-            <div class="mc-kpi-cell js-stagger-item">
-                <div class="mc-kpi-label">Out of Stock Entries</div>
-                <div class="mc-kpi-value js-counter" data-target="@outOfStockCount">@outOfStockCount</div>
-                <div class="mc-kpi-sub">Currently depleted groups</div>
+            <div class="ed-kpi-box js-stagger-item">
+                <div class="ed-kpi-title">Out of Stock</div>
+                <div class="ed-kpi-num js-counter" data-target="@outOfStockCount">@outOfStockCount</div>
+                <div class="small text-muted">Depleted entries</div>
             </div>
         </div>
 
-        <!-- Blood Group Selector & City Filter -->
-        <div class="mc-surface mc-surface-padded mb-5">
+        <!-- Selector & Filter -->
+        <div class="ed-panel mb-5">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                <label class="form-label mb-0">Select Blood Group</label>
+                <label class="form-label mb-0">Filter by Blood Group</label>
                 @if (!string.IsNullOrEmpty(selectedGroup) || !string.IsNullOrEmpty(selectedCity))
                 {
-                    <a asp-action="Index" class="mc-editorial-link small">
-                        Clear All Filters <span class="mc-arrow" aria-hidden="true">&rarr;</span>
-                    </a>
+                    <a asp-action="Index" class="ed-link small">Clear Filters <span class="ed-arrow">&rarr;</span></a>
                 }
             </div>
 
@@ -108,8 +105,7 @@
 
             <form method="get" asp-action="Index" class="row g-3 align-items-end pt-3 border-top">
                 <input type="hidden" name="bloodGroup" value="@selectedGroup" />
-
-                <div class="col-md-6 col-lg-5">
+                <div class="col-md-5">
                     <label class="form-label" for="bloodCitySelect">Filter by City</label>
                     <select name="city" id="bloodCitySelect" class="form-select">
                         <option value="">All Cities</option>
@@ -126,34 +122,31 @@
                         }
                     </select>
                 </div>
-
                 <div class="col-md-3">
-                    <button type="submit" class="mc-btn mc-btn-primary w-100">
-                        Apply Filter
-                    </button>
+                    <button type="submit" class="ed-btn ed-btn-burgundy w-100">Apply Filter</button>
                 </div>
             </form>
         </div>
 
         <!-- Blood Stock Table -->
-        <div class="mc-table-wrap">
-            <div class="p-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div class="ed-table-wrap">
+            <div class="p-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2" style="background-color: var(--color-cream);">
                 <div>
-                    <div class="mc-eyebrow mb-1">Hospital Reserves</div>
-                    <h2 class="font-serif h3 mb-0">
+                    <div class="ed-kicker mb-1" style="color: var(--color-burgundy);"><span class="ed-kicker-line"></span>Inventory Ledger</div>
+                    <h2 class="font-playfair h3 mb-0">
                         Hospital Blood Stock
                         @if (!string.IsNullOrEmpty(selectedGroup))
                         {
-                            <span class="ms-2 fst-italic" style="color: var(--color-earth);">(@selectedGroup)</span>
+                            <span class="font-cormorant fst-italic" style="color: var(--color-burgundy);">(@selectedGroup)</span>
                         }
                     </h2>
                 </div>
-                <span class="small text-muted">Showing @Model.Count records</span>
+                <span class="small text-muted">@Model.Count records</span>
             </div>
 
             @if (Model.Any())
             {
-                <table class="mc-table mc-table-responsive">
+                <table class="ed-table mc-table-responsive">
                     <thead>
                         <tr>
                             <th>Hospital &amp; City</th>
@@ -161,16 +154,12 @@
                             <th>Available Units</th>
                             <th>Status</th>
                             <th>Last Updated</th>
-                            <th>Contact</th>
                             <th class="text-end">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach (var stock in Model)
                         {
-                            var statusClass = GetStatusClass(stock.AvailableUnits);
-                            var statusText = GetStatusText(stock.AvailableUnits);
-
                             <tr>
                                 <td data-label="Hospital">
                                     <div class="fw-semibold">
@@ -180,48 +169,27 @@
                                     </div>
                                     <small class="text-muted">@stock.Hospital?.City</small>
                                 </td>
-
                                 <td data-label="Blood Group">
-                                    <span class="font-serif fs-4 fw-semibold text-navy">@stock.BloodGroup</span>
+                                    <span class="font-instrument fs-3" style="color: var(--color-burgundy);">@stock.BloodGroup</span>
                                 </td>
-
                                 <td data-label="Available Units">
-                                    <strong>@stock.AvailableUnits</strong>
-                                    <span class="small text-muted">units</span>
+                                    <strong>@stock.AvailableUnits</strong> <span class="small text-muted">units</span>
                                 </td>
-
                                 <td data-label="Status">
-                                    <span class="mc-status-badge @statusClass">
-                                        <span class="mc-status-dot"></span>
-                                        @statusText
+                                    <span class="ed-status @GetStatusClass(stock.AvailableUnits)">
+                                        <span class="ed-status-dot"></span>
+                                        @GetStatusText(stock.AvailableUnits)
                                     </span>
                                 </td>
-
                                 <td data-label="Last Updated">
                                     <small class="text-muted">@stock.LastUpdated.ToLocalTime().ToString("dd MMM yyyy, HH:mm")</small>
                                 </td>
-
-                                <td data-label="Contact">
-                                    @if (!string.IsNullOrWhiteSpace(stock.Hospital?.ContactNumber))
-                                    {
-                                        <a href="tel:@stock.Hospital.ContactNumber" class="small fw-medium">@stock.Hospital.ContactNumber</a>
-                                    }
-                                    else
-                                    {
-                                        <span class="small text-muted">Not listed</span>
-                                    }
-                                </td>
-
                                 <td data-label="Actions" class="text-end">
                                     <div class="d-inline-flex gap-2">
-                                        <a asp-action="HospitalStock" asp-route-hospitalId="@stock.HospitalId" class="mc-btn mc-btn-outline mc-btn-sm">
-                                            All Groups
-                                        </a>
+                                        <a asp-action="HospitalStock" asp-route-hospitalId="@stock.HospitalId" class="ed-btn ed-btn-outline ed-btn-sm">All Groups</a>
                                         @if (User.IsInRole("Admin"))
                                         {
-                                            <a asp-action="ManageStock" asp-route-hospitalId="@stock.HospitalId" class="mc-btn mc-btn-primary mc-btn-sm">
-                                                Edit
-                                            </a>
+                                            <a asp-action="ManageStock" asp-route-hospitalId="@stock.HospitalId" class="ed-btn ed-btn-burgundy ed-btn-sm">Update</a>
                                         }
                                     </div>
                                 </td>
@@ -232,12 +200,10 @@
             }
             else
             {
-                <div class="mc-empty border-0">
-                    <h3 class="mc-empty-title">No Blood Stock Records Found</h3>
-                    <p class="mc-empty-text">
-                        No hospital records matched the selected blood group or city criteria.
-                    </p>
-                    <a asp-action="Index" class="mc-btn mc-btn-outline mc-btn-sm">Reset Filters</a>
+                <div class="ed-empty border-0">
+                    <h3 class="ed-empty-title">No Blood Stock Records Found</h3>
+                    <p class="small text-muted mb-3">No hospital blood stock matched your filter selection.</p>
+                    <a asp-action="Index" class="ed-btn ed-btn-outline ed-btn-sm">Reset Filters</a>
                 </div>
             }
         </div>
