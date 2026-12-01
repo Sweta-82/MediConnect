@@ -1,141 +1,129 @@
 ﻿@model MediConnect.Models.Hospital
 
 @{
-    ViewData["Title"] = $"Update {Model.HospitalName}";
+    ViewData["Title"] = $"Edit {Model.HospitalName}";
 }
 
-<div class="container my-3">
+<section class="mc-page-hero">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Hospital" asp-action="Index">Hospitals</a></li>
+                <li class="breadcrumb-item"><a asp-action="Details" asp-route-id="@Model.Id">@Model.HospitalName</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Edit</li>
+            </ol>
+        </nav>
+        <div class="mc-eyebrow">Hospital Administration</div>
+        <h1 class="mc-page-hero-title">Update <em>@Model.HospitalName.</em></h1>
+        <p class="mc-page-hero-desc">
+            Adjust real-time bed counts across wards and update hospital contact details.
+        </p>
+    </div>
+</section>
 
-    <!-- Breadcrumb -->
-    <nav aria-label="breadcrumb" class="mb-3">
-        <ol class="breadcrumb small mb-0">
-            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
-            <li class="breadcrumb-item"><a asp-controller="Hospital" asp-action="Index">Hospitals</a></li>
-            <li class="breadcrumb-item"><a asp-action="Details" asp-route-id="@Model.Id">@Model.HospitalName</a></li>
-            <li class="breadcrumb-item active" aria-current="page">Edit Beds</li>
-        </ol>
-    </nav>
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="mc-surface mc-surface-padded">
+                    <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="Id" />
 
-    <div class="row justify-content-center">
-        <div class="col-lg-8">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-4"></div>
 
-            <div class="mc-card">
+                        <div class="mc-eyebrow">1. Facility Identity</div>
 
-                <div class="mb-3 pb-2 border-bottom">
-                    <h1 class="h3 mb-1">Edit Hospital &amp; Bed Capacity</h1>
-                    <p class="text-muted small mb-0">
-                        Update available bed counts and contact information for <strong>@Model.HospitalName</strong>.
-                    </p>
-                </div>
-
-                <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
-                    @Html.AntiForgeryToken()
-                    <input type="hidden" asp-for="Id" />
-
-                    <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3"></div>
-
-                    <!-- Hospital Identity -->
-                    <h2 class="h5 mb-3">1. Facility Details</h2>
-
-                    <div class="mb-3">
-                        <label asp-for="HospitalName" class="form-label">Hospital Name *</label>
-                        <input asp-for="HospitalName" class="form-control" required />
-                        <span asp-validation-for="HospitalName" class="text-danger small"></span>
-                    </div>
-
-                    <div class="row g-2 mb-3">
-                        <div class="col-md-7">
-                            <label asp-for="Address" class="form-label">Street Address *</label>
-                            <input asp-for="Address" class="form-control" required />
-                            <span asp-validation-for="Address" class="text-danger small"></span>
+                        <div class="mb-3">
+                            <label asp-for="HospitalName" class="form-label">Hospital Name *</label>
+                            <input asp-for="HospitalName" class="form-control" required />
+                            <span asp-validation-for="HospitalName" class="text-danger"></span>
                         </div>
-                        <div class="col-md-5">
-                            <label asp-for="City" class="form-label">City *</label>
-                            <input asp-for="City" class="form-control" required />
-                            <span asp-validation-for="City" class="text-danger small"></span>
-                        </div>
-                    </div>
 
-                    <div class="mb-4">
-                        <label asp-for="ContactNumber" class="form-label">Contact / Dispatch Line</label>
-                        <input asp-for="ContactNumber" class="form-control" />
-                        <span asp-validation-for="ContactNumber" class="text-danger small"></span>
-                    </div>
-
-                    <!-- Ward Bed Allocations -->
-                    <h2 class="h5 mb-2">2. Bed Availability</h2>
-                    <p class="text-muted small mb-3">Update current available counts. Available beds must not exceed total ward capacity.</p>
-
-                    <div class="row g-3 mb-4">
-                        <!-- General Ward -->
-                        <div class="col-md-6">
-                            <div class="p-3 border rounded bg-white">
-                                <label class="fw-semibold small mb-2 d-block">General Ward</label>
-                                <div class="mb-2">
-                                    <label asp-for="GeneralTotalBeds" class="form-label text-muted small">Total Capacity</label>
-                                    <input asp-for="GeneralTotalBeds" type="number" min="0" class="form-control" />
-                                    <span asp-validation-for="GeneralTotalBeds" class="text-danger small"></span>
-                                </div>
-                                <div>
-                                    <label asp-for="GeneralAvailableBeds" class="form-label text-muted small">Currently Available</label>
-                                    <input asp-for="GeneralAvailableBeds" type="number" min="0" class="form-control" />
-                                    <span asp-validation-for="GeneralAvailableBeds" class="text-danger small"></span>
-                                </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-7">
+                                <label asp-for="Address" class="form-label">Street Address *</label>
+                                <input asp-for="Address" class="form-control" required />
+                                <span asp-validation-for="Address" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-5">
+                                <label asp-for="City" class="form-label">City *</label>
+                                <input asp-for="City" class="form-control" required />
+                                <span asp-validation-for="City" class="text-danger"></span>
                             </div>
                         </div>
 
-                        <!-- ICU -->
-                        <div class="col-md-6">
-                            <div class="p-3 border rounded bg-white">
-                                <label class="fw-semibold small mb-2 d-block">ICU (Critical Care)</label>
-                                <div class="mb-2">
-                                    <label asp-for="ICUTotalBeds" class="form-label text-muted small">Total Capacity</label>
-                                    <input asp-for="ICUTotalBeds" type="number" min="0" class="form-control" />
-                                    <span asp-validation-for="ICUTotalBeds" class="text-danger small"></span>
-                                </div>
-                                <div>
-                                    <label asp-for="ICUAvailableBeds" class="form-label text-muted small">Currently Available</label>
-                                    <input asp-for="ICUAvailableBeds" type="number" min="0" class="form-control" />
-                                    <span asp-validation-for="ICUAvailableBeds" class="text-danger small"></span>
-                                </div>
-                            </div>
+                        <div class="mb-4">
+                            <label asp-for="ContactNumber" class="form-label">Contact Number</label>
+                            <input asp-for="ContactNumber" class="form-control" />
+                            <span asp-validation-for="ContactNumber" class="text-danger"></span>
                         </div>
 
-                        <!-- Emergency ER -->
-                        <div class="col-12">
-                            <div class="p-3 border rounded bg-white">
-                                <label class="fw-semibold small mb-2 d-block">Emergency Department (ER Beds)</label>
-                                <div class="row g-2">
-                                    <div class="col-md-6">
-                                        <label asp-for="EmergencyTotalBeds" class="form-label text-muted small">Total Capacity</label>
+                        <hr class="my-4" />
+                        <div class="mc-eyebrow">2. Ward Bed Availability</div>
+                        <p class="small text-muted mb-3">Available beds cannot exceed total ward capacity.</p>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <div class="p-3 border rounded" style="background-color: var(--color-ivory);">
+                                    <div class="fw-semibold text-navy small text-uppercase mb-3">General Ward</div>
+                                    <div class="mb-2">
+                                        <label asp-for="GeneralTotalBeds" class="form-label">Total</label>
+                                        <input asp-for="GeneralTotalBeds" type="number" min="0" class="form-control" />
+                                        <span asp-validation-for="GeneralTotalBeds" class="text-danger"></span>
+                                    </div>
+                                    <div>
+                                        <label asp-for="GeneralAvailableBeds" class="form-label">Available</label>
+                                        <input asp-for="GeneralAvailableBeds" type="number" min="0" class="form-control" />
+                                        <span asp-validation-for="GeneralAvailableBeds" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="p-3 border rounded" style="background-color: var(--color-ivory);">
+                                    <div class="fw-semibold text-navy small text-uppercase mb-3">ICU Beds</div>
+                                    <div class="mb-2">
+                                        <label asp-for="ICUTotalBeds" class="form-label">Total</label>
+                                        <input asp-for="ICUTotalBeds" type="number" min="0" class="form-control" />
+                                        <span asp-validation-for="ICUTotalBeds" class="text-danger"></span>
+                                    </div>
+                                    <div>
+                                        <label asp-for="ICUAvailableBeds" class="form-label">Available</label>
+                                        <input asp-for="ICUAvailableBeds" type="number" min="0" class="form-control" />
+                                        <span asp-validation-for="ICUAvailableBeds" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="p-3 border rounded" style="background-color: var(--color-ivory);">
+                                    <div class="fw-semibold text-navy small text-uppercase mb-3">Emergency ER</div>
+                                    <div class="mb-2">
+                                        <label asp-for="EmergencyTotalBeds" class="form-label">Total</label>
                                         <input asp-for="EmergencyTotalBeds" type="number" min="0" class="form-control" />
-                                        <span asp-validation-for="EmergencyTotalBeds" class="text-danger small"></span>
+                                        <span asp-validation-for="EmergencyTotalBeds" class="text-danger"></span>
                                     </div>
-                                    <div class="col-md-6">
-                                        <label asp-for="EmergencyAvailableBeds" class="form-label text-muted small">Currently Available</label>
+                                    <div>
+                                        <label asp-for="EmergencyAvailableBeds" class="form-label">Available</label>
                                         <input asp-for="EmergencyAvailableBeds" type="number" min="0" class="form-control" />
-                                        <span asp-validation-for="EmergencyAvailableBeds" class="text-danger small"></span>
+                                        <span asp-validation-for="EmergencyAvailableBeds" class="text-danger"></span>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="d-flex gap-2">
-                        <button type="submit" class="btn btn-primary px-4">
-                            Save Changes
-                        </button>
-                        <a asp-action="Index" class="btn btn-secondary px-3">
-                            Cancel
-                        </a>
-                    </div>
-                </form>
-
+                        <div class="d-flex flex-wrap gap-3">
+                            <button type="submit" class="mc-btn mc-btn-primary">Save Changes</button>
+                            <a asp-action="Details" asp-route-id="@Model.Id" class="mc-btn mc-btn-outline">Cancel</a>
+                        </div>
+                    </form>
+                </div>
             </div>
-
         </div>
     </div>
-</div>
+</section>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

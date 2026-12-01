@@ -1,7 +1,7 @@
 ﻿@model List<MediConnect.Models.Hospital>
 
 @{
-    ViewData["Title"] = "Hospital Bed Availability";
+    ViewData["Title"] = "Find Hospitals";
 
     var totalBeds = Model.Sum(h => h.TotalBeds);
     var availableBeds = Model.Sum(h => h.AvailableBeds);
@@ -13,271 +13,278 @@
     var currentCity = ViewBag.CurrentCity as string ?? string.Empty;
     var currentSearch = ViewBag.CurrentSearch as string ?? string.Empty;
 
+    var facilityImages = new[]
+    {
+        Url.Content("~/images/hospitals/hospital-1.jpg"),
+        Url.Content("~/images/hospitals/hospital-2.jpg"),
+        Url.Content("~/images/hospitals/hospital-3.jpg")
+    };
+
     string GetStatusClass(int available, int total)
     {
-        if (total == 0 || available == 0) return "badge-full";
-        if (available <= 5) return "badge-limited";
-        return "badge-available";
+        if (total == 0) return "mc-status-neutral";
+        if (available == 0) return "mc-status-unavailable";
+        if (available <= 5) return "mc-status-limited";
+        return "mc-status-available";
     }
 
     string GetStatusText(int available, int total)
     {
-        if (total == 0 || available == 0) return "Full";
+        if (total == 0) return "Pending";
+        if (available == 0) return "Full";
         if (available <= 5) return "Limited";
         return "Available";
     }
 }
 
-<div class="container my-3">
-
-    <!-- Success Notification -->
-    @if (TempData["Success"] != null)
-    {
-        <div class="alert alert-success alert-dismissible fade show mb-3" role="alert">
-            <strong>Success:</strong> @TempData["Success"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+<!-- Page Editorial Hero -->
+<section class="mc-page-hero">
+    <div class="container">
+        <div class="row align-items-end g-4">
+            <div class="col-lg-8">
+                <div class="mc-eyebrow">Hospital Directory</div>
+                <h1 class="mc-page-hero-title">Find the right <em>hospital.</em></h1>
+                <p class="mc-page-hero-desc">
+                    Explore hospitals and review their available healthcare facilities across General, ICU and Emergency wards.
+                </p>
+            </div>
+            @if (User.IsInRole("Admin"))
+            {
+                <div class="col-lg-4 text-lg-end">
+                    <a asp-action="Create" class="mc-btn mc-btn-primary">
+                        + Add Hospital
+                    </a>
+                </div>
+            }
         </div>
-    }
+    </div>
+</section>
 
-    <!-- Header Section -->
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <div>
-            <h1 class="mb-1">Hospital Bed Availability</h1>
-            <p class="text-muted small mb-0">
-                Real-time bed counts across General Wards, Intensive Care Units (ICU), and Emergency Departments.
-            </p>
-        </div>
+<section class="py-5">
+    <div class="container">
 
-        @if (User.IsInRole("Admin"))
+        @if (TempData["Success"] != null)
         {
-            <div>
-                <a asp-action="Create" class="btn btn-primary btn-sm">
-                    Add Hospital
-                </a>
+            <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                <strong>Success:</strong> @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         }
-    </div>
 
-    <!-- 4-Column Metric Summary Strip -->
-    <div class="row g-3 mb-3">
-        <div class="col-6 col-lg-3">
-            <div class="mc-metric">
-                <div class="mc-metric-label">Hospitals Listed</div>
-                <div class="mc-metric-value">@Model.Count</div>
-                <div class="mc-metric-sub">In current view</div>
+        <!-- Live Summary Strip -->
+        <div class="mc-kpi-strip mb-4 js-stagger-group">
+            <div class="mc-kpi-cell js-stagger-item">
+                <div class="mc-kpi-label">Hospitals Listed</div>
+                <div class="mc-kpi-value js-counter" data-target="@Model.Count">@Model.Count</div>
+                <div class="mc-kpi-sub">In current directory view</div>
+            </div>
+
+            <div class="mc-kpi-cell js-stagger-item">
+                <div class="mc-kpi-label">Total Bed Capacity</div>
+                <div class="mc-kpi-value js-counter" data-target="@totalBeds">@totalBeds</div>
+                <div class="mc-kpi-sub">Occupied: @occupiedBeds beds</div>
+            </div>
+
+            <div class="mc-kpi-cell js-stagger-item">
+                <div class="mc-kpi-label">Available Beds</div>
+                <div class="mc-kpi-value js-counter" data-target="@availableBeds">@availableBeds</div>
+                <div class="mc-kpi-sub">Ready across all wards</div>
+            </div>
+
+            <div class="mc-kpi-cell js-stagger-item">
+                <div class="mc-kpi-label">Available ICU Beds</div>
+                <div class="mc-kpi-value js-counter" data-target="@availableICUBeds">@availableICUBeds</div>
+                <div class="mc-kpi-sub">Total ICU capacity: @totalICUBeds</div>
             </div>
         </div>
 
-        <div class="col-6 col-lg-3">
-            <div class="mc-metric">
-                <div class="mc-metric-label">Total Bed Capacity</div>
-                <div class="mc-metric-value">@totalBeds</div>
-                <div class="mc-metric-sub">Occupied: @occupiedBeds</div>
-            </div>
-        </div>
+        <!-- Search & Filter Bar -->
+        <div class="mc-surface mc-surface-padded mb-5">
+            <form method="get" asp-action="Index" class="row g-3 align-items-end">
+                <div class="col-md-5">
+                    <label class="form-label" for="hospitalSearch">Hospital Name or Address</label>
+                    <input type="text"
+                           name="search"
+                           id="hospitalSearch"
+                           class="form-control"
+                           value="@currentSearch"
+                           placeholder="Search by hospital name, street, or area..." />
+                </div>
 
-        <div class="col-6 col-lg-3">
-            <div class="mc-metric">
-                <div class="mc-metric-label">Available Beds</div>
-                <div class="mc-metric-value" style="color: var(--mc-available);">@availableBeds</div>
-                <div class="mc-metric-sub">Ready for admission</div>
-            </div>
-        </div>
+                <div class="col-md-4">
+                    <label class="form-label" for="cityFilter">Filter by City</label>
+                    <select name="city" id="cityFilter" class="form-select">
+                        <option value="">All Cities</option>
+                        @foreach (var city in cities)
+                        {
+                            if (string.Equals(city, currentCity, StringComparison.OrdinalIgnoreCase))
+                            {
+                                <option value="@city" selected>@city</option>
+                            }
+                            else
+                            {
+                                <option value="@city">@city</option>
+                            }
+                        }
+                    </select>
+                </div>
 
-        <div class="col-6 col-lg-3">
-            <div class="mc-metric">
-                <div class="mc-metric-label">Available ICU Beds</div>
-                <div class="mc-metric-value">@availableICUBeds</div>
-                <div class="mc-metric-sub">Total ICU capacity: @totalICUBeds</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Search & Filter Bar -->
-    <div class="mc-filter-bar">
-        <form method="get" asp-action="Index" class="row g-2 align-items-end">
-            <div class="col-md-5">
-                <label class="form-label" for="hospitalSearch">Search Hospital or Address</label>
-                <input type="text"
-                       name="search"
-                       id="hospitalSearch"
-                       class="form-control"
-                       value="@currentSearch"
-                       placeholder="Enter hospital name or location..." />
-            </div>
-
-            <div class="col-md-4">
-                <label class="form-label" for="cityFilter">City</label>
-                <select name="city" id="cityFilter" class="form-select">
-                    <option value="">All Cities</option>
-                    @foreach (var city in cities)
+                <div class="col-md-3 d-flex gap-2">
+                    <button type="submit" class="mc-btn mc-btn-primary w-100">Apply Filter</button>
+                    @if (!string.IsNullOrEmpty(currentSearch) || !string.IsNullOrEmpty(currentCity))
                     {
-                        if (string.Equals(city, currentCity, StringComparison.OrdinalIgnoreCase))
-                        {
-                            <option value="@city" selected>@city</option>
-                        }
-                        else
-                        {
-                            <option value="@city">@city</option>
-                        }
+                        <a asp-action="Index" class="mc-btn mc-btn-outline">Reset</a>
                     }
-                </select>
-            </div>
-
-            <div class="col-md-3 d-flex gap-2">
-                <button type="submit" class="btn btn-primary w-100">Filter</button>
-                @if (!string.IsNullOrEmpty(currentSearch) || !string.IsNullOrEmpty(currentCity))
-                {
-                    <a asp-action="Index" class="btn btn-secondary">Reset</a>
-                }
-            </div>
-        </form>
-    </div>
-
-    <!-- Hospital Table / Dense Data Grid -->
-    <div class="mc-table-container">
-        <div class="p-3 border-bottom d-flex justify-content-between align-items-center bg-white">
-            <h4 class="mc-card-title">Hospital Directory &amp; Live Counts</h4>
-            <small class="text-muted">Showing @Model.Count facilities</small>
+                </div>
+            </form>
         </div>
 
+        <!-- Editorial Hospital Listing -->
         @if (Model.Any())
         {
-            <table class="mc-table mc-table-responsive" id="hospitalTable">
-                <thead>
-                    <tr>
-                        <th>Hospital &amp; Location</th>
-                        <th>General Ward</th>
-                        <th>ICU Beds</th>
-                        <th>Emergency Beds</th>
-                        <th>Total Available</th>
-                        <th>Status</th>
-                        <th class="text-end">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var h in Model)
-                    {
-                        var statusClass = GetStatusClass(h.AvailableBeds, h.TotalBeds);
-                        var statusText = GetStatusText(h.AvailableBeds, h.TotalBeds);
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="mc-eyebrow mb-0">Facilities (@Model.Count)</span>
+                <span class="small text-muted">Click any facility for full ward, blood stock &amp; emergency details</span>
+            </div>
 
-                        <tr class="hospital-row"
-                            data-search="@h.HospitalName @h.City @h.Address"
-                            data-city="@h.City.ToLowerInvariant()">
+            <div class="row g-4" id="hospitalGrid">
+                @for (int i = 0; i < Model.Count; i++)
+                {
+                    var h = Model[i];
+                    var imgSrc = facilityImages[i % facilityImages.Length];
+                    var statusClass = GetStatusClass(h.AvailableBeds, h.TotalBeds);
+                    var statusText = GetStatusText(h.AvailableBeds, h.TotalBeds);
 
-                            <td data-label="Hospital">
-                                <div class="fw-semibold">
-                                    <a asp-action="Details" asp-route-id="@h.Id" class="text-decoration-none">
-                                        @h.HospitalName
-                                    </a>
+                    <div class="col-lg-6 hospital-card-item"
+                         data-search="@h.HospitalName @h.City @h.Address"
+                         data-city="@h.City.ToLowerInvariant()">
+                        <article class="mc-surface h-100 overflow-hidden d-flex flex-column justify-content-between">
+                            <div class="row g-0 flex-grow-1">
+                                <div class="col-sm-5">
+                                    <div class="mc-photo-frame h-100" style="min-height: 220px; border-radius: 0;">
+                                        <img src="@imgSrc" alt="@h.HospitalName" loading="lazy" />
+                                    </div>
                                 </div>
-                                <small class="text-muted">@h.Address, @h.City &bull; Ph: @h.ContactNumber</small>
-                            </td>
+                                <div class="col-sm-7 p-4 d-flex flex-column justify-content-between">
+                                    <div>
+                                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                            <span class="small text-uppercase fw-semibold" style="color: var(--color-earth); letter-spacing: 0.1em;">
+                                                @h.City
+                                            </span>
+                                            <span class="mc-status-badge @statusClass">
+                                                <span class="mc-status-dot"></span>
+                                                @statusText
+                                            </span>
+                                        </div>
 
-                            <td data-label="General Ward">
-                                <strong>@h.GeneralAvailableBeds</strong>
-                                <span class="text-muted small">/ @h.GeneralTotalBeds</span>
-                            </td>
+                                        <h2 class="font-serif h3 mb-1">
+                                            <a asp-action="Details" asp-route-id="@h.Id" class="text-decoration-none">
+                                                @h.HospitalName
+                                            </a>
+                                        </h2>
+                                        <p class="small text-muted mb-2">@h.Address, @h.City</p>
 
-                            <td data-label="ICU Beds">
-                                <strong>@h.ICUAvailableBeds</strong>
-                                <span class="text-muted small">/ @h.ICUTotalBeds</span>
-                            </td>
+                                        @if (!string.IsNullOrWhiteSpace(h.ContactNumber))
+                                        {
+                                            <p class="small mb-3">
+                                                Contact: <strong>@h.ContactNumber</strong>
+                                            </p>
+                                        }
+                                    </div>
 
-                            <td data-label="Emergency Beds">
-                                <strong>@h.EmergencyAvailableBeds</strong>
-                                <span class="text-muted small">/ @h.EmergencyTotalBeds</span>
-                            </td>
+                                    <div class="pt-3 border-top">
+                                        <div class="row g-2 text-start small mb-3">
+                                            <div class="col-4">
+                                                <div class="text-muted">General</div>
+                                                <strong>@h.GeneralAvailableBeds / @h.GeneralTotalBeds</strong>
+                                            </div>
+                                            <div class="col-4">
+                                                <div class="text-muted">ICU</div>
+                                                <strong>@h.ICUAvailableBeds / @h.ICUTotalBeds</strong>
+                                            </div>
+                                            <div class="col-4">
+                                                <div class="text-muted">Emergency</div>
+                                                <strong>@h.EmergencyAvailableBeds / @h.EmergencyTotalBeds</strong>
+                                            </div>
+                                        </div>
 
-                            <td data-label="Total Available">
-                                <span class="fw-semibold" style="font-size: 0.95rem;">@h.AvailableBeds</span>
-                                <span class="text-muted small">/ @h.TotalBeds</span>
-                            </td>
+                                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                            <a asp-action="Details" asp-route-id="@h.Id" class="mc-editorial-link">
+                                                View Details <span class="mc-arrow" aria-hidden="true">&rarr;</span>
+                                            </a>
 
-                            <td data-label="Status">
-                                <span class="badge-status @statusClass">
-                                    <span class="status-dot"></span>
-                                    @statusText
-                                </span>
-                            </td>
-
-                            <td data-label="Actions" class="text-end">
-                                <div class="btn-group btn-group-sm">
-                                    <a asp-action="Details" asp-route-id="@h.Id" class="btn btn-secondary">
-                                        Details
-                                    </a>
-                                    @if (User.IsInRole("Admin"))
-                                    {
-                                        <a asp-action="Edit" asp-route-id="@h.Id" class="btn btn-secondary">
-                                            Edit
-                                        </a>
-                                        <a asp-action="Delete" asp-route-id="@h.Id" class="btn btn-outline-danger">
-                                            Delete
-                                        </a>
-                                    }
+                                            @if (User.IsInRole("Admin"))
+                                            {
+                                                <div class="d-flex gap-2">
+                                                    <a asp-action="Edit" asp-route-id="@h.Id" class="mc-btn mc-btn-outline mc-btn-sm">Edit</a>
+                                                    <a asp-action="Delete" asp-route-id="@h.Id" class="btn btn-outline-danger btn-sm">Delete</a>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
                                 </div>
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
+                            </div>
+                        </article>
+                    </div>
+                }
+            </div>
         }
         else
         {
-            <div class="empty-state">
-                <div class="empty-state-title">No Hospitals Found</div>
-                <div class="empty-state-text">
-                    No hospital records matched your filter criteria. Try adjusting the city or search term.
-                </div>
+            <div class="mc-empty">
+                <h2 class="mc-empty-title">No Hospitals Found</h2>
+                <p class="mc-empty-text">
+                    No hospital records matched your search or city filter. Try resetting your filter criteria.
+                </p>
                 @if (User.IsInRole("Admin"))
                 {
-                    <a asp-action="Create" class="btn btn-primary btn-sm">
-                        Add Hospital
-                    </a>
+                    <a asp-action="Create" class="mc-btn mc-btn-primary mc-btn-sm">Add Hospital</a>
+                }
+                else
+                {
+                    <a asp-action="Index" class="mc-btn mc-btn-outline mc-btn-sm">View All Hospitals</a>
                 }
             </div>
         }
-    </div>
 
-    <!-- Client-side filter no results message -->
-    <div id="noClientResults" class="empty-state d-none">
-        <div class="empty-state-title">No Matching Results On This Page</div>
-        <div class="empty-state-text">Please modify your search keyword or city selection.</div>
-    </div>
+        <!-- Client-side quick filter empty state -->
+        <div id="noClientResults" class="mc-empty d-none">
+            <h2 class="mc-empty-title">No Matching Facilities</h2>
+            <p class="mc-empty-text">Please adjust your search keyword or city selection.</p>
+        </div>
 
-</div>
+    </div>
+</section>
 
 @section Scripts {
     <script>
-        const searchInput = document.getElementById("hospitalSearch");
-        const cityFilter = document.getElementById("cityFilter");
-        const hospitalRows = document.querySelectorAll(".hospital-row");
-        const noResults = document.getElementById("noClientResults");
+        (function () {
+            const searchInput = document.getElementById("hospitalSearch");
+            const cityFilter = document.getElementById("cityFilter");
+            const cards = document.querySelectorAll(".hospital-card-item");
+            const noResults = document.getElementById("noClientResults");
 
-        function filterRows() {
-            const searchValue = searchInput ? searchInput.value.toLowerCase().trim() : "";
-            const selectedCity = cityFilter ? cityFilter.value.toLowerCase().trim() : "";
-            let visibleCount = 0;
+            function filterCards() {
+                if (!cards.length) return;
+                const searchVal = (searchInput ? searchInput.value : "").toLowerCase().trim();
+                const cityVal = (cityFilter ? cityFilter.value : "").toLowerCase().trim();
+                let visible = 0;
 
-            hospitalRows.forEach(row => {
-                const searchText = (row.dataset.search || "").toLowerCase();
-                const rowCity = (row.dataset.city || "").toLowerCase();
+                cards.forEach(function (card) {
+                    const text = (card.dataset.search || "").toLowerCase();
+                    const city = (card.dataset.city || "").toLowerCase();
+                    const match = (!searchVal || text.includes(searchVal)) && (!cityVal || city === cityVal);
+                    card.style.display = match ? "" : "none";
+                    if (match) visible++;
+                });
 
-                const matchesSearch = !searchValue || searchText.includes(searchValue);
-                const matchesCity = !selectedCity || rowCity === selectedCity;
-
-                const isVisible = matchesSearch && matchesCity;
-                row.style.display = isVisible ? "" : "none";
-
-                if (isVisible) visibleCount++;
-            });
-
-            if (noResults) {
-                noResults.classList.toggle("d-none", visibleCount !== 0);
+                if (noResults) {
+                    noResults.classList.toggle("d-none", visible !== 0);
+                }
             }
-        }
 
-        if (searchInput) searchInput.addEventListener("input", filterRows);
-        if (cityFilter) cityFilter.addEventListener("change", filterRows);
+            if (searchInput) searchInput.addEventListener("input", filterCards);
+            if (cityFilter) cityFilter.addEventListener("change", filterCards);
+        })();
     </script>
 }

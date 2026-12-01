@@ -1,0 +1,349 @@
+/* ==========================================================================
+   MediConnect Editorial Homepage Styles
+   Asymmetric Compositions, Generous Whitespace & Sculptural Typography
+   ========================================================================== */
+
+/* ---------- Hero Section ---------- */
+.home-hero {
+    background-color: var(--color-ivory);
+    padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(3.5rem, 7vw, 6rem);
+    border-bottom: 1px solid var(--color-stone);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle decorative earthy architectural ring */
+.home-hero-ornament {
+    position: absolute;
+    top: -120px;
+    right: -120px;
+    width: 460px;
+    height: 460px;
+    border: 1px solid rgba(138, 96, 67, 0.22);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.home-hero-dot-accent {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--color-earth);
+    display: inline-block;
+}
+
+.home-hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(3.25rem, 7.2vw, 6.25rem);
+    font-weight: 500;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    color: var(--color-forest);
+    margin-bottom: 1.75rem;
+}
+
+.home-hero-title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--color-earth);
+}
+
+.home-hero-support {
+    font-family: var(--font-serif);
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    line-height: 1.35;
+    color: var(--color-forest);
+    max-width: 34ch;
+    margin-bottom: 1.15rem;
+}
+
+.home-hero-sub {
+    font-size: 0.96rem;
+    line-height: 1.7;
+    color: var(--color-charcoal-muted);
+    max-width: 44ch;
+    margin-bottom: 2.1rem;
+}
+
+.home-hero-meta {
+    margin-top: 2.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-stone);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.75rem;
+    font-size: 0.8rem;
+    color: var(--color-charcoal-muted);
+}
+
+.home-hero-meta strong {
+    color: var(--color-forest);
+    font-weight: 600;
+}
+
+/* Asymmetric Hero Visual Stack */
+.home-hero-visual {
+    position: relative;
+    padding-bottom: 2.5rem;
+}
+
+.home-hero-main-img {
+    height: clamp(340px, 50vh, 520px);
+    width: 100%;
+    border: 1px solid var(--color-stone);
+}
+
+.home-hero-inset-img {
+    position: absolute;
+    bottom: 0;
+    left: -2.25rem;
+    width: 44%;
+    height: 210px;
+    border: 6px solid var(--color-ivory);
+    outline: 1px solid var(--color-stone);
+    z-index: 2;
+}
+
+.home-hero-caption {
+    margin-top: 1rem;
+    text-align: right;
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-earth);
+}
+
+/* Quick Discovery Bar inside Ivory/Cream Strip */
+.home-quick-search {
+    background-color: var(--color-cream);
+    border-bottom: 1px solid var(--color-stone);
+    padding: 1.65rem 0;
+}
+
+/* ---------- Introduction Editorial Spread ---------- */
+.home-intro {
+    padding: var(--section-space-lg) 0;
+    background-color: var(--color-cream);
+    border-bottom: 1px solid var(--color-stone);
+}
+
+.home-intro-img {
+    height: clamp(320px, 44vh, 460px);
+}
+
+.home-intro-quote {
+    border-left: 2px solid var(--color-earth);
+    padding-left: 1.35rem;
+    margin-top: 1.75rem;
+    font-family: var(--font-serif);
+    font-size: 1.28rem;
+    font-style: italic;
+    color: var(--color-forest);
+    line-height: 1.45;
+}
+
+/* ---------- Resource Discovery (Asymmetric Editorial Chapters) ---------- */
+.home-discovery {
+    padding: var(--section-space-lg) 0;
+    background-color: var(--color-ivory);
+}
+
+.home-discovery-header {
+    padding-bottom: 2.5rem;
+    margin-bottom: 3.5rem;
+    border-bottom: 1px solid var(--color-stone);
+}
+
+.home-chapter {
+    padding: clamp(2.25rem, 4vw, 3.5rem) 0;
+    border-bottom: 1px solid rgba(197, 191, 180, 0.75);
+}
+
+.home-chapter:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.home-chapter-index {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--color-earth);
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.home-chapter-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 3.6vw, 2.95rem);
+    color: var(--color-forest);
+    margin-bottom: 1rem;
+}
+
+.home-chapter-img {
+    height: clamp(290px, 38vh, 410px);
+    position: relative;
+}
+
+.home-chapter-accent-box {
+    background-color: var(--color-cream);
+    border: 1px solid var(--color-stone);
+    padding: 1.15rem 1.35rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1.75rem;
+    border-radius: var(--radius-xs);
+}
+
+/* ---------- Platform Statistics (Muted Stone Editorial Band) ---------- */
+.home-stats-band {
+    background-color: var(--color-stone);
+    padding: var(--section-space-md) 0;
+    border-top: 1px solid rgba(52, 58, 53, 0.14);
+    border-bottom: 1px solid rgba(52, 58, 53, 0.14);
+}
+
+.home-stat-cell {
+    padding: 1.5rem 1.25rem;
+    border-right: 1px solid rgba(52, 58, 53, 0.18);
+}
+
+.home-stat-cell:last-child {
+    border-right: none;
+}
+
+.home-stat-num {
+    font-family: var(--font-serif);
+    font-size: clamp(2.85rem, 5vw, 4.35rem);
+    font-weight: 500;
+    color: var(--color-forest);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.home-stat-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-charcoal);
+}
+
+.home-stat-note {
+    font-size: 0.82rem;
+    color: rgba(52, 58, 53, 0.75);
+    margin-top: 0.25rem;
+}
+
+/* ---------- Featured Hospitals Editorial Layout ---------- */
+.home-hospitals {
+    background-color: var(--color-cream);
+    padding: var(--section-space-lg) 0;
+    border-bottom: 1px solid var(--color-stone);
+}
+
+.home-hospital-item {
+    background-color: var(--color-ivory);
+    border: 1px solid var(--color-stone);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.3s ease;
+}
+
+.home-hospital-item:hover {
+    border-color: var(--color-forest);
+}
+
+.home-hospital-img {
+    height: 220px;
+}
+
+.home-hospital-body {
+    padding: 1.65rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.home-hospital-city {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-earth);
+    margin-bottom: 0.4rem;
+}
+
+.home-hospital-name {
+    font-family: var(--font-serif);
+    font-size: 1.65rem;
+    color: var(--color-forest);
+    margin-bottom: 0.5rem;
+}
+
+.home-hospital-meta {
+    padding-top: 1rem;
+    margin-top: 1.15rem;
+    border-top: 1px solid var(--color-stone);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* ---------- How MediConnect Works ---------- */
+.home-steps {
+    background-color: var(--color-ivory);
+    padding: var(--section-space-lg) 0;
+    border-bottom: 1px solid var(--color-stone);
+}
+
+.home-step-row {
+    background-color: var(--color-cream);
+    border: 1px solid var(--color-stone);
+    border-radius: var(--radius-sm);
+    padding: 2.15rem 1.75rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.3s ease;
+}
+
+.home-step-row:hover {
+    border-color: var(--color-earth);
+}
+
+.home-step-num {
+    font-family: var(--font-serif);
+    font-size: 2.65rem;
+    font-style: italic;
+    color: var(--color-earth);
+    line-height: 1;
+    margin-bottom: 1.25rem;
+}
+
+.home-step-title {
+    font-family: var(--font-serif);
+    font-size: 1.65rem;
+    color: var(--color-forest);
+    margin-bottom: 0.65rem;
+}
+
+/* ---------- Final Editorial CTA ---------- */
+.home-final-cta {
+    background-color: var(--color-cream);
+    padding: clamp(4.5rem, 8vw, 7rem) 0;
+    text-align: center;
+}
+
+.home-final-cta-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.35rem, 4.8vw, 4rem);
+    color: var(--color-forest);
+    max-width: 18ch;
+    margin: 0 auto 1.15rem;
+}

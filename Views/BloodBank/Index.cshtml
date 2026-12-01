@@ -1,7 +1,7 @@
 @model List<MediConnect.Models.BloodStock>
 
 @{
-    ViewData["Title"] = "Blood Bank Stock Availability";
+    ViewData["Title"] = "Blood Bank";
 
     var selectedGroup = ViewBag.SelectedBloodGroup as string ?? string.Empty;
     var selectedCity = ViewBag.SelectedCity as string ?? string.Empty;
@@ -12,239 +12,235 @@
     var lowStockCount = (int)(ViewBag.LowStockCount ?? 0);
     var outOfStockCount = (int)(ViewBag.OutOfStockCount ?? 0);
 
-    string GetStockStatusClass(int units)
+    string GetStatusClass(int units)
     {
-        if (units == 0) return "badge-full";
-        if (units <= 5) return "badge-limited";
-        return "badge-available";
+        if (units == 0) return "mc-status-unavailable";
+        if (units <= 5) return "mc-status-limited";
+        return "mc-status-available";
     }
 
-    string GetStockStatusText(int units)
+    string GetStatusText(int units)
     {
         if (units == 0) return "Out of Stock";
-        if (units <= 5) return "Limited (<=5)";
-        return "Available";
+        if (units <= 5) return "Low Stock";
+        return "In Stock";
     }
 }
 
-<div class="container my-3">
-
-    <!-- Success Message -->
-    @if (TempData["Success"] != null)
-    {
-        <div class="alert alert-success alert-dismissible fade show mb-3" role="alert">
-            <strong>Success:</strong> @TempData["Success"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    }
-
-    <!-- Header Section -->
-    <div class="mb-3">
-        <h1 class="mb-1">Blood Bank Stock Availability</h1>
-        <p class="text-muted small mb-0">
-            Real-time verified blood units across hospital blood banks for all 8 standard blood groups.
-        </p>
-    </div>
-
-    <!-- 3-Column Metric Summary Strip -->
-    <div class="row g-3 mb-3">
-        <div class="col-md-4">
-            <div class="mc-metric">
-                <div class="mc-metric-label">Total Blood Units Ready</div>
-                <div class="mc-metric-value">@totalUnits</div>
-                <div class="mc-metric-sub">Across all registered facilities</div>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="mc-metric">
-                <div class="mc-metric-label">Limited Stock Alerts (&le; 5 units)</div>
-                <div class="mc-metric-value" style="color: var(--mc-limited);">@lowStockCount</div>
-                <div class="mc-metric-sub">Critical reserve threshold</div>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="mc-metric">
-                <div class="mc-metric-label">Depleted / Out of Stock</div>
-                <div class="mc-metric-value" style="color: var(--mc-full);">@outOfStockCount</div>
-                <div class="mc-metric-sub">Requires immediate donation</div>
+<!-- Page Editorial Hero -->
+<section class="mc-page-hero">
+    <div class="container">
+        <div class="row align-items-end g-4">
+            <div class="col-lg-8">
+                <div class="mc-eyebrow">Blood Bank Inventory</div>
+                <h1 class="mc-page-hero-title">Every drop <em>matters.</em></h1>
+                <p class="mc-page-hero-desc">
+                    Explore blood availability across hospitals and find the blood group you need across all eight standard types.
+                </p>
             </div>
         </div>
     </div>
+</section>
 
-    <!-- Blood Group Selector & City Filter Bar -->
-    <div class="mc-card mb-3">
-        <div class="d-flex justify-content-between align-items-center mb-2">
-            <label class="form-label mb-0">1. Filter by Blood Group</label>
-            @if (!string.IsNullOrEmpty(selectedGroup) || !string.IsNullOrEmpty(selectedCity))
-            {
-                <a asp-action="Index" class="small fw-semibold text-muted text-decoration-none">Clear Filters</a>
-            }
+<section class="py-5">
+    <div class="container">
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                <strong>Success:</strong> @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <!-- KPI Summary Strip -->
+        <div class="mc-kpi-strip mb-4 js-stagger-group" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="mc-kpi-cell js-stagger-item">
+                <div class="mc-kpi-label">Available Units</div>
+                <div class="mc-kpi-value js-counter" data-target="@totalUnits">@totalUnits</div>
+                <div class="mc-kpi-sub">Across registered facilities</div>
+            </div>
+
+            <div class="mc-kpi-cell js-stagger-item">
+                <div class="mc-kpi-label">Low Stock Alerts</div>
+                <div class="mc-kpi-value js-counter" data-target="@lowStockCount">@lowStockCount</div>
+                <div class="mc-kpi-sub">5 units or fewer remaining</div>
+            </div>
+
+            <div class="mc-kpi-cell js-stagger-item">
+                <div class="mc-kpi-label">Out of Stock Entries</div>
+                <div class="mc-kpi-value js-counter" data-target="@outOfStockCount">@outOfStockCount</div>
+                <div class="mc-kpi-sub">Currently depleted groups</div>
+            </div>
         </div>
 
-        <div class="blood-selector mb-3">
-            <a asp-action="Index"
-               asp-route-bloodGroup=""
-               asp-route-city="@selectedCity"
-               class="blood-btn @(string.IsNullOrEmpty(selectedGroup) ? "active" : "")">
-                All 8 Groups
-            </a>
+        <!-- Blood Group Selector & City Filter -->
+        <div class="mc-surface mc-surface-padded mb-5">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <label class="form-label mb-0">Select Blood Group</label>
+                @if (!string.IsNullOrEmpty(selectedGroup) || !string.IsNullOrEmpty(selectedCity))
+                {
+                    <a asp-action="Index" class="mc-editorial-link small">
+                        Clear All Filters <span class="mc-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                }
+            </div>
 
-            @foreach (var bg in bloodGroups)
-            {
-                var isSelected = string.Equals(bg, selectedGroup, StringComparison.OrdinalIgnoreCase);
+            <div class="d-flex flex-wrap gap-2 mb-4">
                 <a asp-action="Index"
-                   asp-route-bloodGroup="@bg"
+                   asp-route-bloodGroup=""
                    asp-route-city="@selectedCity"
-                   class="blood-btn @(isSelected ? "active" : "")">
-                    @bg
+                   class="mc-blood-pill-link @(string.IsNullOrEmpty(selectedGroup) ? "active" : "")">
+                    All Groups
                 </a>
+
+                @foreach (var bg in bloodGroups)
+                {
+                    var isSelected = string.Equals(bg, selectedGroup, StringComparison.OrdinalIgnoreCase);
+                    <a asp-action="Index"
+                       asp-route-bloodGroup="@bg"
+                       asp-route-city="@selectedCity"
+                       class="mc-blood-pill-link @(isSelected ? "active" : "")">
+                        @bg
+                    </a>
+                }
+            </div>
+
+            <form method="get" asp-action="Index" class="row g-3 align-items-end pt-3 border-top">
+                <input type="hidden" name="bloodGroup" value="@selectedGroup" />
+
+                <div class="col-md-6 col-lg-5">
+                    <label class="form-label" for="bloodCitySelect">Filter by City</label>
+                    <select name="city" id="bloodCitySelect" class="form-select">
+                        <option value="">All Cities</option>
+                        @foreach (var city in cities)
+                        {
+                            if (string.Equals(city, selectedCity, StringComparison.OrdinalIgnoreCase))
+                            {
+                                <option value="@city" selected>@city</option>
+                            }
+                            else
+                            {
+                                <option value="@city">@city</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <button type="submit" class="mc-btn mc-btn-primary w-100">
+                        Apply Filter
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Blood Stock Table -->
+        <div class="mc-table-wrap">
+            <div class="p-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div>
+                    <div class="mc-eyebrow mb-1">Hospital Reserves</div>
+                    <h2 class="font-serif h3 mb-0">
+                        Hospital Blood Stock
+                        @if (!string.IsNullOrEmpty(selectedGroup))
+                        {
+                            <span class="ms-2 fst-italic" style="color: var(--color-earth);">(@selectedGroup)</span>
+                        }
+                    </h2>
+                </div>
+                <span class="small text-muted">Showing @Model.Count records</span>
+            </div>
+
+            @if (Model.Any())
+            {
+                <table class="mc-table mc-table-responsive">
+                    <thead>
+                        <tr>
+                            <th>Hospital &amp; City</th>
+                            <th>Blood Group</th>
+                            <th>Available Units</th>
+                            <th>Status</th>
+                            <th>Last Updated</th>
+                            <th>Contact</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var stock in Model)
+                        {
+                            var statusClass = GetStatusClass(stock.AvailableUnits);
+                            var statusText = GetStatusText(stock.AvailableUnits);
+
+                            <tr>
+                                <td data-label="Hospital">
+                                    <div class="fw-semibold">
+                                        <a asp-controller="Hospital" asp-action="Details" asp-route-id="@stock.HospitalId">
+                                            @stock.Hospital?.HospitalName
+                                        </a>
+                                    </div>
+                                    <small class="text-muted">@stock.Hospital?.City</small>
+                                </td>
+
+                                <td data-label="Blood Group">
+                                    <span class="font-serif fs-4 fw-semibold text-navy">@stock.BloodGroup</span>
+                                </td>
+
+                                <td data-label="Available Units">
+                                    <strong>@stock.AvailableUnits</strong>
+                                    <span class="small text-muted">units</span>
+                                </td>
+
+                                <td data-label="Status">
+                                    <span class="mc-status-badge @statusClass">
+                                        <span class="mc-status-dot"></span>
+                                        @statusText
+                                    </span>
+                                </td>
+
+                                <td data-label="Last Updated">
+                                    <small class="text-muted">@stock.LastUpdated.ToLocalTime().ToString("dd MMM yyyy, HH:mm")</small>
+                                </td>
+
+                                <td data-label="Contact">
+                                    @if (!string.IsNullOrWhiteSpace(stock.Hospital?.ContactNumber))
+                                    {
+                                        <a href="tel:@stock.Hospital.ContactNumber" class="small fw-medium">@stock.Hospital.ContactNumber</a>
+                                    }
+                                    else
+                                    {
+                                        <span class="small text-muted">Not listed</span>
+                                    }
+                                </td>
+
+                                <td data-label="Actions" class="text-end">
+                                    <div class="d-inline-flex gap-2">
+                                        <a asp-action="HospitalStock" asp-route-hospitalId="@stock.HospitalId" class="mc-btn mc-btn-outline mc-btn-sm">
+                                            All Groups
+                                        </a>
+                                        @if (User.IsInRole("Admin"))
+                                        {
+                                            <a asp-action="ManageStock" asp-route-hospitalId="@stock.HospitalId" class="mc-btn mc-btn-primary mc-btn-sm">
+                                                Edit
+                                            </a>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <div class="mc-empty border-0">
+                    <h3 class="mc-empty-title">No Blood Stock Records Found</h3>
+                    <p class="mc-empty-text">
+                        No hospital records matched the selected blood group or city criteria.
+                    </p>
+                    <a asp-action="Index" class="mc-btn mc-btn-outline mc-btn-sm">Reset Filters</a>
+                </div>
             }
         </div>
 
-        <!-- City Filter Form -->
-        <form method="get" asp-action="Index" class="row g-2 align-items-end pt-2 border-top">
-            <input type="hidden" name="bloodGroup" value="@selectedGroup" />
-
-            <div class="col-md-6">
-                <label class="form-label" for="citySelect">2. Filter by City</label>
-                <select name="city" id="citySelect" class="form-select">
-                    <option value="">All Cities</option>
-                    @foreach (var city in cities)
-                    {
-                        if (string.Equals(city, selectedCity, StringComparison.OrdinalIgnoreCase))
-                        {
-                            <option value="@city" selected>@city</option>
-                        }
-                        else
-                        {
-                            <option value="@city">@city</option>
-                        }
-                    }
-                </select>
-            </div>
-
-            <div class="col-md-3">
-                <button type="submit" class="btn btn-primary w-100">
-                    Apply Filter
-                </button>
-            </div>
-        </form>
     </div>
-
-    <!-- Blood Stock Data Table -->
-    <div class="mc-table-container">
-        <div class="p-3 border-bottom d-flex justify-content-between align-items-center bg-white">
-            <div>
-                <h4 class="mc-card-title">
-                    Hospital Blood Bank Inventory
-                    @if (!string.IsNullOrEmpty(selectedGroup))
-                    {
-                        <span class="badge-blood ms-2">Group: @selectedGroup</span>
-                    }
-                </h4>
-            </div>
-            <small class="text-muted">Showing @Model.Count records</small>
-        </div>
-
-        @if (Model.Any())
-        {
-            <table class="mc-table mc-table-responsive">
-                <thead>
-                    <tr>
-                        <th>Hospital &amp; City</th>
-                        <th>Blood Group</th>
-                        <th>Available Units</th>
-                        <th>Status</th>
-                        <th>Last Verified</th>
-                        <th>Direct Contact</th>
-                        <th class="text-end">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var stock in Model)
-                    {
-                        var statusClass = GetStockStatusClass(stock.AvailableUnits);
-                        var statusText = GetStockStatusText(stock.AvailableUnits);
-
-                        <tr>
-                            <td data-label="Hospital">
-                                <div class="fw-semibold">
-                                    <a asp-controller="Hospital" asp-action="Details" asp-route-id="@stock.HospitalId" class="text-decoration-none">
-                                        @stock.Hospital?.HospitalName
-                                    </a>
-                                </div>
-                                <small class="text-muted">@stock.Hospital?.City</small>
-                            </td>
-
-                            <td data-label="Blood Group">
-                                <span class="badge-blood">@stock.BloodGroup</span>
-                            </td>
-
-                            <td data-label="Available Units">
-                                <strong class="fs-6 @(stock.IsOutOfStock ? "text-danger" : stock.IsLowStock ? "text-warning" : "")">
-                                    @stock.AvailableUnits
-                                </strong>
-                                <span class="text-muted small">units</span>
-                            </td>
-
-                            <td data-label="Status">
-                                <span class="badge-status @statusClass">
-                                    <span class="status-dot"></span>
-                                    @statusText
-                                </span>
-                            </td>
-
-                            <td data-label="Last Verified">
-                                <small class="text-muted">
-                                    @stock.LastUpdated.ToLocalTime().ToString("dd MMM, HH:mm")
-                                </small>
-                            </td>
-
-                            <td data-label="Contact">
-                                @if (!string.IsNullOrWhiteSpace(stock.Hospital?.ContactNumber))
-                                {
-                                    <a href="tel:@stock.Hospital.ContactNumber" class="text-decoration-none small fw-semibold">
-                                        Ph: @stock.Hospital.ContactNumber
-                                    </a>
-                                }
-                                else
-                                {
-                                    <span class="text-muted small">N/A</span>
-                                }
-                            </td>
-
-                            <td data-label="Actions" class="text-end">
-                                <div class="btn-group btn-group-sm">
-                                    <a asp-action="HospitalStock" asp-route-hospitalId="@stock.HospitalId" class="btn btn-secondary">
-                                        All Groups
-                                    </a>
-                                    @if (User.IsInRole("Admin"))
-                                    {
-                                        <a asp-action="ManageStock" asp-route-hospitalId="@stock.HospitalId" class="btn btn-secondary">
-                                            Edit
-                                        </a>
-                                    }
-                                </div>
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        }
-        else
-        {
-            <div class="empty-state">
-                <div class="empty-state-title">No Blood Stock Records Found</div>
-                <div class="empty-state-text">
-                    No hospital has reported available units for the selected blood group and city criteria.
-                </div>
-                <a asp-action="Index" class="btn btn-secondary btn-sm">
-                    Reset Filter Options
-                </a>
-            </div>
-        }
-    </div>
-
-</div>
+</section>

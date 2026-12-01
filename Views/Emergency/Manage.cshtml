@@ -5,130 +5,87 @@
     var res = Model.EmergencyResource ?? new MediConnect.Models.EmergencyResource();
 }
 
-<div class="container py-2">
+<section class="mc-page-hero">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Emergency" asp-action="Index">Emergency</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Hospital" asp-action="Details" asp-route-id="@Model.Id">@Model.HospitalName</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Manage</li>
+            </ol>
+        </nav>
+        <div class="mc-eyebrow">Emergency Administration</div>
+        <h1 class="mc-page-hero-title">Update <em>emergency resources.</em></h1>
+        <p class="mc-page-hero-desc">
+            Manage ambulance fleet numbers, oxygen cylinder reserves, and emergency contact lines for <strong>@Model.HospitalName</strong>.
+        </p>
+    </div>
+</section>
 
-    <!-- Breadcrumb -->
-    <nav aria-label="breadcrumb" class="mb-3">
-        <ol class="breadcrumb small">
-            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
-            <li class="breadcrumb-item"><a asp-controller="Emergency" asp-action="Index">Emergency Services</a></li>
-            <li class="breadcrumb-item"><a asp-controller="Hospital" asp-action="Details" asp-route-id="@Model.Id">@Model.HospitalName</a></li>
-            <li class="breadcrumb-item active" aria-current="page">Manage Emergency</li>
-        </ol>
-    </nav>
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="mc-surface mc-surface-padded">
+                    <form asp-action="Update" asp-route-hospitalId="@Model.Id" method="post">
+                        @Html.AntiForgeryToken()
 
-    <div class="row justify-content-center">
-        <div class="col-lg-8">
+                        <div asp-validation-summary="All" class="alert alert-danger mb-4"></div>
 
-            <div class="mc-card p-4">
+                        <div class="mc-eyebrow">1. Ambulance Fleet</div>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Total Ambulances</label>
+                                <input type="number" name="resource.TotalAmbulances" class="form-control" value="@res.TotalAmbulances" min="0" max="500" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Available Ambulances</label>
+                                <input type="number" name="resource.AvailableAmbulances" class="form-control" value="@res.AvailableAmbulances" min="0" max="500" required />
+                            </div>
+                        </div>
 
-                <div class="mb-3 pb-2 border-bottom">
-                    <h1 class="h3 mb-1">Update Emergency Resources</h1>
-                    <p class="text-muted small mb-0">
-                        Adjust ambulance fleet readiness, oxygen inventory, and dispatch hotlines for <strong>@Model.HospitalName</strong> (City: @Model.City).
-                    </p>
+                        <div class="mc-eyebrow">2. Oxygen Supply</div>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Total Oxygen Cylinders</label>
+                                <input type="number" name="resource.OxygenCylindersTotal" class="form-control" value="@res.OxygenCylindersTotal" min="0" max="5000" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Available Oxygen Cylinders</label>
+                                <input type="number" name="resource.OxygenCylindersAvailable" class="form-control" value="@res.OxygenCylindersAvailable" min="0" max="5000" required />
+                            </div>
+                        </div>
+
+                        <div class="mc-eyebrow">3. Contact &amp; Hours</div>
+                        <div class="mb-3">
+                            <label class="form-label">Emergency Hotline</label>
+                            <input type="text"
+                                   name="resource.EmergencyHotline"
+                                   class="form-control"
+                                   value="@(string.IsNullOrWhiteSpace(res.EmergencyHotline) ? Model.ContactNumber : res.EmergencyHotline)"
+                                   placeholder="e.g. +91 9876543210" />
+                        </div>
+
+                        <div class="form-check mb-4">
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   name="resource.Has24HourEmergency"
+                                   value="true"
+                                   id="chk24"
+                                   @(res.Has24HourEmergency ? "checked" : "") />
+                            <label class="form-check-label" for="chk24">
+                                24/7 Emergency Support Active
+                            </label>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-3">
+                            <button type="submit" class="mc-btn mc-btn-primary">Save Resource Updates</button>
+                            <a asp-controller="Hospital" asp-action="Details" asp-route-id="@Model.Id" class="mc-btn mc-btn-outline">Cancel</a>
+                        </div>
+                    </form>
                 </div>
-
-                <form asp-action="Update" asp-route-hospitalId="@Model.Id" method="post">
-                    @Html.AntiForgeryToken()
-
-                    <div asp-validation-summary="All" class="alert alert-danger mb-3"></div>
-
-                    <!-- Ambulance Fleet -->
-                    <h2 class="h5 mb-3 text-navy">1. Ambulance Fleet Readiness</h2>
-
-                    <div class="row g-2 mb-3">
-                        <div class="col-md-6">
-                            <label class="form-label">Total Fleet Size</label>
-                            <input type="number"
-                                   name="resource.TotalAmbulances"
-                                   class="form-control"
-                                   value="@res.TotalAmbulances"
-                                   min="0"
-                                   max="500"
-                                   required />
-                            <small class="text-muted">Total registered ambulances</small>
-                        </div>
-
-                        <div class="col-md-6">
-                            <label class="form-label">Available Ambulances (On Standby)</label>
-                            <input type="number"
-                                   name="resource.AvailableAmbulances"
-                                   class="form-control"
-                                   value="@res.AvailableAmbulances"
-                                   min="0"
-                                   max="500"
-                                   required />
-                            <small class="text-muted">Immediately ready for emergency dispatch</small>
-                        </div>
-                    </div>
-
-                    <!-- Oxygen Supply -->
-                    <h2 class="h5 mb-3 text-navy">2. Medical Oxygen Reserves</h2>
-
-                    <div class="row g-2 mb-3">
-                        <div class="col-md-6">
-                            <label class="form-label">Total Cylinders Capacity</label>
-                            <input type="number"
-                                   name="resource.OxygenCylindersTotal"
-                                   class="form-control"
-                                   value="@res.OxygenCylindersTotal"
-                                   min="0"
-                                   max="5000"
-                                   required />
-                            <small class="text-muted">Total reserve capacity</small>
-                        </div>
-
-                        <div class="col-md-6">
-                            <label class="form-label">Available / Filled Cylinders</label>
-                            <input type="number"
-                                   name="resource.OxygenCylindersAvailable"
-                                   class="form-control"
-                                   value="@res.OxygenCylindersAvailable"
-                                   min="0"
-                                   max="5000"
-                                   required />
-                            <small class="text-muted">Ready for patient life support</small>
-                        </div>
-                    </div>
-
-                    <!-- Emergency Hotline -->
-                    <h2 class="h5 mb-3 text-navy">3. Emergency Dispatch Hotline</h2>
-
-                    <div class="mb-3">
-                        <label class="form-label">24/7 Direct Dispatch Number</label>
-                        <input type="text"
-                               name="resource.EmergencyHotline"
-                               class="form-control"
-                               value="@(string.IsNullOrWhiteSpace(res.EmergencyHotline) ? Model.ContactNumber : res.EmergencyHotline)"
-                               placeholder="e.g. +91 9876543210 or 108" />
-                        <small class="text-muted">Direct phone line displayed to citizens with a one-click dial button</small>
-                    </div>
-
-                    <div class="form-check mb-4">
-                        <input class="form-check-input"
-                               type="checkbox"
-                               name="resource.Has24HourEmergency"
-                               value="true"
-                               id="chk24"
-                               @(res.Has24HourEmergency ? "checked" : "") />
-                        <label class="form-check-label small fw-semibold" for="chk24">
-                            24/7 Emergency Trauma &amp; Casualty Service Active
-                        </label>
-                    </div>
-
-                    <div class="d-flex gap-2">
-                        <button type="submit" class="btn btn-primary px-4">
-                            Save Emergency Status
-                        </button>
-                        <a asp-controller="Hospital" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary px-3">
-                            Cancel
-                        </a>
-                    </div>
-                </form>
-
             </div>
-
         </div>
     </div>
-</div>
+</section>

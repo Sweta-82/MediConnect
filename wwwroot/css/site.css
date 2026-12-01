@@ -1,1556 +1,171 @@
-/* =========================================================
-   MediConnect Platform Design System
-   Path: wwwroot/css/site.css
-   Style: Minimal Typography-Led Editorial (Black, Red & White)
-   Inspired by: Hemo Blood Donation Platform
-   Strict Rules:
-   - Pure black page background (#000000)
-   - Surfaces: #121212 with 1px #262626 borders
-   - Headings: #FFFFFF, Body text: #BDBDBD
-   - All secondary / muted text at least #BDBDBD (High Contrast >= 7:1)
-   - Brand Red: #A81F2D (Hover #8A1824) ONLY for buttons & active nav
-   - Status Badges: Available #2EAD6B, Limited #E8A33D, Full #FF5A5F
-   - NO gradients, NO shadows, NO glow, NO blur, NO movement
-   - Buttons: pill shaped (radius 999px)
-   - Cards: radius 4px
-   - Font: Montserrat only (300 light, 400 normal, 500 medium, 600 semibold, 700 bold)
-   ========================================================= */
-
-/* ---------- 1. Design Tokens ---------- */
-:root {
-    --mc-bg: #000000;
-    --mc-surface: #121212;
-    --mc-surface-header: #1A1A1A;
-    --mc-border: #262626;
-    --mc-border-light: rgba(255, 255, 255, 0.15);
-
-    /* Text Colors - High Contrast (>= 7:1 ratio) */
-    --mc-text-heading: #FFFFFF;
-    --mc-text-body: #E0E0E0;
-    --mc-text-muted: #BDBDBD;
-    --mc-text-subtle: #9E9E9E;
-
-    /* Brand Red - strictly for buttons and active nav */
-    --mc-red: #A81F2D;
-    --mc-red-hover: #8A1824;
-
-    /* Status Colors - strictly for availability badges */
-    --mc-status-available: #2EAD6B;
-    --mc-status-available-bg: rgba(46, 173, 107, 0.15);
-    --mc-status-limited: #E8A33D;
-    --mc-status-limited-bg: rgba(232, 163, 61, 0.15);
-    --mc-status-full: #FF5A5F;
-    --mc-status-full-bg: rgba(255, 90, 95, 0.15);
-    --mc-status-neutral: #BDBDBD;
-    --mc-status-neutral-bg: rgba(255, 255, 255, 0.08);
-
-    /* Geometry & Timing */
-    --mc-font: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
-    --mc-radius-card: 4px;
-    --mc-radius-btn: 999px;
-    --mc-transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
-
-    /* Bootstrap System Overrides */
-    --bs-body-font-family: var(--mc-font);
-    --bs-body-bg: #000000;
-    --bs-body-color: #BDBDBD;
-    --bs-border-color: #262626;
-    --bs-primary: #A81F2D;
-    --bs-primary-rgb: 168, 31, 45;
-}
-
-/* ---------- 2. Base Reset & Typography ---------- */
-*, *::before, *::after {
-    box-sizing: border-box;
-}
-
-html {
-    font-size: 15px;
-    scroll-behavior: smooth;
-    background-color: #000000;
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    font-family: var(--mc-font);
-    background-color: #000000;
-    color: var(--mc-text-body);
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-}
-
-/* Strict Zero Shadow / Zero Glow / Zero Gradient Enforcement */
-*, .card, .btn, .dropdown-menu, .modal-content, .form-control, .form-select, .alert, .accordion-button {
-    box-shadow: none !important;
-    text-shadow: none !important;
-    background-image: none !important;
-}
-
-/* Global Override of Bootstrap Light & Muted Classes */
-.bg-white,
-.bg-light,
-.card {
-    background-color: var(--mc-surface) !important;
-    color: var(--mc-text-body) !important;
-    border-color: var(--mc-border) !important;
-}
-
-.text-muted,
-small.text-muted,
-.text-secondary {
-    color: var(--mc-text-muted) !important;
-}
-
-.text-dark {
-    color: #FFFFFF !important;
-}
-
-.text-navy {
-    color: #FFFFFF !important;
-}
-
-.border,
-.border-bottom,
-.border-top,
-.border-start,
-.border-end {
-    border-color: var(--mc-border) !important;
-}
-
-/* Typography Hierarchy */
-h1, h2, h3, h4, h5, h6 {
-    color: var(--mc-text-heading);
-    font-family: var(--mc-font);
-    line-height: 1.15;
-    margin-top: 0;
-    margin-bottom: 0.5rem;
-}
-
-h1 { font-size: 2.1rem; font-weight: 700; }
-h2 { font-size: 1.65rem; font-weight: 700; }
-h3 { font-size: 1.3rem; font-weight: 600; }
-h4 { font-size: 1.1rem; font-weight: 600; }
-h5 { font-size: 0.95rem; font-weight: 600; }
-h6 { font-size: 0.85rem; font-weight: 600; }
-
-p {
-    margin-top: 0;
-    margin-bottom: 0.75rem;
-    color: var(--mc-text-body);
-}
-
-a {
-    color: #FFFFFF;
-    text-decoration: none;
-    transition: var(--mc-transition);
-}
-
-a:hover {
-    color: var(--mc-red);
-    text-decoration: underline;
-}
-
-/* ---------- 3. Buttons (Pill Shaped, Flat, No Focus Rings) ---------- */
-.btn {
-    font-family: var(--mc-font);
-    font-size: 0.88rem;
-    font-weight: 500;
-    padding: 0.55rem 1.4rem;
-    border-radius: var(--mc-radius-btn) !important;
-    border: 1px solid transparent;
-    cursor: pointer;
-    text-decoration: none !important;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.45rem;
-    transition: var(--mc-transition);
-    outline: none !important;
-    box-shadow: none !important;
-}
-
-.btn:focus,
-.btn:active,
-.btn:focus-visible {
-    outline: none !important;
-    box-shadow: none !important;
-}
-
-/* Red Solid Pill Button */
-.btn-mc-red,
-.btn-primary,
-.btn-emergency {
-    background-color: var(--mc-red) !important;
-    border-color: var(--mc-red) !important;
-    color: #FFFFFF !important;
-}
-
-.btn-mc-red:hover,
-.btn-primary:hover,
-.btn-emergency:hover {
-    background-color: var(--mc-red-hover) !important;
-    border-color: var(--mc-red-hover) !important;
-    color: #FFFFFF !important;
-}
-
-/* White Outline Pill Button */
-.btn-mc-outline,
-.btn-secondary,
-.btn-outline-secondary {
-    background-color: transparent !important;
-    border-color: #FFFFFF !important;
-    color: #FFFFFF !important;
-}
-
-.btn-mc-outline:hover,
-.btn-secondary:hover,
-.btn-outline-secondary:hover {
-    background-color: #FFFFFF !important;
-    border-color: #FFFFFF !important;
-    color: #000000 !important;
-}
-
-/* Danger outline for delete/cancel */
-.btn-outline-danger {
-    background-color: transparent !important;
-    border-color: var(--mc-status-full) !important;
-    color: var(--mc-status-full) !important;
-}
-
-.btn-outline-danger:hover {
-    background-color: var(--mc-status-full) !important;
-    color: #FFFFFF !important;
-}
-
-.btn-sm {
-    font-size: 0.78rem;
-    padding: 0.35rem 1rem;
-}
-
-.btn-lg {
-    font-size: 1rem;
-    padding: 0.75rem 2rem;
-}
-
-/* ---------- 4. Status Badges (Dot + Text Label) ---------- */
-.mc-badge,
-.badge-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 0.25rem 0.7rem;
-    border-radius: var(--mc-radius-btn);
-    line-height: 1.2;
-    border: 1px solid transparent;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-}
-
-.mc-status-dot,
-.status-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    display: inline-block;
-    flex-shrink: 0;
-}
-
-/* Available: #2EAD6B */
-.mc-badge-available,
-.badge-available {
-    background-color: var(--mc-status-available-bg) !important;
-    color: var(--mc-status-available) !important;
-    border-color: rgba(46, 173, 107, 0.35) !important;
-}
-.mc-badge-available .mc-status-dot,
-.badge-available .status-dot {
-    background-color: var(--mc-status-available) !important;
-}
-
-/* Limited: #E8A33D */
-.mc-badge-limited,
-.badge-limited {
-    background-color: var(--mc-status-limited-bg) !important;
-    color: var(--mc-status-limited) !important;
-    border-color: rgba(232, 163, 61, 0.35) !important;
-}
-.mc-badge-limited .mc-status-dot,
-.badge-limited .status-dot {
-    background-color: var(--mc-status-limited) !important;
-}
-
-/* Full / Unavailable: #FF5A5F */
-.mc-badge-full,
-.badge-full,
-.badge-unavailable {
-    background-color: var(--mc-status-full-bg) !important;
-    color: var(--mc-status-full) !important;
-    border-color: rgba(255, 90, 95, 0.35) !important;
-}
-.mc-badge-full .mc-status-dot,
-.badge-full .status-dot,
-.badge-unavailable .status-dot {
-    background-color: var(--mc-status-full) !important;
-}
-
-/* Neutral / No Data Yet Badge */
-.mc-badge-neutral {
-    background-color: var(--mc-status-neutral-bg) !important;
-    color: var(--mc-text-muted) !important;
-    border-color: var(--mc-border) !important;
-}
-.mc-badge-neutral .mc-status-dot {
-    background-color: var(--mc-text-subtle) !important;
-}
-
-/* ---------- 5. Card Component (Surface #121212, Border 1px #262626, Radius 4px) ---------- */
-.mc-card {
-    background-color: var(--mc-surface);
-    border: 1px solid var(--mc-border);
-    border-radius: var(--mc-radius-card);
-    padding: 1.5rem;
-    margin-bottom: 1.25rem;
-    color: var(--mc-text-body);
-}
-
-.mc-card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 0.85rem;
-    margin-bottom: 1rem;
-    border-bottom: 1px solid var(--mc-border);
-}
-
-.mc-card-title {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #FFFFFF;
-    margin: 0;
-}
-
-/* Legacy .card mapping */
-.card {
-    border-radius: var(--mc-radius-card) !important;
-}
-.card-header {
-    background-color: var(--mc-surface-header) !important;
-    border-bottom: 1px solid var(--mc-border) !important;
-    color: #FFFFFF !important;
-}
-
-/* ---------- 6. Navbar (Full Black, Wordmark "MEDICONNECT", Red Active Nav Pill) ---------- */
-.site-header {
-    background-color: #000000;
-    border-bottom: 1px solid var(--mc-border);
-    position: sticky;
-    top: 0;
-    z-index: 1020;
-}
-
-.mc-navbar {
-    padding: 1rem 0;
-    background-color: #000000;
-}
-
-.mc-brand-wordmark {
-    font-family: var(--mc-font);
-    font-size: 1.25rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: #FFFFFF !important;
-    text-decoration: none !important;
-    text-transform: uppercase;
-}
-
-.navbar-nav .nav-link {
-    color: var(--mc-text-body);
-    font-size: 0.85rem;
-    font-weight: 500;
-    padding: 0.45rem 0.95rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    border-radius: var(--mc-radius-btn);
-    transition: var(--mc-transition);
-}
-
-.navbar-nav .nav-link:hover {
-    color: #FFFFFF;
-    text-decoration: none;
-}
-
-/* Active Nav Link & Admin Pill */
-.navbar-nav .nav-link.active,
-.navbar-nav .nav-link.active-admin {
-    background-color: var(--mc-red) !important;
-    color: #FFFFFF !important;
-    font-weight: 600;
-}
-
-.navbar-toggler {
-    border: 1px solid var(--mc-border) !important;
-    padding: 0.35rem 0.65rem;
-}
-
-.navbar-toggler-icon {
-    filter: invert(1);
-}
-
-/* Dropdown Menu (Dark #121212) */
-.dropdown-menu {
-    background-color: var(--mc-surface);
-    border: 1px solid var(--mc-border);
-    border-radius: var(--mc-radius-card);
-    padding: 0.5rem 0;
-}
-
-.dropdown-item {
-    color: var(--mc-text-body);
-    font-size: 0.85rem;
-    padding: 0.5rem 1rem;
-    transition: var(--mc-transition);
-}
-
-.dropdown-item:hover, .dropdown-item:focus {
-    background-color: var(--mc-surface-header);
-    color: #FFFFFF;
-}
-
-.dropdown-divider {
-    border-top: 1px solid var(--mc-border);
-}
-
-/* ---------- 7. Standard Page Hero & Home Hero ---------- */
-.mc-hero {
-    background-color: #000000;
-    color: #FFFFFF;
-    width: 100%;
-    min-height: 82vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 5rem 0 2.5rem 0;
-    border-bottom: 1px solid var(--mc-border);
-    position: relative;
-    overflow: hidden;
-}
-
-@media (max-width: 767.98px) {
-    .mc-hero {
-        min-height: auto;
-        padding: 3rem 0 1.5rem 0;
-    }
-}
-
-.mc-hero-inner {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    position: relative;
-}
-
-.mc-hero-heading-wrap {
-    position: relative;
-    display: inline-block;
-    max-width: 100%;
-}
-
-.mc-hero-title {
-    font-family: var(--mc-font);
-    font-size: clamp(2.8rem, 7.5vw, 6.2rem);
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    color: #FFFFFF;
-    margin: 0;
-    position: relative;
-    z-index: 2;
-}
-
-.mc-hero-line-1 {
-    display: block;
-    font-weight: 300;
-    color: #FFFFFF;
-}
-
-.mc-hero-line-2 {
-    display: block;
-    font-weight: 700;
-    color: #FFFFFF;
-}
-
-/* Red blood cell SVG graphic (Flat fills only, no gradient, no shadow) */
-.mc-hero-cell {
-    position: absolute;
-    right: -80px;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 1;
-    pointer-events: none;
-    line-height: 0;
-}
-
-.mc-hero-cell svg {
-    display: block;
-    width: 190px;
-    height: 190px;
-}
-
-@media (max-width: 1199.98px) {
-    .mc-hero-cell {
-        right: -30px;
-    }
-    .mc-hero-cell svg {
-        width: 140px;
-        height: 140px;
-    }
-}
-
-@media (max-width: 767.98px) {
-    .mc-hero-cell {
-        display: none !important;
-    }
-}
-
-/* Hero Bottom Row */
-.mc-hero-bottom {
-    margin-top: 4rem;
-    padding-top: 1.75rem;
-    border-top: 1px solid var(--mc-border);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1.5rem;
-}
-
-.mc-hero-link {
-    color: #FFFFFF !important;
-    font-size: 1.05rem;
-    font-weight: 500;
-    text-decoration: none !important;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    transition: var(--mc-transition);
-}
-
-.mc-hero-link:hover {
-    color: var(--mc-red) !important;
-    text-decoration: underline !important;
-}
-
-.mc-hero-right {
-    display: flex;
-    align-items: center;
-    gap: 1.75rem;
-}
-
-.mc-hero-tagline {
-    font-size: 0.92rem;
-    line-height: 1.45;
-    color: var(--mc-text-body);
-    text-align: right;
-    max-width: 320px;
-    margin: 0;
-}
-
-@media (max-width: 767.98px) {
-    .mc-hero-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1.25rem;
-        margin-top: 2rem;
-    }
-
-    .mc-hero-right {
-        flex-direction: column;
-        align-items: flex-start;
-        width: 100%;
-        gap: 1rem;
-    }
-
-    .mc-hero-tagline {
-        text-align: left;
-        max-width: 100%;
-    }
-
-    .mc-hero-emergency-btn,
-    .btn-mc-hero-emergency {
-        width: 100%;
-    }
-}
-
-/* Core Statement Typography (Slide 2 style) */
-.mc-statement-section {
-    padding: 5rem 0;
-    border-bottom: 1px solid var(--mc-border);
-    background-color: #000000;
-}
-
-.mc-statement-text {
-    font-family: var(--mc-font);
-    font-size: clamp(1.85rem, 4.2vw, 3.25rem);
-    font-weight: 400;
-    line-height: 1.35;
-    letter-spacing: -0.02em;
-    color: var(--mc-text-muted);
-    text-align: center;
-    max-width: 1000px;
-    margin: 0 auto;
-}
-
-.mc-statement-text strong {
-    color: #FFFFFF;
-    font-weight: 700;
-}
-
-/* 4 Resource Pillars Grid (Slide 3 style) */
-.mc-pillars-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.25rem;
-    margin-bottom: 3.5rem;
-}
-
-@media (max-width: 991.98px) {
-    .mc-pillars-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 575.98px) {
-    .mc-pillars-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-.mc-pillar-card {
-    background-color: var(--mc-surface);
-    border: 1px solid var(--mc-border);
-    border-radius: var(--mc-radius-card);
-    padding: 1.75rem 1.5rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 290px;
-    text-decoration: none !important;
-    transition: var(--mc-transition);
-}
-
-.mc-pillar-card:hover {
-    border-color: #FFFFFF;
-}
-
-.mc-pillar-badge {
-    align-self: flex-start;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--mc-text-body);
-    background-color: var(--mc-surface-header);
-    border: 1px solid var(--mc-border);
-    padding: 0.2rem 0.6rem;
-    border-radius: 4px;
-    margin-bottom: 1.25rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-}
-
-.mc-pillar-title {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: #FFFFFF;
-    margin-bottom: 0.4rem;
-}
-
-.mc-pillar-desc {
-    font-size: 0.88rem;
-    color: var(--mc-text-muted);
-    line-height: 1.5;
-    margin-bottom: 1.25rem;
-}
-
-.mc-pillar-metric {
-    font-size: 1.75rem;
-    font-weight: 700;
-    color: #FFFFFF;
-    line-height: 1.1;
-    display: flex;
-    align-items: baseline;
-    gap: 0.35rem;
-}
-
-.mc-pillar-metric small {
-    font-size: 0.85rem;
-    font-weight: 400;
-    color: var(--mc-text-muted);
-}
-
-/* Inner Page Hero */
-.page-hero {
-    background-color: #000000;
-    border-bottom: 1px solid var(--mc-border);
-    padding: 3.5rem 0 2.5rem 0;
-    margin-bottom: 2.5rem;
-}
-
-.page-hero-title {
-    font-family: var(--mc-font);
-    font-size: clamp(2.2rem, 6vw, 4.5rem);
-    font-weight: 300;
-    letter-spacing: -0.03em;
-    color: #FFFFFF;
-    text-transform: uppercase;
-    line-height: 1.1;
-    margin-bottom: 0.75rem;
-}
-
-.page-hero-title strong {
-    font-weight: 700;
-    color: #FFFFFF;
-}
-
-.page-hero-desc {
-    color: var(--mc-text-body);
-    font-size: 0.95rem;
-    line-height: 1.6;
-    max-width: 640px;
-    margin-bottom: 1.5rem;
-}
-
-.page-hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    align-items: center;
-}
-
-/* Section Title Component (Huge, Weight 300, Uppercase) */
-.mc-section-title {
-    font-family: var(--mc-font);
-    font-size: clamp(2.4rem, 7vw, 5.5rem);
-    font-weight: 300;
-    letter-spacing: -0.03em;
-    color: #FFFFFF;
-    text-transform: uppercase;
-    line-height: 1;
-    margin-bottom: 2rem;
-}
-
-/* ---------- 8. Stat Blocks & Numerals Strip (High Contrast, Separated by Thin Lines) ---------- */
-.mc-stats-strip {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    border-top: 1px solid var(--mc-border);
-    border-bottom: 1px solid var(--mc-border);
-    padding: 2.5rem 0;
-    margin-bottom: 3.5rem;
-}
-
-.mc-stat {
-    padding: 0 1.5rem;
-    border-right: 1px solid var(--mc-border);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-.mc-stat:first-child {
-    padding-left: 0;
-}
-
-.mc-stat:last-child {
-    border-right: none;
-    padding-right: 0;
-}
-
-.mc-stat-label {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--mc-text-body);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 0.5rem;
-}
-
-.mc-stat-value {
-    font-family: var(--mc-font);
-    font-size: clamp(2.5rem, 5vw, 4.25rem);
-    font-weight: 700;
-    line-height: 1;
-    color: #FFFFFF;
-    margin-bottom: 0.75rem;
-}
-
-.mc-stat-sub {
-    font-size: 0.82rem;
-    color: var(--mc-text-body);
-    margin-top: 0.35rem;
-}
-
-@media (max-width: 991.98px) {
-    .mc-stats-strip {
-        grid-template-columns: repeat(2, 1fr);
-        row-gap: 2rem;
-    }
-    .mc-stat:nth-child(2) {
-        border-right: none;
-    }
-    .mc-stat:nth-child(3) {
-        padding-left: 0;
-    }
-}
-
-@media (max-width: 575.98px) {
-    .mc-stats-strip {
-        grid-template-columns: 1fr;
-        row-gap: 1.75rem;
-    }
-    .mc-stat {
-        border-right: none;
-        padding-left: 0 !important;
-        padding-right: 0 !important;
-        border-bottom: 1px solid var(--mc-border);
-        padding-bottom: 1.5rem;
-    }
-    .mc-stat:last-child {
-        border-bottom: none;
-        padding-bottom: 0;
-    }
-}
-
-/* Also align legacy .mc-metric to high contrast dark styling */
-.mc-metric {
-    background-color: var(--mc-surface) !important;
-    border: 1px solid var(--mc-border) !important;
-    border-radius: var(--mc-radius-card) !important;
-    padding: 1.25rem !important;
-    height: 100%;
-}
-.mc-metric-label {
-    font-size: 0.78rem !important;
-    font-weight: 600 !important;
-    color: var(--mc-text-body) !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.04em !important;
-    margin-bottom: 0.35rem !important;
-}
-.mc-metric-value {
-    font-size: 1.85rem !important;
-    font-weight: 700 !important;
-    color: #FFFFFF !important;
-    margin-bottom: 0.35rem !important;
-}
-.mc-metric-sub {
-    font-size: 0.82rem !important;
-    color: var(--mc-text-body) !important;
-}
-
-/* ---------- 9. Hospital Bed Summary (3 Dark Cards with Thin Progress Bar) ---------- */
-.mc-bed-summary-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
-    margin-bottom: 1.5rem;
-}
-
-@media (max-width: 767.98px) {
-    .mc-bed-summary-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-.mc-bed-card {
-    background-color: var(--mc-surface);
-    border: 1px solid var(--mc-border);
-    border-radius: var(--mc-radius-card);
-    padding: 1.25rem;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-.mc-bed-card-title {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--mc-text-body);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin-bottom: 0.5rem;
-}
-
-.mc-bed-card-count {
-    font-size: 1.75rem;
-    font-weight: 700;
-    color: #FFFFFF;
-    line-height: 1.1;
-    margin-bottom: 0.25rem;
-}
-
-.mc-bed-card-total {
-    font-size: 0.88rem;
-    font-weight: 400;
-    color: var(--mc-text-body);
-}
-
+/* ==========================================================================
+   MediConnect Shared Inner Page & Dashboard Styles
+   Warm Ivory (#E9E6DF), Forest Green (#354A3D), Soft Cream (#F7F5F0)
+   ========================================================================== */
+
+/* ---------- Editorial Progress Bar (Bed Utilization) ---------- */
 .mc-progress-track {
     width: 100%;
-    height: 5px;
-    background-color: var(--mc-border);
-    border-radius: 999px;
+    height: 6px;
+    background-color: var(--color-stone-light);
+    border-radius: var(--radius-pill);
     overflow: hidden;
-    margin: 0.85rem 0;
 }
 
-.mc-progress-fill-red {
+.mc-progress-fill {
     height: 100%;
-    background-color: var(--mc-red);
-    border-radius: 999px;
+    background-color: var(--color-forest);
+    border-radius: var(--radius-pill);
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.mc-progress-fill-green {
-    height: 100%;
-    background-color: var(--mc-status-available);
-    border-radius: 999px;
+/* ---------- Stat Summary Strip (Inner Pages & Admin) ---------- */
+.mc-kpi-strip {
+    background-color: var(--color-cream);
+    border: 1px solid var(--color-stone);
+    border-radius: var(--radius-sm);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
 }
 
-/* ---------- 10. Blood Groups Strip (8 Equal Dark Cells, No Pink) ---------- */
-.mc-blood-strip {
+.mc-kpi-cell {
+    padding: 1.4rem 1.5rem;
+    border-right: 1px solid var(--color-stone-light);
+}
+
+.mc-kpi-cell:last-child {
+    border-right: none;
+}
+
+.mc-kpi-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-earth);
+    margin-bottom: 0.45rem;
+}
+
+.mc-kpi-value {
+    font-family: var(--font-serif);
+    font-size: 2.35rem;
+    font-weight: 500;
+    color: var(--color-forest);
+    line-height: 1;
+    margin-bottom: 0.35rem;
+}
+
+.mc-kpi-sub {
+    font-size: 0.82rem;
+    color: var(--color-charcoal-muted);
+}
+
+@media (max-width: 991.98px) {
+    .mc-kpi-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .mc-kpi-cell:nth-child(2) {
+        border-right: none;
+    }
+    .mc-kpi-cell:nth-child(1),
+    .mc-kpi-cell:nth-child(2) {
+        border-bottom: 1px solid var(--color-stone-light);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .mc-kpi-strip {
+        grid-template-columns: 1fr;
+    }
+    .mc-kpi-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--color-stone-light);
+    }
+    .mc-kpi-cell:last-child {
+        border-bottom: none;
+    }
+}
+
+/* ---------- Blood Group Grid (8 Equal Editorial Cells) ---------- */
+.mc-blood-grid {
     display: grid;
     grid-template-columns: repeat(8, 1fr);
     gap: 0.75rem;
-    margin-bottom: 1.5rem;
 }
 
 @media (max-width: 991.98px) {
-    .mc-blood-strip {
+    .mc-blood-grid {
         grid-template-columns: repeat(4, 1fr);
     }
 }
 
 @media (max-width: 575.98px) {
-    .mc-blood-strip {
+    .mc-blood-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
-.mc-blood-cell {
-    background-color: var(--mc-surface);
-    border: 1px solid var(--mc-border);
-    border-radius: var(--mc-radius-card);
-    padding: 1.25rem 0.65rem;
+.mc-blood-card {
+    background-color: var(--color-cream);
+    border: 1px solid var(--color-stone);
+    border-radius: var(--radius-sm);
+    padding: 1.15rem 0.75rem;
     text-align: center;
     text-decoration: none !important;
-    transition: var(--mc-transition);
+    transition: border-color 0.25s ease, background-color 0.25s ease;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 120px;
+    gap: 0.5rem;
 }
 
-.mc-blood-cell:hover {
-    border-color: #FFFFFF;
+.mc-blood-card:hover,
+.mc-blood-card.active {
+    border-color: var(--color-forest);
+    background-color: #FFFFFF;
 }
 
-.mc-blood-name {
-    font-size: 1.35rem;
-    font-weight: 700;
-    color: #FFFFFF;
-    margin-bottom: 0.25rem;
-}
-
-.mc-blood-unit-count {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #FFFFFF;
-    margin-bottom: 0.5rem;
-}
-
-/* Override legacy badge-blood */
-.badge-blood {
-    background-color: var(--mc-surface-header) !important;
-    color: #FFFFFF !important;
-    border: 1px solid var(--mc-border) !important;
-    padding: 0.25rem 0.6rem !important;
-    font-weight: 700 !important;
-}
-
-/* ---------- 11. Empty States (High Contrast, Centered, #121212 Card, No Illustration) ---------- */
-.mc-empty,
-.empty-state {
-    background-color: var(--mc-surface) !important;
-    border: 1px solid var(--mc-border) !important;
-    border-radius: var(--mc-radius-card) !important;
-    padding: 3.5rem 2rem !important;
-    text-align: center !important;
-    margin: 1.5rem 0 !important;
-}
-
-.mc-empty-title,
-.empty-state-title {
-    font-size: 1.3rem !important;
-    font-weight: 700 !important;
-    color: #FFFFFF !important;
-    margin-bottom: 0.65rem !important;
-}
-
-.mc-empty-text,
-.empty-state-text {
-    font-size: 0.95rem !important;
-    color: var(--mc-text-body) !important;
-    max-width: 520px !important;
-    margin: 0 auto 1.5rem auto !important;
-    line-height: 1.6 !important;
-}
-
-/* ---------- 12. Tables (Site-Wide Dark Format, High Contrast) ---------- */
-.mc-table-container {
-    background-color: var(--mc-surface);
-    border: 1px solid var(--mc-border);
-    border-radius: var(--mc-radius-card);
-    overflow: hidden;
-    margin-bottom: 1.5rem;
-}
-
-.mc-table,
-.table {
-    width: 100%;
-    margin-bottom: 0;
-    border-collapse: collapse;
-    font-size: 0.9rem;
-    color: var(--mc-text-body);
-}
-
-.mc-table thead,
-.table thead {
-    background-color: var(--mc-surface-header) !important;
-    border-bottom: 1px solid var(--mc-border) !important;
-}
-
-.mc-table th,
-.table th {
-    padding: 0.9rem 1rem;
+.mc-blood-type {
+    font-family: var(--font-serif);
+    font-size: 1.65rem;
     font-weight: 600;
-    color: #FFFFFF;
-    text-align: left;
-    white-space: nowrap;
-    border-bottom: 1px solid var(--mc-border);
-    text-transform: uppercase;
-    font-size: 0.78rem;
-    letter-spacing: 0.05em;
-    background-color: var(--mc-surface-header) !important;
-}
-
-.mc-table td,
-.table td {
-    padding: 0.9rem 1rem;
-    vertical-align: middle;
-    border-bottom: 1px solid var(--mc-border);
-    color: #FFFFFF;
-    background-color: var(--mc-surface) !important;
-}
-
-.mc-table tbody tr:hover td,
-.table tbody tr:hover td {
-    background-color: #181818 !important;
-}
-
-.mc-table tbody tr:last-child td,
-.table tbody tr:last-child td {
-    border-bottom: none;
-}
-
-/* Mobile Stacked Responsive Table */
-@media (max-width: 768px) {
-    .mc-table-responsive thead {
-        display: none;
-    }
-
-    .mc-table-responsive,
-    .mc-table-responsive tbody,
-    .mc-table-responsive tr,
-    .mc-table-responsive td {
-        display: block;
-        width: 100%;
-    }
-
-    .mc-table-responsive tr {
-        margin-bottom: 1rem;
-        border: 1px solid var(--mc-border);
-        border-radius: var(--mc-radius-card);
-        background-color: var(--mc-surface);
-    }
-
-    .mc-table-responsive td {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0.7rem 0.9rem;
-        border-bottom: 1px solid var(--mc-border);
-        text-align: right;
-    }
-
-    .mc-table-responsive td::before {
-        content: attr(data-label);
-        font-weight: 600;
-        color: var(--mc-text-body);
-        text-align: left;
-        padding-right: 0.5rem;
-        font-size: 0.78rem;
-        text-transform: uppercase;
-    }
-
-    .mc-table-responsive td:last-child {
-        border-bottom: none;
-    }
-}
-
-/* ---------- 13. Form Controls (Dark Inputs, Red Focus Border, High Contrast) ---------- */
-.form-label {
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--mc-text-body);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin-bottom: 0.45rem;
-}
-
-.form-control,
-.form-select {
-    font-family: var(--mc-font);
-    font-size: 0.92rem;
-    background-color: var(--mc-surface) !important;
-    border: 1px solid var(--mc-border) !important;
-    border-radius: var(--mc-radius-card) !important;
-    color: #FFFFFF !important;
-    padding: 0.6rem 0.95rem;
-    transition: var(--mc-transition);
-}
-
-.form-control:focus,
-.form-select:focus {
-    border-color: var(--mc-red) !important;
-    outline: none !important;
-    box-shadow: none !important;
-    background-color: var(--mc-surface) !important;
-}
-
-.form-select option {
-    background-color: var(--mc-surface);
-    color: #FFFFFF;
-}
-
-.form-check-input {
-    background-color: var(--mc-surface);
-    border: 1px solid var(--mc-border);
-}
-
-.form-check-input:checked {
-    background-color: var(--mc-red);
-    border-color: var(--mc-red);
-}
-
-.form-check-label {
-    color: var(--mc-text-body);
-    font-size: 0.88rem;
-}
-
-.text-danger,
-.field-validation-error {
-    color: var(--mc-status-full) !important;
-    font-size: 0.82rem;
-    margin-top: 0.25rem;
-    display: block;
-}
-
-/* ---------- 14. Emergency & Blood Bank Specific Elements ---------- */
-.mc-resource-card {
-    background-color: var(--mc-surface);
-    border: 1px solid var(--mc-border);
-    border-radius: var(--mc-radius-card);
-    padding: 1.75rem 1.5rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 290px;
-    text-decoration: none !important;
-    transition: var(--mc-transition);
-}
-
-.mc-resource-card:hover {
-    border-color: #FFFFFF;
-}
-
-.mc-resource-card-title {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: #FFFFFF;
-    margin-bottom: 0.5rem;
-}
-
-.mc-resource-card-count {
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: #FFFFFF;
-    line-height: 1;
-    margin-bottom: 0.5rem;
-}
-
-.mc-resource-card-sub {
-    font-size: 0.85rem;
-    color: var(--mc-text-body);
-    margin-bottom: 1.25rem;
-}
-
-/* ---------- 15. Accordion (FAQ, #121212 Surface, White Chevron) ---------- */
-.mc-accordion {
-    max-width: 850px;
-    margin: 0 auto;
-}
-
-.mc-accordion .accordion-item {
-    background-color: var(--mc-surface);
-    border: 1px solid var(--mc-border);
-    border-radius: var(--mc-radius-card) !important;
-    margin-bottom: 0.75rem;
-    overflow: hidden;
-}
-
-.mc-accordion .accordion-button {
-    background-color: var(--mc-surface);
-    color: #FFFFFF;
-    font-family: var(--mc-font);
-    font-size: 1rem;
-    font-weight: 600;
-    padding: 1.25rem 1.5rem;
-    border: none;
-}
-
-.mc-accordion .accordion-button:not(.collapsed) {
-    background-color: var(--mc-surface-header);
-    color: #FFFFFF;
-}
-
-.mc-accordion .accordion-button::after {
-    filter: invert(1);
-}
-
-.mc-accordion .accordion-body {
-    background-color: var(--mc-surface);
-    color: var(--mc-text-body);
-    font-size: 0.92rem;
-    line-height: 1.6;
-    padding: 0 1.5rem 1.25rem 1.5rem;
-}
-
-/* ---------- 16. Footer (Surface #121212, Giant Cropped Wordmark) ---------- */
-.mc-footer {
-    background-color: var(--mc-surface);
-    border-top: 1px solid var(--mc-border);
-    padding: 4rem 0 0 0;
-    margin-top: auto;
-    position: relative;
-    overflow: hidden;
-}
-
-.mc-footer-inner {
-    padding-bottom: 3.5rem;
-}
-
-.mc-footer-brand {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #FFFFFF;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 0.75rem;
-}
-
-.mc-footer-desc {
-    color: var(--mc-text-body);
-    font-size: 0.88rem;
-    line-height: 1.55;
-    max-width: 380px;
-    margin-bottom: 1rem;
-}
-
-.mc-footer-copyright {
-    color: var(--mc-text-body);
-    font-size: 0.82rem;
-}
-
-.mc-footer-col-title {
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: #FFFFFF;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 1.25rem;
-}
-
-.mc-footer-links {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.mc-footer-links li {
-    margin-bottom: 0.65rem;
-}
-
-.mc-footer-links a {
-    color: var(--mc-text-body);
-    font-size: 0.88rem;
-    transition: var(--mc-transition);
-}
-
-.mc-footer-links a:hover {
-    color: #FFFFFF;
-    text-decoration: underline;
-}
-
-.mc-footer-giant-wordmark {
-    font-family: var(--mc-font);
-    font-size: clamp(4.5rem, 16vw, 15rem);
-    font-weight: 900;
-    letter-spacing: -0.04em;
-    color: rgba(255, 255, 255, 0.05);
-    text-transform: uppercase;
-    line-height: 0.75;
-    text-align: center;
-    user-select: none;
-    pointer-events: none;
-    margin-top: 2rem;
-}
-
-/* ---------- 17. Alert Notifications (Dark Surfaces, High Contrast) ---------- */
-.alert {
-    background-color: var(--mc-surface);
-    border: 1px solid var(--mc-border);
-    border-radius: var(--mc-radius-card);
-    color: #FFFFFF;
-    font-size: 0.9rem;
-    padding: 0.85rem 1.25rem;
-    margin-bottom: 1.25rem;
-}
-
-.alert-success {
-    border-color: rgba(46, 173, 107, 0.4);
-    color: var(--mc-status-available);
-}
-
-.alert-danger {
-    border-color: rgba(255, 90, 95, 0.4);
-    color: var(--mc-status-full);
-}
-
-.alert-warning {
-    border-color: rgba(232, 163, 61, 0.4);
-    color: var(--mc-status-limited);
-}
-
-.alert-info,
-.alert-secondary {
-    border-color: var(--mc-border);
-    color: #FFFFFF;
-}
-
-/* Modal Dark Override */
-.modal-content {
-    background-color: var(--mc-surface) !important;
-    border: 1px solid var(--mc-border) !important;
-    color: var(--mc-text-body) !important;
-}
-
-.modal-header {
-    border-bottom: 1px solid var(--mc-border) !important;
-}
-
-.modal-footer {
-    border-top: 1px solid var(--mc-border) !important;
-}
-
-.btn-close {
-    filter: invert(1);
-}
-
-
-
-/* ===== Dashboard / shared components (append at END of site.css) ===== */
-
-.page-hero {
-    background: #000000;
-    border-bottom: 1px solid #262626;
-    padding: 3.5rem 0 2.5rem;
-}
-
-.page-hero-title {
-    margin: 0;
-    color: #FFFFFF;
-    font-weight: 300;
-    text-transform: uppercase;
-    letter-spacing: -0.02em;
-    line-height: 1.05;
-    font-size: clamp(2.2rem, 6vw, 4.5rem);
-    overflow-wrap: anywhere;
-}
-
-    .page-hero-title strong {
-        font-weight: 700;
-    }
-
-.page-hero-text {
-    max-width: 640px;
-    margin: 1rem 0 0;
-    color: #BDBDBD;
-    font-size: 1.05rem;
-}
-
-.page-hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.75rem;
-}
-
-/* Buttons: flat pills, no border, no shadow, colour change only */
-.btn-mc-red,
-.btn-mc-dark {
-    display: inline-block;
-    border: 0;
-    border-radius: 999px;
-    padding: 0.75rem 1.6rem;
-    font-weight: 500;
-    color: #FFFFFF;
-    box-shadow: none;
-    outline: none;
-    transition: background-color 0.15s;
-}
-
-.btn-mc-red {
-    background: #A81F2D;
-}
-
-    .btn-mc-red:hover {
-        background: #8A1824;
-        color: #FFFFFF;
-    }
-
-.btn-mc-dark {
-    background: #1F1F1F;
-}
-
-    .btn-mc-dark:hover {
-        background: #2C2C2C;
-        color: #FFFFFF;
-    }
-
-    .btn-mc-red:focus, .btn-mc-red:focus-visible, .btn-mc-red:active,
-    .btn-mc-dark:focus, .btn-mc-dark:focus-visible, .btn-mc-dark:active {
-        box-shadow: none;
-        outline: none;
-    }
-
-.btn-mc-sm {
-    padding: 0.45rem 1.2rem;
-    font-size: 0.9rem;
-}
-
-/* Section */
-.mc-section {
-    padding: 3rem 0;
-    background: #000000;
-}
-
-.mc-section-title {
-    margin: 0 0 2rem;
-    color: #FFFFFF;
-    font-weight: 300;
-    text-transform: uppercase;
-    letter-spacing: -0.01em;
-    font-size: clamp(1.5rem, 3.5vw, 2.4rem);
-}
-
-    .mc-section-title strong {
-        font-weight: 700;
-    }
-
-/* Cards */
-.mc-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    padding: 1.75rem;
-    background: #121212;
-    border: 1px solid #262626;
-    border-radius: 4px;
-    transition: border-color 0.15s;
-}
-
-    .mc-card:hover {
-        border-color: #A81F2D;
-    }
-
-.mc-card-num {
-    position: absolute;
-    top: 1.25rem;
-    right: 1.5rem;
-    color: #FFFFFF;
-    font-size: 2.2rem;
-    font-weight: 300;
+    color: var(--color-forest);
     line-height: 1;
 }
 
-.mc-card-title {
-    margin: 0 0 0.35rem;
-    padding-right: 3.5rem;
-    color: #FFFFFF;
-    font-size: 1.2rem;
+.mc-blood-units {
+    font-size: 1.15rem;
     font-weight: 600;
+    color: var(--color-charcoal);
 }
 
-.mc-card-tag {
-    margin: 0 0 1rem;
-    color: #BDBDBD;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-}
-
-.mc-card-text {
-    margin: 0 0 1.75rem;
-    color: #BDBDBD;
-    line-height: 1.7;
-}
-
-.mc-card-link {
-    margin-top: auto;
-    color: #FFFFFF;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-    .mc-card-link:hover {
-        color: #FF5A5F;
-    }
-
-/* Bottom row */
-.mc-footer-row {
+/* ---------- Auth Cards (Login / Register) ---------- */
+.mc-auth-wrap {
+    min-height: calc(100vh - var(--nav-height) - 220px);
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
     align-items: center;
-    gap: 1rem;
-    gap: 1rem;
-    margin-top: 3rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid #262626;
-    color: #BDBDBD;
-    font-size: 0.9rem;
+    padding: 3.5rem 0;
+}
+
+.mc-auth-card {
+    background-color: var(--color-cream);
+    border: 1px solid var(--color-stone);
+    border-radius: var(--radius-sm);
+    padding: clamp(2rem, 4vw, 3.25rem);
+}
+
+/* ---------- Breadcrumb Editorial ---------- */
+.breadcrumb {
+    background: transparent;
+    padding: 0;
+    margin-bottom: 1.25rem;
+    font-size: 0.82rem;
+}
+
+.breadcrumb-item a {
+    color: var(--color-earth);
+}
+
+.breadcrumb-item.active {
+    color: var(--color-charcoal-muted);
 }

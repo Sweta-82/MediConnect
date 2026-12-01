@@ -1,100 +1,100 @@
 @model MediConnect.Models.Hospital
 
 @{
-    ViewData["Title"] = $"{Model.HospitalName} - Blood Bank Inventory";
+    ViewData["Title"] = $"{Model.HospitalName} - Blood Bank";
     var totalUnits = Model.BloodStocks.Sum(b => b.AvailableUnits);
 
-    string GetStockStatusClass(int units)
+    string GetStatusClass(int units)
     {
-        if (units == 0) return "badge-full";
-        if (units <= 5) return "badge-limited";
-        return "badge-available";
+        if (units == 0) return "mc-status-unavailable";
+        if (units <= 5) return "mc-status-limited";
+        return "mc-status-available";
     }
 
-    string GetStockStatusText(int units)
+    string GetStatusText(int units)
     {
         if (units == 0) return "Out of Stock";
-        if (units <= 5) return "Limited (<=5)";
-        return "Available";
+        if (units <= 5) return "Low Stock";
+        return "In Stock";
     }
 }
 
-<div class="container my-3">
+<section class="mc-page-hero">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-controller="BloodBank" asp-action="Index">Blood Bank</a></li>
+                <li class="breadcrumb-item active" aria-current="page">@Model.HospitalName</li>
+            </ol>
+        </nav>
 
-    <!-- Breadcrumb -->
-    <nav aria-label="breadcrumb" class="mb-3">
-        <ol class="breadcrumb small mb-0">
-            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
-            <li class="breadcrumb-item"><a asp-controller="BloodBank" asp-action="Index">Blood Bank</a></li>
-            <li class="breadcrumb-item active" aria-current="page">@Model.HospitalName</li>
-        </ol>
-    </nav>
-
-    <!-- Hospital Overview Header -->
-    <div class="mc-card mb-3">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <div>
-                <h1 class="h3 mb-1">@Model.HospitalName</h1>
-                <div class="text-muted small mb-1">Address: @Model.Address, @Model.City &bull; Contact: @(string.IsNullOrWhiteSpace(Model.ContactNumber) ? "N/A" : Model.ContactNumber)</div>
-                <div class="small fw-semibold">
-                    Total Network Units in Stock: <span class="fs-6 fw-bold">@totalUnits</span> units
-                </div>
+        <div class="row align-items-end g-4">
+            <div class="col-lg-8">
+                <div class="mc-eyebrow">Facility Blood Reserves</div>
+                <h1 class="mc-page-hero-title">@Model.HospitalName</h1>
+                <p class="mc-page-hero-desc">
+                    @Model.Address, @Model.City
+                    @if (!string.IsNullOrWhiteSpace(Model.ContactNumber))
+                    {
+                        <span> &bull; Contact: <strong>@Model.ContactNumber</strong></span>
+                    }
+                    &bull; Total Units Available: <strong>@totalUnits</strong>
+                </p>
             </div>
 
             @if (User.IsInRole("Admin"))
             {
-                <div>
-                    <a asp-action="ManageStock" asp-route-hospitalId="@Model.Id" class="btn btn-primary btn-sm px-3">
-                        Edit Blood Stock
+                <div class="col-lg-4 text-lg-end">
+                    <a asp-action="ManageStock" asp-route-hospitalId="@Model.Id" class="mc-btn mc-btn-primary mc-btn-sm">
+                        Update Blood Stock
                     </a>
                 </div>
             }
         </div>
     </div>
+</section>
 
-    <!-- 8 Blood Groups Inventory Grid -->
-    <div class="mc-card mb-3">
-        <div class="mc-card-header">
-            <h2 class="mc-card-title">All 8 Blood Group Reserves</h2>
-            <span class="small text-muted">Real-time counts for this facility</span>
-        </div>
+<section class="py-5">
+    <div class="container">
 
-        <div class="row g-2">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                <strong>Success:</strong> @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <div class="mc-blood-grid mb-5">
             @foreach (var stock in Model.BloodStocks.OrderBy(b => b.BloodGroup))
             {
-                var statusClass = GetStockStatusClass(stock.AvailableUnits);
-                var statusText = GetStockStatusText(stock.AvailableUnits);
+                var statusClass = GetStatusClass(stock.AvailableUnits);
+                var statusText = GetStatusText(stock.AvailableUnits);
 
-                <div class="col-6 col-md-3">
-                    <div class="p-3 border rounded text-center @(stock.IsOutOfStock ? "bg-light text-muted" : "bg-white")">
-                        <div class="badge-blood mb-2">@stock.BloodGroup</div>
-                        <div class="fs-4 fw-bold my-1">@stock.AvailableUnits</div>
-                        <div class="small text-muted mb-2">Units Available</div>
-
-                        <div>
-                            <span class="badge-status @statusClass">
-                                <span class="status-dot"></span>
-                                @statusText
-                            </span>
-                        </div>
-
-                        <small class="text-muted d-block mt-2" style="font-size: 0.72rem;">
-                            Updated: @stock.LastUpdated.ToLocalTime().ToString("dd MMM, HH:mm")
-                        </small>
+                <div class="mc-blood-card">
+                    <div class="mc-blood-type">@stock.BloodGroup</div>
+                    <div class="mc-blood-units">@stock.AvailableUnits <span class="small fw-normal text-muted">units</span></div>
+                    <div>
+                        <span class="mc-status-badge @statusClass" style="font-size:0.65rem; padding: 0.22rem 0.5rem;">
+                            <span class="mc-status-dot"></span>
+                            @statusText
+                        </span>
                     </div>
+                    <small class="text-muted" style="font-size: 0.72rem;">
+                        @stock.LastUpdated.ToLocalTime().ToString("dd MMM, HH:mm")
+                    </small>
                 </div>
             }
         </div>
-    </div>
 
-    <!-- Footer Action Buttons -->
-    <div class="d-flex justify-content-between align-items-center">
-        <a asp-action="Index" class="btn btn-secondary btn-sm">
-            &larr; Back to Blood Bank Search
-        </a>
-        <a asp-controller="Hospital" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary btn-sm">
-            View Hospital Beds &amp; Resources &rarr;
-        </a>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-3 border-top">
+            <a asp-action="Index" class="mc-editorial-link">
+                &larr; Back to Blood Bank Search
+            </a>
+            <a asp-controller="Hospital" asp-action="Details" asp-route-id="@Model.Id" class="mc-editorial-link">
+                View Full Hospital Details <span class="mc-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+        </div>
     </div>
-
-</div>
+</section>

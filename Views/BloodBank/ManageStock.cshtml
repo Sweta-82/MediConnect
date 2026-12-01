@@ -5,81 +5,71 @@
     var bloodGroups = BloodStock.ValidBloodGroups;
 }
 
-<div class="container my-3">
+<section class="mc-page-hero">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-controller="BloodBank" asp-action="Index">Blood Bank</a></li>
+                <li class="breadcrumb-item"><a asp-action="HospitalStock" asp-route-hospitalId="@Model.Id">@Model.HospitalName</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Manage Stock</li>
+            </ol>
+        </nav>
+        <div class="mc-eyebrow">Blood Bank Administration</div>
+        <h1 class="mc-page-hero-title">Update <em>blood inventory.</em></h1>
+        <p class="mc-page-hero-desc">
+            Adjust available unit quantities for <strong>@Model.HospitalName</strong> (@Model.City).
+        </p>
+    </div>
+</section>
 
-    <!-- Breadcrumb -->
-    <nav aria-label="breadcrumb" class="mb-3">
-        <ol class="breadcrumb small mb-0">
-            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
-            <li class="breadcrumb-item"><a asp-controller="BloodBank" asp-action="Index">Blood Bank</a></li>
-            <li class="breadcrumb-item"><a asp-action="HospitalStock" asp-route-hospitalId="@Model.Id">@Model.HospitalName</a></li>
-            <li class="breadcrumb-item active" aria-current="page">Manage Stock</li>
-        </ol>
-    </nav>
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="mc-surface mc-surface-padded">
+                    <form asp-action="UpdateStock" asp-route-hospitalId="@Model.Id" method="post">
+                        @Html.AntiForgeryToken()
 
-    <div class="row justify-content-center">
-        <div class="col-lg-9">
+                        <div asp-validation-summary="All" class="alert alert-danger mb-4"></div>
 
-            <div class="mc-card">
+                        <div class="row g-3 mb-4">
+                            @foreach (var bg in bloodGroups)
+                            {
+                                var existingStock = Model.BloodStocks.FirstOrDefault(b => b.BloodGroup == bg);
+                                var currentUnits = existingStock?.AvailableUnits ?? 0;
 
-                <div class="mb-3 pb-2 border-bottom">
-                    <h1 class="h3 mb-1">Update Blood Stock Inventory</h1>
-                    <p class="text-muted small mb-0">
-                        Adjust available units for <strong>@Model.HospitalName</strong> (City: @Model.City).
-                    </p>
-                </div>
-
-                <form asp-action="UpdateStock" asp-route-hospitalId="@Model.Id" method="post">
-                    @Html.AntiForgeryToken()
-
-                    <div asp-validation-summary="All" class="alert alert-danger mb-3"></div>
-
-                    <div class="row g-2 mb-3">
-                        @foreach (var bg in bloodGroups)
-                        {
-                            var existingStock = Model.BloodStocks.FirstOrDefault(b => b.BloodGroup == bg);
-                            var currentUnits = existingStock?.AvailableUnits ?? 0;
-
-                            <div class="col-6 col-md-3">
-                                <div class="p-3 border rounded bg-white h-100">
-                                    <div class="d-flex justify-content-between align-items-center mb-2">
-                                        <span class="badge-blood">@bg</span>
-                                        <small class="text-muted">Units</small>
-                                    </div>
-
-                                    <label class="form-label small text-muted">Available Quantity</label>
-                                    <input type="number"
-                                           name="units[@bg]"
-                                           class="form-control text-center fw-semibold fs-5"
-                                           value="@currentUnits"
-                                           min="0"
-                                           max="10000"
-                                           required />
-                                    
-                                    <div class="small text-muted text-center mt-1" style="font-size: 0.75rem;">
-                                        @(currentUnits == 0 ? "Depleted (0)" : currentUnits <= 5 ? "Limited (<=5)" : "In Stock")
+                                <div class="col-6 col-md-3">
+                                    <div class="p-3 border rounded h-100 text-center" style="background-color: var(--color-ivory);">
+                                        <div class="font-serif fs-3 fw-semibold text-navy mb-2">@bg</div>
+                                        <label class="form-label d-block" for="unit_@bg.Replace("+", "pos").Replace("-", "neg")">Units</label>
+                                        <input type="number"
+                                               id="unit_@bg.Replace("+", "pos").Replace("-", "neg")"
+                                               name="units[@bg]"
+                                               class="form-control text-center fw-semibold"
+                                               value="@currentUnits"
+                                               min="0"
+                                               max="100000"
+                                               required />
+                                        <div class="small text-muted mt-2" style="font-size: 0.75rem;">
+                                            @(currentUnits == 0 ? "Out of Stock" : currentUnits <= 5 ? "Low Stock (<=5)" : "In Stock")
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        }
-                    </div>
+                            }
+                        </div>
 
-                    <div class="alert alert-secondary small mb-3">
-                        Threshold Notice: Quantities at or below 5 units are flagged as "Limited Stock" across search results and the Admin Control Center.
-                    </div>
+                        <div class="alert mb-4 small">
+                            Quantities of 5 units or fewer are automatically marked as Low Stock across searches and dashboards.
+                        </div>
 
-                    <div class="d-flex gap-2">
-                        <button type="submit" class="btn btn-primary px-4">
-                            Save Stock Quantities
-                        </button>
-                        <a asp-action="HospitalStock" asp-route-hospitalId="@Model.Id" class="btn btn-secondary px-3">
-                            Cancel
-                        </a>
-                    </div>
-                </form>
-
+                        <div class="d-flex flex-wrap gap-3">
+                            <button type="submit" class="mc-btn mc-btn-primary">Save Stock Quantities</button>
+                            <a asp-action="HospitalStock" asp-route-hospitalId="@Model.Id" class="mc-btn mc-btn-outline">Cancel</a>
+                        </div>
+                    </form>
+                </div>
             </div>
-
         </div>
     </div>
-</div>
+</section>

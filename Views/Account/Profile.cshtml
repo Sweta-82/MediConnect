@@ -1,159 +1,106 @@
 ﻿@model MediConnect.Models.ProfileViewModel
 
 @{
-    ViewData["Title"] = "My Profile";
+    ViewData["Title"] = "Profile & Security";
 }
 
-<div class="container mt-4 mb-5">
-    <div class="card shadow p-4 mx-auto" style="max-width: 650px;">
-
-        <h2 class="mb-4">My Profile</h2>
-
-        @if (TempData["Success"] != null)
-        {
-            <div class="alert alert-success">
-                @TempData["Success"]
-            </div>
-        }
-
-        <form asp-action="Profile" method="post">
-            @Html.AntiForgeryToken()
-
-            <div asp-validation-summary="ModelOnly"
-                 class="text-danger mb-3"></div>
-
-            <h5>Personal Information</h5>
-
-            <div class="mb-3">
-                <label asp-for="FullName" class="form-label">
-                    Full Name
-                </label>
-                <input asp-for="FullName" class="form-control" />
-                <span asp-validation-for="FullName"
-                      class="text-danger"></span>
-            </div>
-
-            <div class="mb-3">
-                <label asp-for="Email" class="form-label">
-                    Email Address
-                </label>
-                <input asp-for="Email" class="form-control" />
-                <span asp-validation-for="Email"
-                      class="text-danger"></span>
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label">Account Role</label>
-                <input value="@Model.Role"
-                       class="form-control" readonly />
-            </div>
-
-            <hr />
-
-            <h5>Change Password</h5>
-
-            <p class="text-muted">
-                Leave password fields blank if you don't want
-                to change your password.
-            </p>
-
-            <!-- Current Password -->
-            <div class="mb-3">
-                <label asp-for="CurrentPassword"
-                       class="form-label">Current Password</label>
-
-                <div class="input-group">
-                    <input asp-for="CurrentPassword"
-                           type="password"
-                           id="currentPassword"
-                           class="form-control"
-                           autocomplete="current-password" />
-
-                    <button type="button"
-                            class="btn btn-outline-secondary"
-                            onclick="togglePassword('currentPassword', this)">
-                        Show
-                    </button>
-                </div>
-
-                <span asp-validation-for="CurrentPassword"
-                      class="text-danger"></span>
-            </div>
-
-            <!-- New Password -->
-            <div class="mb-3">
-                <label asp-for="NewPassword"
-                       class="form-label">New Password</label>
-
-                <div class="input-group">
-                    <input asp-for="NewPassword"
-                           type="password"
-                           id="newPassword"
-                           class="form-control"
-                           autocomplete="new-password" />
-
-                    <button type="button"
-                            class="btn btn-outline-secondary"
-                            onclick="togglePassword('newPassword', this)">
-                        Show
-                    </button>
-                </div>
-
-                <span asp-validation-for="NewPassword"
-                      class="text-danger"></span>
-            </div>
-
-            <!-- Confirm Password -->
-            <div class="mb-3">
-                <label asp-for="ConfirmPassword"
-                       class="form-label">Confirm New Password</label>
-
-                <div class="input-group">
-                    <input asp-for="ConfirmPassword"
-                           type="password"
-                           id="confirmPassword"
-                           class="form-control"
-                           autocomplete="new-password" />
-
-                    <button type="button"
-                            class="btn btn-outline-secondary"
-                            onclick="togglePassword('confirmPassword', this)">
-                        Show
-                    </button>
-                </div>
-
-                <span asp-validation-for="ConfirmPassword"
-                      class="text-danger"></span>
-            </div>
-
-            <button type="submit" class="btn btn-primary">
-                Save Changes
-            </button>
-
-            <a asp-controller="Account"
-               asp-action="Dashboard"
-               class="btn btn-secondary">
-                Back
-            </a>
-
-        </form>
+<section class="mc-page-hero">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Account" asp-action="Dashboard">Dashboard</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Profile</li>
+            </ol>
+        </nav>
+        <div class="mc-eyebrow">Account Settings</div>
+        <h1 class="mc-page-hero-title">Profile &amp; <em>security.</em></h1>
     </div>
-</div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <div class="mc-surface mc-surface-padded">
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                            @TempData["Success"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+
+                    <form asp-action="Profile" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3"></div>
+
+                        <div class="mc-eyebrow">Personal Information</div>
+
+                        <div class="mb-3">
+                            <label asp-for="FullName" class="form-label">Full Name</label>
+                            <input asp-for="FullName" class="form-control" />
+                            <span asp-validation-for="FullName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label">Email Address</label>
+                            <input asp-for="Email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Account Role</label>
+                            <input value="@Model.Role" class="form-control" readonly />
+                        </div>
+
+                        <hr class="my-4" />
+                        <div class="mc-eyebrow">Change Password</div>
+                        <p class="small text-muted mb-3">
+                            Leave password fields blank if you do not wish to update your password.
+                        </p>
+
+                        <div class="mb-3">
+                            <label asp-for="CurrentPassword" class="form-label">Current Password</label>
+                            <div class="input-group">
+                                <input asp-for="CurrentPassword" type="password" id="currentPassword" class="form-control" autocomplete="current-password" />
+                                <button type="button" class="mc-btn mc-btn-outline mc-btn-sm rounded-0 rounded-end" onclick="mcTogglePassword('currentPassword', this)">Show</button>
+                            </div>
+                            <span asp-validation-for="CurrentPassword" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="NewPassword" class="form-label">New Password</label>
+                            <div class="input-group">
+                                <input asp-for="NewPassword" type="password" id="newPassword" class="form-control" autocomplete="new-password" />
+                                <button type="button" class="mc-btn mc-btn-outline mc-btn-sm rounded-0 rounded-end" onclick="mcTogglePassword('newPassword', this)">Show</button>
+                            </div>
+                            <span asp-validation-for="NewPassword" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="ConfirmPassword" class="form-label">Confirm New Password</label>
+                            <div class="input-group">
+                                <input asp-for="ConfirmPassword" type="password" id="confirmPassword" class="form-control" autocomplete="new-password" />
+                                <button type="button" class="mc-btn mc-btn-outline mc-btn-sm rounded-0 rounded-end" onclick="mcTogglePassword('confirmPassword', this)">Show</button>
+                            </div>
+                            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-3">
+                            <button type="submit" class="mc-btn mc-btn-primary">Save Changes</button>
+                            <a asp-controller="Account" asp-action="Dashboard" class="mc-btn mc-btn-outline">Back to Dashboard</a>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
-
-    <script>
-        function togglePassword(inputId, button) {
-            const input = document.getElementById(inputId);
-
-            if (input.type === "password") {
-                input.type = "text";
-                button.innerText = "Hide";
-            } else {
-                input.type = "password";
-                button.innerText = "Show";
-            }
-        }
-    </script>
 }

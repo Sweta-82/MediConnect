@@ -1,28 +1,51 @@
 ﻿@model MediConnect.Models.Appointment
 
-<h2>Book Appointment</h2>
+@{
+    ViewData["Title"] = "Book Appointment";
+}
 
-<h4>Doctor: @ViewBag.DoctorName</h4>
-
-<form asp-action="Book" method="post">
-
-    <input type="hidden" name="doctorId" value="@Model.DoctorId" />
-
-    <div>
-        <label>Appointment Date & Time</label>
-
-        <input type="datetime-local"
-               name="appointmentDate"
-               value="@Model.AppointmentDate.ToString("yyyy-MM-ddTHH:mm")"
-               required />
+<section class="mc-page-hero">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Doctors" asp-action="Index">Doctors</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Book Appointment</li>
+            </ol>
+        </nav>
+        <div class="mc-eyebrow">Consultation Request</div>
+        <h1 class="mc-page-hero-title">Schedule with <em>@ViewBag.DoctorName.</em></h1>
     </div>
+</section>
 
-    <div asp-validation-summary="All"></div>
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="mc-surface mc-surface-padded">
+                    <form asp-action="Book" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="doctorId" value="@Model.DoctorId" />
 
-    <button type="submit">Book Appointment</button>
+                        <div asp-validation-summary="All" class="alert alert-danger mb-4"></div>
 
-</form>
+                        <div class="mb-4">
+                            <label class="form-label" for="appointmentDate">Preferred Date &amp; Time *</label>
+                            <input type="datetime-local"
+                                   id="appointmentDate"
+                                   name="appointmentDate"
+                                   class="form-control"
+                                   value="@Model.AppointmentDate.ToString("yyyy-MM-ddTHH:mm")"
+                                   required />
+                        </div>
 
-<a asp-controller="Doctors" asp-action="Index">
-    Back to Doctors
-</a>
+                        <div class="d-flex flex-wrap gap-3">
+                            <button type="submit" class="mc-btn mc-btn-primary">Confirm Request</button>
+                            <a asp-controller="Doctors" asp-action="Index" class="mc-btn mc-btn-outline">Back to Doctors</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

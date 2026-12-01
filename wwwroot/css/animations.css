@@ -1,0 +1,35 @@
+/* ==========================================================================
+   MediConnect Animation Styles & GSAP Prep
+   Respects prefers-reduced-motion; content always remains visible if JS fails.
+   ========================================================================== */
+
+.gsap-word-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+}
+
+.gsap-word-inner {
+    display: inline-block;
+    will-change: transform, opacity;
+}
+
+.gsap-clip-reveal {
+    will-change: clip-path, transform;
+}
+
+.gsap-parallax {
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gsap-word-inner,
+    .gsap-clip-reveal,
+    .gsap-parallax,
+    .mc-photo-frame img,
+    .mc-editorial-link .mc-arrow {
+        transition: none !important;
+        transform: none !important;
+        animation: none !important;
+    }
+}

@@ -204,7 +204,6 @@ C:\Users\Rishu Kumar\Desktop\Sweta's Folder\MediConnect\MediConnect\obj\Debug\ne
 C:\Users\Rishu Kumar\Desktop\Sweta's Folder\MediConnect\MediConnect\obj\Debug\net10.0\scopedcss\bundle\MediConnect.styles.css
 C:\Users\Rishu Kumar\Desktop\Sweta's Folder\MediConnect\MediConnect\obj\Debug\net10.0\scopedcss\projectbundle\MediConnect.bundle.scp.css
 C:\Users\Rishu Kumar\Desktop\Sweta's Folder\MediConnect\MediConnect\obj\Debug\net10.0\compressed\u4gk5tw2il-{0}-61n19gt1b8-61n19gt1b8.gz
-C:\Users\Rishu Kumar\Desktop\Sweta's Folder\MediConnect\MediConnect\obj\Debug\net10.0\compressed\qrx785ifb9-{0}-xtxxf3hu2r-xtxxf3hu2r.gz
 C:\Users\Rishu Kumar\Desktop\Sweta's Folder\MediConnect\MediConnect\obj\Debug\net10.0\compressed\m3afwe4jr9-{0}-bqjiyaj88i-bqjiyaj88i.gz
 C:\Users\Rishu Kumar\Desktop\Sweta's Folder\MediConnect\MediConnect\obj\Debug\net10.0\compressed\vbolh30azq-{0}-c2jlpeoesf-c2jlpeoesf.gz
 C:\Users\Rishu Kumar\Desktop\Sweta's Folder\MediConnect\MediConnect\obj\Debug\net10.0\compressed\map8qvx2p1-{0}-erw9l3u2r3-erw9l3u2r3.gz
@@ -277,5 +276,14 @@ C:\Users\Rishu Kumar\Desktop\Sweta's Folder\MediConnect\MediConnect\obj\Debug\ne
 C:\Users\Rishu Kumar\Desktop\Sweta's Folder\MediConnect\MediConnect\obj\Debug\net10.0\MediConnect.pdb
 C:\Users\Rishu Kumar\Desktop\Sweta's Folder\MediConnect\MediConnect\obj\Debug\net10.0\MediConnect.genruntimeconfig.cache
 C:\Users\Rishu Kumar\Desktop\Sweta's Folder\MediConnect\MediConnect\obj\Debug\net10.0\ref\MediConnect.dll
-C:\Users\Rishu Kumar\Desktop\Sweta's Folder\MediConnect\MediConnect\obj\Debug\net10.0\compressed\nun9os5nu4-{0}-eufioa7l3g-eufioa7l3g.gz
-C:\Users\Rishu Kumar\Desktop\Sweta's Folder\MediConnect\MediConnect\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
+C:\Users\Rishu Kumar\Desktop\Sweta's Folder\MediConnect\MediConnect\obj\Debug\net10.0\MediConnect.sourcelink.json
+C:\Users\Rishu Kumar\Desktop\Sweta's Folder\MediConnect\MediConnect\obj\Debug\net10.0\compressed\vrd8ttawvu-{0}-q95x9qvi72-q95x9qvi72.gz
+C:\Users\Rishu Kumar\Desktop\Sweta's Folder\MediConnect\MediConnect\obj\Debug\net10.0\compressed\rnpvyxm46y-{0}-c04hmh1g9q-c04hmh1g9q.gz
+C:\Users\Rishu Kumar\Desktop\Sweta's Folder\MediConnect\MediConnect\obj\Debug\net10.0\compressed\5mqeli2ynb-{0}-xz1uy24egk-xz1uy24egk.gz
+C:\Users\Rishu Kumar\Desktop\Sweta's Folder\MediConnect\MediConnect\obj\Debug\net10.0\compressed\ltmkbdee1r-{0}-q9q2ls3yc8-q9q2ls3yc8.gz
+C:\Users\Rishu Kumar\Desktop\Sweta's Folder\MediConnect\MediConnect\obj\Debug\net10.0\compressed\ndsib9ygjr-{0}-a4tbjznwcp-a4tbjznwcp.gz
+C:\Users\Rishu Kumar\Desktop\Sweta's Folder\MediConnect\MediConnect\obj\Debug\net10.0\compressed\nun9os5nu4-{0}-bxlupiynjk-bxlupiynjk.gz
+C:\Users\Rishu Kumar\Desktop\Sweta's Folder\MediConnect\MediConnect\obj\Debug\net10.0\compressed\7f64x4rmtv-{0}-yrz3vjbgh9-yrz3vjbgh9.gz
+C:\Users\Rishu Kumar\Desktop\Sweta's Folder\MediConnect\MediConnect\obj\Debug\net10.0\compressed\l00wqtwd9h-{0}-s91vyhogv2-s91vyhogv2.gz
+C:\Users\Rishu Kumar\Desktop\Sweta's Folder\MediConnect\MediConnect\obj\Debug\net10.0\compressed\4o8fd6xf6d-{0}-5rkkushks9-5rkkushks9.gz
+C:\Users\Rishu Kumar\Desktop\Sweta's Folder\MediConnect\MediConnect\obj\Debug\net10.0\compressed\qrx785ifb9-{0}-d0l7amz5w4-d0l7amz5w4.gz

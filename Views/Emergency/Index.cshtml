@@ -1,7 +1,7 @@
 @model List<MediConnect.Models.Hospital>
 
 @{
-    ViewData["Title"] = "Emergency Healthcare Resources";
+    ViewData["Title"] = "Emergency Resources";
 
     var cities = ViewBag.Cities as List<string> ?? new List<string>();
     var selectedCity = ViewBag.SelectedCity as string ?? string.Empty;
@@ -17,254 +17,219 @@
     var availableEmergencyBeds = (int)(ViewBag.AvailableEmergencyBeds ?? 0);
 }
 
-<div class="container">
-
-    <!-- Success Message -->
-    @if (TempData["Success"] != null)
-    {
-        <div class="alert alert-success alert-dismissible fade show mb-3" role="alert">
-            <strong>Success:</strong> @TempData["Success"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    }
-
-    <!-- Emergency Header (Red solid button reserved for emergency dispatch only) -->
-    <div class="mc-card p-4 mb-3" style="background-color: var(--mc-sky); border-color: #BACDDD;">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <div>
-                <h1 class="h3 mb-1">Emergency Healthcare Resources &amp; Dispatch</h1>
-                <p class="text-muted small mb-0">
-                    Verified availability of ambulances on standby, medical oxygen supply reserves, and critical ICU trauma beds.
+<!-- Page Editorial Hero -->
+<section class="mc-page-hero">
+    <div class="container">
+        <div class="row align-items-end g-4">
+            <div class="col-lg-8">
+                <div class="mc-eyebrow">Urgent Healthcare Support</div>
+                <h1 class="mc-page-hero-title">Help when every <em>moment matters.</em></h1>
+                <p class="mc-page-hero-desc">
+                    Explore emergency facilities and essential resources available at hospitals across ambulance fleets, oxygen reserves, ICU and emergency beds.
                 </p>
             </div>
-            <div>
-                <a href="tel:112" class="btn btn-emergency px-4 py-2">
-                    Call National Emergency: 112
+            <div class="col-lg-4 text-lg-end">
+                <a href="tel:112" class="mc-btn mc-btn-earth">
+                    National Emergency Helpline: 112
                 </a>
             </div>
         </div>
     </div>
+</section>
 
-    <!-- 4-Column Metric Summary Strip -->
-    <div class="row g-3 mb-3">
-        <div class="col-6 col-lg-3">
-            <div class="mc-metric">
-                <div class="mc-metric-label">Ambulances Ready</div>
-                <div class="mc-metric-value" style="color: var(--mc-avail);">@availableAmbulances</div>
-                <div class="d-flex align-items-center gap-2">
-                    <span class="badge-status @(availableAmbulances > 0 ? "badge-available" : "badge-unavailable")">
-                        <span class="status-dot"></span>
-                        @(availableAmbulances > 0 ? "Ready" : "Unavailable")
-                    </span>
-                    <span class="mc-metric-sub">of @totalAmbulances total</span>
-                </div>
-            </div>
-        </div>
+<section class="py-5">
+    <div class="container">
 
-        <div class="col-6 col-lg-3">
-            <div class="mc-metric">
-                <div class="mc-metric-label">Oxygen Cylinders Available</div>
-                <div class="mc-metric-value" style="color: var(--mc-blue);">@availableOxygen</div>
-                <div class="d-flex align-items-center gap-2">
-                    <span class="badge-status @(availableOxygen > 0 ? "badge-available" : "badge-unavailable")">
-                        <span class="status-dot"></span>
-                        @(availableOxygen > 0 ? "In Stock" : "Depleted")
-                    </span>
-                    <span class="mc-metric-sub">of @totalOxygen total</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-lg-3">
-            <div class="mc-metric">
-                <div class="mc-metric-label">Available ICU Beds</div>
-                <div class="mc-metric-value" style="color: var(--mc-blue);">@availableICUBeds</div>
-                <div class="d-flex align-items-center gap-2">
-                    <span class="badge-status @(availableICUBeds > 0 ? "badge-available" : "badge-unavailable")">
-                        <span class="status-dot"></span>
-                        @(availableICUBeds > 0 ? "Available" : "Full")
-                    </span>
-                    <span class="mc-metric-sub">Critical care units</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-lg-3">
-            <div class="mc-metric">
-                <div class="mc-metric-label">Emergency ER Beds</div>
-                <div class="mc-metric-value" style="color: var(--mc-limited);">@availableEmergencyBeds</div>
-                <div class="d-flex align-items-center gap-2">
-                    <span class="badge-status @(availableEmergencyBeds > 0 ? "badge-available" : "badge-unavailable")">
-                        <span class="status-dot"></span>
-                        @(availableEmergencyBeds > 0 ? "Available" : "Full")
-                    </span>
-                    <span class="mc-metric-sub">Trauma admissions</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Filter Bar -->
-    <div class="mc-filter-bar mb-3">
-        <form method="get" asp-action="Index" class="row g-2 align-items-end">
-            <div class="col-md-4">
-                <label class="form-label">City / Region</label>
-                <select name="city" class="form-select">
-                    <option value="">All Cities</option>
-                    @foreach (var city in cities)
-                    {
-                        if (string.Equals(city, selectedCity, StringComparison.OrdinalIgnoreCase))
-                        {
-                            <option value="@city" selected>@city</option>
-                        }
-                        else
-                        {
-                            <option value="@city">@city</option>
-                        }
-                    }
-                </select>
-            </div>
-
-            <div class="col-md-5 d-flex flex-wrap gap-3 align-items-center mb-1">
-                <div class="form-check">
-                    <input class="form-check-input" type="checkbox" name="ambulanceOnly" value="true" id="chkAmb" @(ambulanceOnly ? "checked" : "") />
-                    <label class="form-check-label small fw-semibold" for="chkAmb">Ambulance Available</label>
-                </div>
-
-                <div class="form-check">
-                    <input class="form-check-input" type="checkbox" name="oxygenOnly" value="true" id="chkO2" @(oxygenOnly ? "checked" : "") />
-                    <label class="form-check-label small fw-semibold" for="chkO2">Oxygen Available</label>
-                </div>
-
-                <div class="form-check">
-                    <input class="form-check-input" type="checkbox" name="icuOnly" value="true" id="chkIcu" @(icuOnly ? "checked" : "") />
-                    <label class="form-check-label small fw-semibold" for="chkIcu">ICU Beds Available</label>
-                </div>
-            </div>
-
-            <div class="col-md-3 d-flex gap-2">
-                <button type="submit" class="btn btn-primary w-100">Apply Filter</button>
-                @if (!string.IsNullOrEmpty(selectedCity) || ambulanceOnly || oxygenOnly || icuOnly)
-                {
-                    <a asp-action="Index" class="btn btn-secondary">Reset</a>
-                }
-            </div>
-        </form>
-    </div>
-
-    <!-- Emergency Hospital Directory Table -->
-    <div class="mc-table-container">
-        <div class="p-3 border-bottom d-flex justify-content-between align-items-center bg-white">
-            <h4 class="mc-card-title">Hospital Emergency Capabilities</h4>
-            <small class="text-muted">Showing @Model.Count facilities</small>
-        </div>
-
-        @if (Model.Any())
+        @if (TempData["Success"] != null)
         {
-            <table class="mc-table mc-table-responsive">
-                <thead>
-                    <tr>
-                        <th>Hospital &amp; City</th>
-                        <th>Ambulances Ready</th>
-                        <th>Oxygen Supply</th>
-                        <th>ICU Beds</th>
-                        <th>ER Beds</th>
-                        <th>Direct Emergency Line</th>
-                        <th class="text-end">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var h in Model)
-                    {
-                        var res = h.EmergencyResource;
-                        var ambAvailable = res?.AvailableAmbulances ?? 0;
-                        var ambTotal = res?.TotalAmbulances ?? 0;
-                        var o2Available = res?.OxygenCylindersAvailable ?? 0;
-                        var o2Total = res?.OxygenCylindersTotal ?? 0;
+            <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                <strong>Success:</strong> @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
 
+        <!-- 4-Column Resource Overview -->
+        <div class="mc-kpi-strip mb-4 js-stagger-group">
+            <div class="mc-kpi-cell js-stagger-item">
+                <div class="mc-kpi-label">Ambulances Ready</div>
+                <div class="mc-kpi-value js-counter" data-target="@availableAmbulances">@availableAmbulances</div>
+                <div class="mc-kpi-sub">of @totalAmbulances total fleet</div>
+            </div>
+
+            <div class="mc-kpi-cell js-stagger-item">
+                <div class="mc-kpi-label">Oxygen Cylinders</div>
+                <div class="mc-kpi-value js-counter" data-target="@availableOxygen">@availableOxygen</div>
+                <div class="mc-kpi-sub">of @totalOxygen total supply</div>
+            </div>
+
+            <div class="mc-kpi-cell js-stagger-item">
+                <div class="mc-kpi-label">ICU Beds Available</div>
+                <div class="mc-kpi-value js-counter" data-target="@availableICUBeds">@availableICUBeds</div>
+                <div class="mc-kpi-sub">Critical care availability</div>
+            </div>
+
+            <div class="mc-kpi-cell js-stagger-item">
+                <div class="mc-kpi-label">Emergency ER Beds</div>
+                <div class="mc-kpi-value js-counter" data-target="@availableEmergencyBeds">@availableEmergencyBeds</div>
+                <div class="mc-kpi-sub">Reported urgent care capacity</div>
+            </div>
+        </div>
+
+        <!-- Search & Availability Filters -->
+        <div class="mc-surface mc-surface-padded mb-5">
+            <form method="get" asp-action="Index" class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label" for="emgCitySelect">Filter by City</label>
+                    <select name="city" id="emgCitySelect" class="form-select">
+                        <option value="">All Cities</option>
+                        @foreach (var city in cities)
+                        {
+                            if (string.Equals(city, selectedCity, StringComparison.OrdinalIgnoreCase))
+                            {
+                                <option value="@city" selected>@city</option>
+                            }
+                            else
+                            {
+                                <option value="@city">@city</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-5 d-flex flex-wrap gap-3 align-items-center pb-1">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="ambulanceOnly" value="true" id="chkAmb" @(ambulanceOnly ? "checked" : "") />
+                        <label class="form-check-label small fw-medium" for="chkAmb">Ambulance Available</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="oxygenOnly" value="true" id="chkO2" @(oxygenOnly ? "checked" : "") />
+                        <label class="form-check-label small fw-medium" for="chkO2">Oxygen Available</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="icuOnly" value="true" id="chkIcu" @(icuOnly ? "checked" : "") />
+                        <label class="form-check-label small fw-medium" for="chkIcu">ICU Available</label>
+                    </div>
+                </div>
+
+                <div class="col-md-3 d-flex gap-2">
+                    <button type="submit" class="mc-btn mc-btn-primary w-100">Apply Filter</button>
+                    @if (!string.IsNullOrEmpty(selectedCity) || ambulanceOnly || oxygenOnly || icuOnly)
+                    {
+                        <a asp-action="Index" class="mc-btn mc-btn-outline">Reset</a>
+                    }
+                </div>
+            </form>
+        </div>
+
+        <!-- Emergency Resources Table -->
+        <div class="mc-table-wrap">
+            <div class="p-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div>
+                    <div class="mc-eyebrow mb-1">Facility Emergency Overview</div>
+                    <h2 class="font-serif h3 mb-0">Hospital Emergency Resources</h2>
+                </div>
+                <span class="small text-muted">Showing @Model.Count facilities</span>
+            </div>
+
+            @if (Model.Any())
+            {
+                <table class="mc-table mc-table-responsive">
+                    <thead>
                         <tr>
-                            <td data-label="Hospital">
-                                <div class="fw-semibold">
-                                    <a asp-controller="Hospital" asp-action="Details" asp-route-id="@h.Id" class="text-navy text-decoration-none">
-                                        @h.HospitalName
-                                    </a>
-                                </div>
-                                <small class="text-muted">@h.City &bull; 24/7 ER: @(res?.Has24HourEmergency == true ? "Active" : "Standard")</small>
-                            </td>
-
-                            <td data-label="Ambulances">
-                                <span class="badge-status @(ambAvailable > 0 ? "badge-available" : "badge-unavailable")">
-                                    <span class="status-dot"></span>
-                                    @ambAvailable Ready (@ambTotal total)
-                                </span>
-                            </td>
-
-                            <td data-label="Oxygen Supply">
-                                <span class="badge-status @(o2Available > 0 ? "badge-available" : "badge-unavailable")">
-                                    <span class="status-dot"></span>
-                                    @o2Available Cylinders (@o2Total total)
-                                </span>
-                            </td>
-
-                            <td data-label="ICU Beds">
-                                <strong class="@(h.ICUAvailableBeds > 0 ? "text-primary" : "text-muted")">@h.ICUAvailableBeds</strong>
-                                <span class="text-muted small">/ @h.ICUTotalBeds</span>
-                            </td>
-
-                            <td data-label="ER Beds">
-                                <strong>@h.EmergencyAvailableBeds</strong>
-                                <span class="text-muted small">/ @h.EmergencyTotalBeds</span>
-                            </td>
-
-                            <td data-label="Emergency Line">
-                                @if (!string.IsNullOrWhiteSpace(res?.EmergencyHotline))
-                                {
-                                    <a href="tel:@res.EmergencyHotline" class="btn btn-emergency btn-sm py-1 px-2">
-                                        Call: @res.EmergencyHotline
-                                    </a>
-                                }
-                                else if (!string.IsNullOrWhiteSpace(h.ContactNumber))
-                                {
-                                    <a href="tel:@h.ContactNumber" class="text-decoration-none small text-navy fw-semibold">
-                                        Ph: @h.ContactNumber
-                                    </a>
-                                }
-                                else
-                                {
-                                    <span class="text-muted small">N/A</span>
-                                }
-                            </td>
-
-                            <td data-label="Actions" class="text-end">
-                                <div class="btn-group btn-group-sm">
-                                    <a asp-controller="Hospital" asp-action="Details" asp-route-id="@h.Id" class="btn btn-secondary">
-                                        Details
-                                    </a>
-                                    @if (User.IsInRole("Admin"))
-                                    {
-                                        <a asp-action="Manage" asp-route-hospitalId="@h.Id" class="btn btn-secondary">
-                                            Edit Fleet
-                                        </a>
-                                    }
-                                </div>
-                            </td>
+                            <th>Hospital &amp; City</th>
+                            <th>Ambulances</th>
+                            <th>Oxygen Supply</th>
+                            <th>ICU Beds</th>
+                            <th>Emergency Beds</th>
+                            <th>Emergency Contact</th>
+                            <th class="text-end">Actions</th>
                         </tr>
-                    }
-                </tbody>
-            </table>
-        }
-        else
-        {
-            <div class="empty-state">
-                <div class="empty-state-title">No Emergency Resources Found</div>
-                <div class="empty-state-text">
-                    No hospital records matched the active emergency filter criteria. Try clearing the filters.
-                </div>
-                <a asp-action="Index" class="btn btn-secondary btn-sm">
-                    Reset Emergency Filters
-                </a>
-            </div>
-        }
-    </div>
+                    </thead>
+                    <tbody>
+                        @foreach (var h in Model)
+                        {
+                            var res = h.EmergencyResource;
+                            var ambAvailable = res?.AvailableAmbulances ?? 0;
+                            var ambTotal = res?.TotalAmbulances ?? 0;
+                            var o2Available = res?.OxygenCylindersAvailable ?? 0;
+                            var o2Total = res?.OxygenCylindersTotal ?? 0;
 
-</div>
+                            <tr>
+                                <td data-label="Hospital">
+                                    <div class="fw-semibold">
+                                        <a asp-controller="Hospital" asp-action="Details" asp-route-id="@h.Id">
+                                            @h.HospitalName
+                                        </a>
+                                    </div>
+                                    <small class="text-muted">@h.City &bull; 24/7 Service: @(res?.Has24HourEmergency == true ? "Yes" : "Standard")</small>
+                                </td>
+
+                                <td data-label="Ambulances">
+                                    <span class="mc-status-badge @(ambAvailable > 0 ? "mc-status-available" : ambTotal == 0 ? "mc-status-neutral" : "mc-status-unavailable")">
+                                        <span class="mc-status-dot"></span>
+                                        @ambAvailable / @ambTotal
+                                    </span>
+                                </td>
+
+                                <td data-label="Oxygen">
+                                    <span class="mc-status-badge @(o2Available > 0 ? "mc-status-available" : o2Total == 0 ? "mc-status-neutral" : "mc-status-unavailable")">
+                                        <span class="mc-status-dot"></span>
+                                        @o2Available / @o2Total
+                                    </span>
+                                </td>
+
+                                <td data-label="ICU Beds">
+                                    <strong>@h.ICUAvailableBeds</strong> <span class="small text-muted">/ @h.ICUTotalBeds</span>
+                                </td>
+
+                                <td data-label="Emergency Beds">
+                                    <strong>@h.EmergencyAvailableBeds</strong> <span class="small text-muted">/ @h.EmergencyTotalBeds</span>
+                                </td>
+
+                                <td data-label="Contact">
+                                    @if (!string.IsNullOrWhiteSpace(res?.EmergencyHotline))
+                                    {
+                                        <a href="tel:@res.EmergencyHotline" class="small fw-semibold">@res.EmergencyHotline</a>
+                                    }
+                                    else if (!string.IsNullOrWhiteSpace(h.ContactNumber))
+                                    {
+                                        <a href="tel:@h.ContactNumber" class="small fw-semibold">@h.ContactNumber</a>
+                                    }
+                                    else
+                                    {
+                                        <span class="small text-muted">Not listed</span>
+                                    }
+                                </td>
+
+                                <td data-label="Actions" class="text-end">
+                                    <div class="d-inline-flex gap-2">
+                                        <a asp-controller="Hospital" asp-action="Details" asp-route-id="@h.Id" class="mc-btn mc-btn-outline mc-btn-sm">
+                                            Details
+                                        </a>
+                                        @if (User.IsInRole("Admin"))
+                                        {
+                                            <a asp-action="Manage" asp-route-hospitalId="@h.Id" class="mc-btn mc-btn-primary mc-btn-sm">
+                                                Manage
+                                            </a>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <div class="mc-empty border-0">
+                    <h3 class="mc-empty-title">No Emergency Resource Records Found</h3>
+                    <p class="mc-empty-text">
+                        No hospitals matched the selected city or resource filters.
+                    </p>
+                    <a asp-action="Index" class="mc-btn mc-btn-outline mc-btn-sm">Reset Filters</a>
+                </div>
+            }
+        </div>
+
+    </div>
+</section>

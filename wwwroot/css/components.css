@@ -1,0 +1,459 @@
+/* ==========================================================================
+   MediConnect Reusable Components & Page Primitives
+   ========================================================================== */
+
+/* ---------- Editorial Eyebrow & Section Headers ---------- */
+.mc-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-earth);
+    margin-bottom: 1rem;
+}
+
+.mc-eyebrow::before {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background-color: var(--color-earth);
+    display: inline-block;
+}
+
+.mc-display-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.35rem, 4.6vw, 3.85rem);
+    font-weight: 500;
+    color: var(--color-forest);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+}
+
+.mc-display-title em {
+    font-style: italic;
+    color: var(--color-earth);
+    font-weight: 400;
+}
+
+.mc-lead {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--color-charcoal-muted);
+    max-width: 58ch;
+}
+
+/* ---------- Inner Page Editorial Header ---------- */
+.mc-page-hero {
+    background-color: var(--color-ivory);
+    border-bottom: 1px solid var(--color-stone);
+    padding: clamp(3rem, 6vw, 4.75rem) 0 clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.mc-page-hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 500;
+    color: var(--color-forest);
+    line-height: 1.05;
+    margin-bottom: 0.75rem;
+}
+
+.mc-page-hero-desc {
+    color: var(--color-charcoal-muted);
+    font-size: 1.02rem;
+    max-width: 560px;
+    margin-bottom: 0;
+}
+
+/* ---------- Buttons ---------- */
+.mc-btn {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    padding: 0.82rem 1.75rem;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none !important;
+    transition: var(--transition-smooth);
+}
+
+.mc-btn-primary,
+.btn-primary {
+    background-color: var(--color-forest) !important;
+    border-color: var(--color-forest) !important;
+    color: var(--color-cream) !important;
+    border-radius: var(--radius-pill) !important;
+}
+
+.mc-btn-primary:hover,
+.btn-primary:hover {
+    background-color: var(--color-forest-deep) !important;
+    border-color: var(--color-forest-deep) !important;
+    color: #FFFFFF !important;
+}
+
+.mc-btn-outline,
+.btn-outline-secondary,
+.btn-secondary {
+    background-color: transparent !important;
+    border: 1px solid var(--color-forest) !important;
+    color: var(--color-forest) !important;
+    border-radius: var(--radius-pill) !important;
+}
+
+.mc-btn-outline:hover,
+.btn-outline-secondary:hover,
+.btn-secondary:hover {
+    background-color: var(--color-forest) !important;
+    border-color: var(--color-forest) !important;
+    color: var(--color-cream) !important;
+}
+
+.mc-btn-earth {
+    background-color: var(--color-earth);
+    border-color: var(--color-earth);
+    color: var(--color-cream);
+}
+
+.mc-btn-earth:hover {
+    background-color: #744F35;
+    border-color: #744F35;
+    color: #FFFFFF;
+}
+
+.mc-btn-sm {
+    padding: 0.5rem 1.15rem;
+    font-size: 0.8rem;
+}
+
+.btn-outline-danger {
+    background-color: transparent !important;
+    border-color: var(--status-unavailable) !important;
+    color: var(--status-unavailable) !important;
+    border-radius: var(--radius-pill) !important;
+}
+
+.btn-outline-danger:hover {
+    background-color: var(--status-unavailable) !important;
+    color: var(--color-cream) !important;
+}
+
+/* Inline Editorial Link with Animated Arrow */
+.mc-editorial-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-forest);
+    border-bottom: 1px solid var(--color-stone);
+    padding-bottom: 0.25rem;
+    text-decoration: none !important;
+    transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.mc-editorial-link .mc-arrow {
+    display: inline-block;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mc-editorial-link:hover {
+    color: var(--color-earth);
+    border-bottom-color: var(--color-earth);
+}
+
+.mc-editorial-link:hover .mc-arrow {
+    transform: translateX(4px);
+}
+
+/* ---------- Surfaces & Cards (Soft Cream #F7F5F0) ---------- */
+.mc-surface,
+.mc-card,
+.card {
+    background-color: var(--color-cream) !important;
+    border: 1px solid var(--color-stone-light) !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--color-charcoal) !important;
+    box-shadow: none !important;
+}
+
+.mc-surface-padded {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.mc-stone-band {
+    background-color: var(--color-stone);
+    color: var(--color-charcoal);
+}
+
+/* ---------- Restrained Accessible Status Badges ---------- */
+.mc-status-badge,
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.28rem 0.72rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid transparent;
+    line-height: 1.2;
+}
+
+.mc-status-dot,
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.mc-status-available,
+.badge-available,
+.mc-badge-available {
+    background-color: var(--status-available-bg) !important;
+    color: var(--status-available) !important;
+    border-color: var(--status-available-border) !important;
+}
+.mc-status-available .mc-status-dot,
+.badge-available .status-dot,
+.mc-badge-available .mc-status-dot {
+    background-color: var(--status-available) !important;
+}
+
+.mc-status-limited,
+.badge-limited,
+.mc-badge-limited {
+    background-color: var(--status-limited-bg) !important;
+    color: var(--status-limited) !important;
+    border-color: var(--status-limited-border) !important;
+}
+.mc-status-limited .mc-status-dot,
+.badge-limited .status-dot,
+.mc-badge-limited .mc-status-dot {
+    background-color: var(--status-limited) !important;
+}
+
+.mc-status-unavailable,
+.badge-full,
+.badge-unavailable,
+.mc-badge-full {
+    background-color: var(--status-unavailable-bg) !important;
+    color: var(--status-unavailable) !important;
+    border-color: var(--status-unavailable-border) !important;
+}
+.mc-status-unavailable .mc-status-dot,
+.badge-full .status-dot,
+.badge-unavailable .status-dot,
+.mc-badge-full .mc-status-dot {
+    background-color: var(--status-unavailable) !important;
+}
+
+.mc-status-neutral,
+.mc-badge-neutral {
+    background-color: var(--status-neutral-bg) !important;
+    color: var(--status-neutral) !important;
+    border-color: var(--status-neutral-border) !important;
+}
+.mc-status-neutral .mc-status-dot,
+.mc-badge-neutral .mc-status-dot {
+    background-color: var(--status-neutral) !important;
+}
+
+/* ---------- Forms (Editorial Warm Cream Inputs) ---------- */
+.form-label {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-forest);
+    margin-bottom: 0.45rem;
+}
+
+.form-control,
+.form-select {
+    font-family: var(--font-sans);
+    font-size: 0.94rem;
+    background-color: var(--color-cream) !important;
+    border: 1px solid var(--color-stone) !important;
+    border-radius: var(--radius-xs) !important;
+    color: var(--color-charcoal) !important;
+    padding: 0.65rem 0.9rem;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+    box-shadow: none !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--color-forest) !important;
+    background-color: #FFFFFF !important;
+    outline: none;
+    box-shadow: none !important;
+}
+
+.form-control::placeholder {
+    color: var(--color-charcoal-muted);
+    opacity: 0.75;
+}
+
+.text-danger,
+.field-validation-error {
+    color: var(--status-unavailable) !important;
+    font-size: 0.82rem;
+    margin-top: 0.25rem;
+}
+
+/* ---------- Tables (Editorial Data Grid) ---------- */
+.mc-table-wrap {
+    background-color: var(--color-cream);
+    border: 1px solid var(--color-stone);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.mc-table,
+.table {
+    width: 100%;
+    margin-bottom: 0;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    color: var(--color-charcoal);
+}
+
+.mc-table thead th,
+.table thead th {
+    background-color: var(--color-ivory) !important;
+    color: var(--color-forest) !important;
+    font-family: var(--font-sans);
+    font-size: 0.73rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.95rem 1.15rem;
+    border-bottom: 1px solid var(--color-stone) !important;
+}
+
+.mc-table tbody td,
+.table tbody td {
+    background-color: var(--color-cream) !important;
+    color: var(--color-charcoal) !important;
+    padding: 1rem 1.15rem;
+    border-bottom: 1px solid var(--color-stone-light) !important;
+    vertical-align: middle;
+}
+
+.mc-table tbody tr:hover td,
+.table tbody tr:hover td {
+    background-color: #F2EFE8 !important;
+}
+
+/* ---------- Alerts ---------- */
+.alert {
+    background-color: var(--color-cream);
+    border: 1px solid var(--color-stone);
+    border-radius: var(--radius-sm);
+    color: var(--color-charcoal);
+    padding: 0.9rem 1.25rem;
+}
+
+.alert-success {
+    background-color: var(--status-available-bg);
+    border-color: var(--status-available-border);
+    color: var(--status-available);
+}
+
+.alert-danger {
+    background-color: var(--status-unavailable-bg);
+    border-color: var(--status-unavailable-border);
+    color: var(--status-unavailable);
+}
+
+.alert-warning {
+    background-color: var(--status-limited-bg);
+    border-color: var(--status-limited-border);
+    color: var(--status-limited);
+}
+
+/* ---------- Editorial Photography Treatment ---------- */
+.mc-photo-frame {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-stone-light);
+    border-radius: var(--radius-sm);
+}
+
+.mc-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: sepia(10%) saturate(88%) contrast(98%);
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mc-photo-frame:hover img {
+    transform: scale(1.025);
+}
+
+/* ---------- Blood Group Selector Pill Strip ---------- */
+.mc-blood-pill-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 56px;
+    padding: 0.45rem 0.9rem;
+    background-color: var(--color-cream);
+    border: 1px solid var(--color-stone);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-forest);
+    text-decoration: none !important;
+    transition: var(--transition-smooth);
+}
+
+.mc-blood-pill-link:hover,
+.mc-blood-pill-link.active {
+    background-color: var(--color-forest);
+    border-color: var(--color-forest);
+    color: var(--color-cream);
+}
+
+/* Legacy compatibility helpers during phased migration */
+.text-muted { color: var(--color-charcoal-muted) !important; }
+.text-navy { color: var(--color-forest) !important; }
+.bg-white, .bg-light { background-color: var(--color-cream) !important; color: var(--color-charcoal) !important; }
+.mc-empty, .empty-state {
+    background-color: var(--color-cream);
+    border: 1px solid var(--color-stone);
+    border-radius: var(--radius-sm);
+    padding: 3rem 1.5rem;
+    text-align: center;
+}
+.mc-empty-title, .empty-state-title {
+    font-family: var(--font-serif);
+    font-size: 1.65rem;
+    color: var(--color-forest);
+    margin-bottom: 0.4rem;
+}
+.mc-empty-text, .empty-state-text {
+    color: var(--color-charcoal-muted);
+    max-width: 44ch;
+    margin: 0 auto 1.25rem;
+}

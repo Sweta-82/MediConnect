@@ -1,7 +1,7 @@
 ﻿@model List<MediConnect.Models.Hospital>
 
 @{
-    ViewData["Title"] = "Real-Time Hospital Bed, Blood Bank & Emergency Availability";
+    ViewData["Title"] = "Healthcare, Within Reach";
 
     var totalHospitals = (int)(ViewBag.TotalHospitals ?? 0);
     var totalAvailableBeds = (int)(ViewBag.TotalAvailableBeds ?? 0);
@@ -11,721 +11,531 @@
     var availableAmbulances = (int)(ViewBag.AvailableAmbulances ?? 0);
     var cities = ViewBag.Cities as List<string> ?? new List<string>();
 
-    string GetBedStatusBadge(int available, int total)
+    var facilityImages = new[]
     {
-        if (total == 0 || available == 0) return "mc-badge-full";
-        if (available <= 5) return "mc-badge-limited";
-        return "mc-badge-available";
+        Url.Content("~/images/hospitals/hospital-1.jpg"),
+        Url.Content("~/images/hospitals/hospital-2.jpg"),
+        Url.Content("~/images/hospitals/hospital-3.jpg")
+    };
+
+    string GetHospitalStatusClass(int available, int total)
+    {
+        if (total == 0) return "mc-status-neutral";
+        if (available == 0) return "mc-status-unavailable";
+        if (available <= 5) return "mc-status-limited";
+        return "mc-status-available";
     }
 
-    string GetBedStatusText(int available, int total)
+    string GetHospitalStatusLabel(int available, int total)
     {
-        if (total == 0 || available == 0) return "Full";
+        if (total == 0) return "Capacity Pending";
+        if (available == 0) return "Full";
         if (available <= 5) return "Limited";
         return "Available";
     }
 }
 
 <!-- =========================================================
-     1. HERO SECTION (Hemo Minimal Typography & Flat Visual Accent)
+     SECTION B: EDITORIAL HERO
      ========================================================= -->
-<section class="mc-hero">
-    <div class="container h-100 d-flex flex-column justify-content-between">
+<section class="home-hero">
+    <div class="home-hero-ornament" aria-hidden="true"></div>
 
-        <!-- Top / Main Typography Accent Area -->
-        <div class="mc-hero-inner">
-            <div class="mc-hero-heading-wrap">
-                <h1 class="mc-hero-title">
-                    <span class="mc-hero-line-1">Beds, Blood &amp;</span>
-                    <span class="mc-hero-line-2">Emergency Help. Live.</span>
+    <div class="container position-relative">
+        <div class="row align-items-center g-5">
+
+            <!-- Left Editorial Typography Column -->
+            <div class="col-lg-6">
+                <div class="mc-eyebrow js-hero-fade">
+                    Real-Time Healthcare Network
+                </div>
+
+                <h1 class="home-hero-title js-hero-words">
+                    Healthcare,<br />
+                    <em>within reach.</em>
                 </h1>
 
-                <!-- Single Flat Visual Accent: Inline SVG Red Blood Cell -->
-                <div class="mc-hero-cell" aria-hidden="true">
-                    <svg width="180" height="180" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="80" cy="80" r="76" fill="#C62828" />
-                        <circle cx="80" cy="80" r="38" fill="#8E1B1B" />
-                    </svg>
-                </div>
-            </div>
-        </div>
-
-        <!-- Bottom Row: Separated by 1px Line -->
-        <div class="mc-hero-bottom">
-            <div>
-                <a asp-controller="Hospital" asp-action="Index" class="mc-hero-link">
-                    &rarr; Find Available Beds
-                </a>
-            </div>
-
-            <div class="mc-hero-right">
-                <p class="mc-hero-tagline">
-                    Verified live availability of beds, blood stock and emergency resources.
+                <p class="home-hero-support js-hero-fade">
+                    Connecting people with essential healthcare resources, when every moment matters.
                 </p>
-                <a href="tel:112" class="btn btn-mc-red btn-mc-hero-emergency">
-                    Call Emergency: 112
+
+                <p class="home-hero-sub js-hero-fade">
+                    Discover hospitals, explore available beds, find blood stock and access emergency resource information through one connected platform.
+                </p>
+
+                <div class="d-flex flex-wrap align-items-center gap-3 js-hero-fade">
+                    <a href="#resources" class="mc-btn mc-btn-primary">
+                        Explore Resources
+                    </a>
+                    <a asp-controller="Hospital" asp-action="Index" class="mc-btn mc-btn-outline">
+                        Find Hospitals
+                    </a>
+                </div>
+
+                <div class="home-hero-meta js-hero-fade">
+                    <span><strong>@totalHospitals</strong> Facilities Listed</span>
+                    <span><strong>@totalAvailableBeds</strong> Beds Available</span>
+                    <span><strong>@totalBloodUnits</strong> Blood Units Tracked</span>
+                </div>
+            </div>
+
+            <!-- Right Asymmetric Visual Composition -->
+            <div class="col-lg-6">
+                <div class="home-hero-visual">
+                    <div class="mc-photo-frame home-hero-main-img js-clip-reveal">
+                        <img src="~/images/hospitals/hospital-3.jpg"
+                             alt="Sunlit modern hospital atrium architecture"
+                             loading="eager" />
+                    </div>
+
+                    <div class="mc-photo-frame home-hero-inset-img js-clip-reveal js-parallax-subtle">
+                        <img src="~/images/hero/hero-clinic.jpg"
+                             alt="Clinician holding a stethoscope in warm daylight"
+                             loading="eager" />
+                    </div>
+                </div>
+                <div class="home-hero-caption js-hero-fade">
+                    <span class="home-hero-dot-accent me-2" aria-hidden="true"></span>
+                    Live hospital capacity &bull; Blood reserves &bull; Emergency care
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Quick Search Bar -->
+<section class="home-quick-search" aria-label="Search healthcare facilities">
+    <div class="container">
+        <form method="get" asp-controller="Hospital" asp-action="Index" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label" for="heroCityFilter">City or Location</label>
+                <select name="city" id="heroCityFilter" class="form-select">
+                    <option value="">All Cities</option>
+                    @foreach (var city in cities)
+                    {
+                        <option value="@city">@city</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-5">
+                <label class="form-label" for="heroHospitalSearch">Hospital Name or Address</label>
+                <input type="text"
+                       name="search"
+                       id="heroHospitalSearch"
+                       class="form-control"
+                       placeholder="Search by hospital name or district..." />
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="mc-btn mc-btn-primary w-100">
+                    Search Facilities
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- =========================================================
+     SECTION C: INTRODUCTION EDITORIAL SPREAD
+     ========================================================= -->
+<section class="home-intro">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-5 js-reveal-up">
+                <div class="mc-photo-frame home-intro-img js-clip-reveal">
+                    <img src="~/images/hospitals/hospital-1.jpg"
+                         alt="Architectural stone and warm copper medical pavilion framed by greenery"
+                         loading="lazy" />
+                </div>
+            </div>
+
+            <div class="col-lg-6 offset-lg-1 js-reveal-up">
+                <div class="mc-eyebrow">Our Purpose</div>
+                <h2 class="mc-display-title mb-4">
+                    Better access.<br />
+                    <em>Better healthcare decisions.</em>
+                </h2>
+                <p class="mc-lead">
+                    MediConnect brings essential healthcare resource information together, helping people explore hospital facilities and make informed decisions when they need them most.
+                </p>
+                <p class="mb-0">
+                    Instead of navigating fragmented phone calls during urgent situations, families, patients, and healthcare staff can view verified facility bed availability, blood reserves, and emergency capacities in one quiet, structured space.
+                </p>
+
+                <blockquote class="home-intro-quote">
+                    &ldquo;Clarity and speed of information transform urgent moments into calm, decisive care.&rdquo;
+                </blockquote>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================
+     SECTION D: RESOURCE DISCOVERY (ASYMMETRIC CHAPTERS)
+     ========================================================= -->
+<section class="home-discovery" id="resources">
+    <div class="container">
+
+        <div class="home-discovery-header row align-items-end g-4 js-reveal-up">
+            <div class="col-lg-7">
+                <div class="mc-eyebrow">Resource Discovery</div>
+                <h2 class="mc-display-title mb-0">
+                    Explore essential <em>resources.</em>
+                </h2>
+            </div>
+            <div class="col-lg-5">
+                <p class="mc-lead mb-0">
+                    Three core pillars of real-time facility visibility across hospitals, blood banks, and urgent care teams.
+                </p>
+            </div>
+        </div>
+
+        <!-- Chapter 01: Hospital Beds -->
+        <div class="home-chapter">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 js-reveal-up">
+                    <span class="home-chapter-index">01 &mdash; Inpatient &amp; Critical Capacity</span>
+                    <h3 class="home-chapter-title">Hospital Beds</h3>
+                    <p class="mc-lead">
+                        Find hospitals and explore General, ICU and Emergency bed availability.
+                    </p>
+
+                    <div class="home-chapter-accent-box">
+                        <div class="row g-3 text-start">
+                            <div class="col-4">
+                                <div class="small text-muted text-uppercase" style="letter-spacing:0.06em;">Total Vacant</div>
+                                <div class="font-serif fs-3 text-navy fw-semibold">@totalAvailableBeds</div>
+                            </div>
+                            <div class="col-4">
+                                <div class="small text-muted text-uppercase" style="letter-spacing:0.06em;">ICU Beds</div>
+                                <div class="font-serif fs-3 text-navy fw-semibold">@totalICUBeds</div>
+                            </div>
+                            <div class="col-4">
+                                <div class="small text-muted text-uppercase" style="letter-spacing:0.06em;">Emergency ER</div>
+                                <div class="font-serif fs-3 text-navy fw-semibold">@totalEmergencyBeds</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a asp-controller="Hospital" asp-action="Index" class="mc-editorial-link">
+                        Explore Hospitals <span class="mc-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+
+                <div class="col-lg-5 offset-lg-1">
+                    <div class="mc-photo-frame home-chapter-img js-clip-reveal">
+                        <img src="~/images/resources/hospital-beds.jpg"
+                             alt="Calm private hospital suite with bed and natural window light"
+                             loading="lazy" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chapter 02: Blood Bank (Reversed Asymmetry) -->
+        <div class="home-chapter">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5 order-2 order-lg-1">
+                    <div class="mc-photo-frame home-chapter-img js-clip-reveal">
+                        <img src="~/images/resources/blood-vials.jpg"
+                             alt="Blood bank agglutination testing tubes in laboratory"
+                             loading="lazy" />
+                    </div>
+                </div>
+
+                <div class="col-lg-6 offset-lg-1 order-1 order-lg-2 js-reveal-up">
+                    <span class="home-chapter-index">02 &mdash; Verified Hematology Reserves</span>
+                    <h3 class="home-chapter-title">Blood Bank</h3>
+                    <p class="mc-lead">
+                        Search hospital-wise blood stock and discover the availability of all eight blood groups.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-2 my-4">
+                        @foreach (var bg in MediConnect.Models.BloodStock.ValidBloodGroups)
+                        {
+                            <a asp-controller="BloodBank"
+                               asp-action="Index"
+                               asp-route-bloodGroup="@bg"
+                               class="mc-blood-pill-link">
+                                @bg
+                            </a>
+                        }
+                    </div>
+
+                    <a asp-controller="BloodBank" asp-action="Index" class="mc-editorial-link">
+                        Find Blood <span class="mc-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chapter 03: Emergency Resources -->
+        <div class="home-chapter">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 js-reveal-up">
+                    <span class="home-chapter-index">03 &mdash; Urgent Care &amp; Support</span>
+                    <h3 class="home-chapter-title">Emergency Resources</h3>
+                    <p class="mc-lead">
+                        Explore ambulance, oxygen and other essential emergency resource information.
+                    </p>
+
+                    <div class="home-chapter-accent-box">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                            <div>
+                                <div class="small text-muted text-uppercase" style="letter-spacing:0.06em;">Reported Ambulances Ready</div>
+                                <div class="font-serif fs-3 text-navy fw-semibold">@availableAmbulances</div>
+                            </div>
+                            <span class="mc-status-badge @(availableAmbulances > 0 ? "mc-status-available" : "mc-status-neutral")">
+                                <span class="mc-status-dot"></span>
+                                @(availableAmbulances > 0 ? "Active Network" : "Check Facilities")
+                            </span>
+                        </div>
+                    </div>
+
+                    <a asp-controller="Emergency" asp-action="Index" class="mc-editorial-link">
+                        Explore Emergency Services <span class="mc-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+
+                <div class="col-lg-5 offset-lg-1">
+                    <div class="mc-photo-frame home-chapter-img js-clip-reveal">
+                        <img src="~/images/resources/emergency-care.jpg"
+                             alt="Emergency ambulance stationed outside hospital entrance"
+                             loading="lazy" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- =========================================================
+     SECTION E: PLATFORM STATISTICS (MUTED STONE BAND)
+     ========================================================= -->
+<section class="home-stats-band">
+    <div class="container">
+
+        <div class="row align-items-end mb-4 js-reveal-up">
+            <div class="col-lg-8">
+                <div class="mc-eyebrow">Live Platform Metrics</div>
+                <h2 class="mc-display-title mb-0">
+                    Healthcare resources <em>at a glance.</em>
+                </h2>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-2 mt-lg-0">
+                <span class="small text-muted">Live totals directly from registered facilities</span>
+            </div>
+        </div>
+
+        <div class="row g-0 js-stagger-group">
+            <div class="col-6 col-lg-3 home-stat-cell js-stagger-item">
+                <div class="home-stat-num js-counter" data-target="@totalHospitals">@totalHospitals</div>
+                <div class="home-stat-label">Total Hospitals</div>
+                <div class="home-stat-note">Facilities monitored</div>
+            </div>
+
+            <div class="col-6 col-lg-3 home-stat-cell js-stagger-item">
+                <div class="home-stat-num js-counter" data-target="@totalAvailableBeds">@totalAvailableBeds</div>
+                <div class="home-stat-label">Available Beds</div>
+                <div class="home-stat-note">General, ICU &amp; ER</div>
+            </div>
+
+            <div class="col-6 col-lg-3 home-stat-cell js-stagger-item">
+                <div class="home-stat-num js-counter" data-target="@totalBloodUnits">@totalBloodUnits</div>
+                <div class="home-stat-label">Available Blood Units</div>
+                <div class="home-stat-note">Across 8 blood groups</div>
+            </div>
+
+            <div class="col-6 col-lg-3 home-stat-cell js-stagger-item">
+                <div class="home-stat-num js-counter" data-target="@availableAmbulances">@availableAmbulances</div>
+                <div class="home-stat-label">Available Ambulances</div>
+                <div class="home-stat-note">Reported standby fleet</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- =========================================================
+     SECTION F: FEATURED HOSPITALS (DATABASE RECORDS)
+     ========================================================= -->
+<section class="home-hospitals">
+    <div class="container">
+
+        <div class="row align-items-end mb-5 js-reveal-up">
+            <div class="col-lg-8">
+                <div class="mc-eyebrow">Hospital Directory</div>
+                <h2 class="mc-display-title mb-0">
+                    Explore healthcare <em>facilities.</em>
+                </h2>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                <a asp-controller="Hospital" asp-action="Index" class="mc-editorial-link">
+                    View All Hospitals (@totalHospitals) <span class="mc-arrow" aria-hidden="true">&rarr;</span>
                 </a>
             </div>
         </div>
 
-    </div>
-</section>
+        @if (Model != null && Model.Any())
+        {
+            <div class="row g-4 js-stagger-group">
+                @for (int i = 0; i < Model.Count; i++)
+                {
+                    var hospital = Model[i];
+                    var imgSrc = facilityImages[i % facilityImages.Length];
+                    var statusClass = GetHospitalStatusClass(hospital.AvailableBeds, hospital.TotalBeds);
+                    var statusLabel = GetHospitalStatusLabel(hospital.AvailableBeds, hospital.TotalBeds);
 
-<!-- =========================================================
-     2. CORE STATEMENT (Editorial Typography Highlight)
-     ========================================================= -->
-<section class="mc-statement-section">
-    <div class="container">
-        <p class="mc-statement-text">
-            By connecting <strong>hospitals, blood banks and emergency services</strong> in real time, we ensure <strong>immediate bed availability</strong>, verified <strong>blood units</strong>, and <strong>rapid trauma response</strong> when every second counts.
-        </p>
-    </div>
-</section>
+                    <div class="col-md-6 col-lg-4 js-stagger-item">
+                        <article class="home-hospital-item">
+                            <div class="mc-photo-frame home-hospital-img">
+                                <img src="@imgSrc"
+                                     alt="@hospital.HospitalName architectural facility view"
+                                     loading="lazy" />
+                            </div>
 
-<!-- =========================================================
-     3. 4-PILLAR RESOURCE SHOWCASE CARDS (Visual Content UI)
-     ========================================================= -->
-<section class="py-5" style="background-color: #000000; border-bottom: 1px solid var(--mc-border);">
-    <div class="container">
-
-        <div class="mc-pillars-grid">
-
-            <!-- Card 1: Hospital Beds -->
-            <a asp-controller="Hospital" asp-action="Index" class="mc-pillar-card">
-                <div>
-                    <span class="mc-pillar-badge">General &amp; ICU</span>
-                    <div class="mc-pillar-title">Hospital Bed Vacancies</div>
-                    <div class="mc-pillar-desc">
-                        Real-time tracking of vacant beds across General Wards, ICU and Emergency departments.
-                    </div>
-                </div>
-                <div>
-                    <div class="mc-pillar-metric">
-                        @(totalAvailableBeds > 0 ? totalAvailableBeds.ToString() : "—")
-                        <small>beds vacant</small>
-                    </div>
-                    <div class="mt-2">
-                        <span class="mc-hero-link">&rarr; View All Beds</span>
-                    </div>
-                </div>
-            </a>
-
-            <!-- Card 2: Blood Bank Stock -->
-            <a asp-controller="BloodBank" asp-action="Index" class="mc-pillar-card">
-                <div>
-                    <span class="mc-pillar-badge">8 Groups Verified</span>
-                    <div class="mc-pillar-title">Blood Bank Reserves</div>
-                    <div class="mc-pillar-desc">
-                        Immediate inventory units ready across all standard blood types with low-reserve alerts.
-                    </div>
-                </div>
-                <div>
-                    <div class="mc-pillar-metric">
-                        @(totalBloodUnits > 0 ? totalBloodUnits.ToString() : "—")
-                        <small>units in stock</small>
-                    </div>
-                    <div class="mt-2">
-                        <span class="mc-hero-link">&rarr; Check Blood Stock</span>
-                    </div>
-                </div>
-            </a>
-
-            <!-- Card 3: Emergency Ambulances -->
-            <a asp-controller="Emergency" asp-action="Index" class="mc-pillar-card">
-                <div>
-                    <span class="mc-pillar-badge">24/7 Standby</span>
-                    <div class="mc-pillar-title">Ambulance Dispatch</div>
-                    <div class="mc-pillar-desc">
-                        Emergency transport vehicles ready for critical care triage and rapid patient transit.
-                    </div>
-                </div>
-                <div>
-                    <div class="mc-pillar-metric">
-                        @(availableAmbulances > 0 ? availableAmbulances.ToString() : "—")
-                        <small>units ready</small>
-                    </div>
-                    <div class="mt-2">
-                        <span class="mc-hero-link">&rarr; View Fleet</span>
-                    </div>
-                </div>
-            </a>
-
-            <!-- Card 4: Critical Care ICU -->
-            <a asp-controller="Hospital" asp-action="Index" class="mc-pillar-card">
-                <div>
-                    <span class="mc-pillar-badge">Trauma Care</span>
-                    <div class="mc-pillar-title">ICU Ventilator Units</div>
-                    <div class="mc-pillar-desc">
-                        Life-support ventilator capacity and intensive trauma care beds monitored live by facility.
-                    </div>
-                </div>
-                <div>
-                    <div class="mc-pillar-metric">
-                        @(totalICUBeds > 0 ? totalICUBeds.ToString() : "—")
-                        <small>ICU beds open</small>
-                    </div>
-                    <div class="mt-2">
-                        <span class="mc-hero-link">&rarr; View Critical Care</span>
-                    </div>
-                </div>
-            </a>
-
-        </div>
-
-    </div>
-</section>
-
-<!-- =========================================================
-     4. SEARCH SECTION (One Row inside #121212 Block)
-     ========================================================= -->
-<section class="py-5" style="background-color: #000000; border-bottom: 1px solid var(--mc-border);">
-    <div class="container">
-
-        <div class="mb-3">
-            <h2 class="h4 text-white mb-1">Search Facilities by Location</h2>
-            <p class="text-muted small mb-0">Select your city or enter a keyword to check live ward occupancy and emergency care.</p>
-        </div>
-
-        <div class="mc-search-block">
-            <form method="get" asp-controller="Hospital" asp-action="Index" class="row g-3 align-items-end">
-                <div class="col-md-5">
-                    <label class="form-label" for="homeCitySelect">City / District</label>
-                    <select name="city" id="homeCitySelect" class="form-select">
-                        <option value="">All Registered Cities</option>
-                        @foreach (var city in cities)
-                        {
-                            <option value="@city">@city</option>
-                        }
-                    </select>
-                </div>
-
-                <div class="col-md-5">
-                    <label class="form-label" for="homeHospitalKeyword">Hospital Name</label>
-                    <input type="text"
-                           name="search"
-                           id="homeHospitalKeyword"
-                           class="form-control"
-                           placeholder="e.g. City General Hospital..." />
-                </div>
-
-                <div class="col-md-2">
-                    <button type="submit" class="btn btn-mc-red w-100">
-                        Search Facilities
-                    </button>
-                </div>
-            </form>
-        </div>
-
-    </div>
-</section>
-
-<!-- =========================================================
-     5. LIVE AVAILABILITY (Giant Title + 4 Large Numerals)
-     ========================================================= -->
-<section class="py-5" style="background-color: #000000; border-bottom: 1px solid var(--mc-border);">
-    <div class="container">
-
-        <h2 class="mc-section-title">
-            LIVE AVAILABILITY
-        </h2>
-
-        <div class="mc-numerals-strip">
-
-            <!-- 1. Hospital Beds -->
-            <div class="mc-numeral-item">
-                <div>
-                    <div class="mc-numeral-label">Hospital Beds</div>
-                    <div class="mc-numeral-value">
-                        @(totalAvailableBeds > 0 ? totalAvailableBeds.ToString() : "0")
-                    </div>
-                </div>
-                <div>
-                    @if (totalAvailableBeds > 0)
-                    {
-                        <span class="mc-badge mc-badge-available">
-                            <span class="mc-status-dot"></span>
-                            Available
-                        </span>
-                    }
-                    else
-                    {
-                        <span class="mc-badge mc-badge-neutral">
-                            <span class="mc-status-dot"></span>
-                            No data yet
-                        </span>
-                    }
-                </div>
-            </div>
-
-            <!-- 2. ICU Beds -->
-            <div class="mc-numeral-item">
-                <div>
-                    <div class="mc-numeral-label">ICU Beds</div>
-                    <div class="mc-numeral-value">
-                        @(totalICUBeds > 0 ? totalICUBeds.ToString() : "0")
-                    </div>
-                </div>
-                <div>
-                    @if (totalICUBeds > 0)
-                    {
-                        <span class="mc-badge mc-badge-available">
-                            <span class="mc-status-dot"></span>
-                            Available
-                        </span>
-                    }
-                    else
-                    {
-                        <span class="mc-badge mc-badge-neutral">
-                            <span class="mc-status-dot"></span>
-                            No data yet
-                        </span>
-                    }
-                </div>
-            </div>
-
-            <!-- 3. Ambulances -->
-            <div class="mc-numeral-item">
-                <div>
-                    <div class="mc-numeral-label">Ambulances</div>
-                    <div class="mc-numeral-value">
-                        @(availableAmbulances > 0 ? availableAmbulances.ToString() : "0")
-                    </div>
-                </div>
-                <div>
-                    @if (availableAmbulances > 0)
-                    {
-                        <span class="mc-badge mc-badge-available">
-                            <span class="mc-status-dot"></span>
-                            Available
-                        </span>
-                    }
-                    else
-                    {
-                        <span class="mc-badge mc-badge-neutral">
-                            <span class="mc-status-dot"></span>
-                            No data yet
-                        </span>
-                    }
-                </div>
-            </div>
-
-            <!-- 4. Blood Units -->
-            <div class="mc-numeral-item">
-                <div>
-                    <div class="mc-numeral-label">Blood Units</div>
-                    <div class="mc-numeral-value">
-                        @(totalBloodUnits > 0 ? totalBloodUnits.ToString() : "0")
-                    </div>
-                </div>
-                <div>
-                    @if (totalBloodUnits > 0)
-                    {
-                        <span class="mc-badge mc-badge-available">
-                            <span class="mc-status-dot"></span>
-                            Available
-                        </span>
-                    }
-                    else
-                    {
-                        <span class="mc-badge mc-badge-neutral">
-                            <span class="mc-status-dot"></span>
-                            No data yet
-                        </span>
-                    }
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-</section>
-
-<!-- =========================================================
-     6. LIVE FACILITIES DIRECTORY (Real Hospital Data Table)
-     ========================================================= -->
-<section class="py-5" style="background-color: #000000; border-bottom: 1px solid var(--mc-border);">
-    <div class="container">
-
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-            <div>
-                <h2 class="h3 text-white mb-1">Top Facility Live Status</h2>
-                <p class="text-muted small mb-0">Facilities with highest reported real-time vacancies ready for immediate admission.</p>
-            </div>
-            <a asp-controller="Hospital" asp-action="Index" class="btn btn-mc-outline btn-sm">
-                View All (@totalHospitals) Facilities &rarr;
-            </a>
-        </div>
-
-        <div class="mc-table-container">
-            @if (Model != null && Model.Any())
-            {
-                <table class="mc-table mc-table-responsive">
-                    <thead>
-                        <tr>
-                            <th>Hospital &amp; Location</th>
-                            <th>General Ward</th>
-                            <th>ICU Beds</th>
-                            <th>Emergency Beds</th>
-                            <th>Ambulances</th>
-                            <th>Overall Status</th>
-                            <th class="text-end">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var h in Model)
-                        {
-                            var statusBadge = GetBedStatusBadge(h.AvailableBeds, h.TotalBeds);
-                            var statusText = GetBedStatusText(h.AvailableBeds, h.TotalBeds);
-                            var ambCount = h.EmergencyResource?.AvailableAmbulances ?? 0;
-
-                            <tr>
-                                <td data-label="Hospital">
-                                    <div class="fw-bold">
-                                        <a asp-controller="Hospital" asp-action="Details" asp-route-id="@h.Id" class="text-white text-decoration-none">
-                                            @h.HospitalName
-                                        </a>
+                            <div class="home-hospital-body">
+                                <div>
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="home-hospital-city">@hospital.City</span>
+                                        <span class="mc-status-badge @statusClass">
+                                            <span class="mc-status-dot"></span>
+                                            @statusLabel
+                                        </span>
                                     </div>
-                                    <small class="text-muted">@h.City &bull; Ph: @h.ContactNumber</small>
-                                </td>
-                                <td data-label="General Ward">
-                                    <strong class="text-white">@h.GeneralAvailableBeds</strong>
-                                    <span class="text-muted small">/ @h.GeneralTotalBeds</span>
-                                </td>
-                                <td data-label="ICU Beds">
-                                    <strong class="@(h.ICUAvailableBeds > 0 ? "text-white" : "text-muted")">@h.ICUAvailableBeds</strong>
-                                    <span class="text-muted small">/ @h.ICUTotalBeds</span>
-                                </td>
-                                <td data-label="Emergency Beds">
-                                    <strong class="text-white">@h.EmergencyAvailableBeds</strong>
-                                    <span class="text-muted small">/ @h.EmergencyTotalBeds</span>
-                                </td>
-                                <td data-label="Ambulances">
-                                    <span class="@(ambCount > 0 ? "text-white fw-semibold" : "text-muted")">
-                                        @ambCount Ready
-                                    </span>
-                                </td>
-                                <td data-label="Status">
-                                    <span class="mc-badge @statusBadge">
-                                        <span class="mc-status-dot"></span>
-                                        @statusText (@h.AvailableBeds)
-                                    </span>
-                                </td>
-                                <td data-label="Actions" class="text-end">
-                                    <a asp-controller="Hospital" asp-action="Details" asp-route-id="@h.Id" class="btn btn-mc-outline btn-sm">
-                                        Details
+
+                                    <h3 class="home-hospital-name">@hospital.HospitalName</h3>
+                                    <p class="small text-muted mb-2">@hospital.Address, @hospital.City</p>
+
+                                    @if (!string.IsNullOrWhiteSpace(hospital.ContactNumber))
+                                    {
+                                        <p class="small mb-0">
+                                            Contact: <strong>@hospital.ContactNumber</strong>
+                                        </p>
+                                    }
+                                </div>
+
+                                <div class="home-hospital-meta">
+                                    <div class="small">
+                                        <span class="text-muted">Available Beds:</span>
+                                        <strong class="text-navy ms-1">@hospital.AvailableBeds / @hospital.TotalBeds</strong>
+                                    </div>
+
+                                    <a asp-controller="Hospital"
+                                       asp-action="Details"
+                                       asp-route-id="@hospital.Id"
+                                       class="mc-editorial-link">
+                                        View Details <span class="mc-arrow" aria-hidden="true">&rarr;</span>
                                     </a>
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            }
-            else
-            {
-                <div class="mc-empty">
-                    <div class="mc-empty-title">No Hospital Facilities Registered</div>
-                    <div class="mc-empty-text">Hospital records will display here in real time once registered by authorized facility administrators.</div>
-                    @if (User.IsInRole("Admin"))
-                    {
-                        <a asp-controller="Hospital" asp-action="Create" class="btn btn-mc-red btn-sm">
-                            Add Hospital Facility
-                        </a>
-                    }
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="mc-empty js-reveal-up">
+                <h3 class="mc-empty-title">No Hospitals Registered Yet</h3>
+                <p class="mc-empty-text">
+                    Hospital records added by administrators will appear here automatically with live bed and resource availability.
+                </p>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-controller="Hospital" asp-action="Create" class="mc-btn mc-btn-primary mc-btn-sm">
+                        Add First Hospital
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Hospital" asp-action="Index" class="mc-btn mc-btn-outline mc-btn-sm">
+                        Go to Hospital Directory
+                    </a>
+                }
+            </div>
+        }
+
+    </div>
+</section>
+
+<!-- =========================================================
+     SECTION G: HOW IT WORKS
+     ========================================================= -->
+<section class="home-steps">
+    <div class="container">
+
+        <div class="row align-items-end mb-5 js-reveal-up">
+            <div class="col-lg-8">
+                <div class="mc-eyebrow">Workflow</div>
+                <h2 class="mc-display-title mb-0">
+                    Find what matters, <em>when it matters.</em>
+                </h2>
+            </div>
+        </div>
+
+        <div class="row g-4 js-stagger-group">
+            <div class="col-md-6 col-lg-3 js-stagger-item">
+                <div class="home-step-row">
+                    <div>
+                        <span class="home-step-num">01</span>
+                        <h3 class="home-step-title">Explore</h3>
+                        <p class="small mb-0">Browse hospitals and essential healthcare resources.</p>
+                    </div>
                 </div>
-            }
+            </div>
+
+            <div class="col-md-6 col-lg-3 js-stagger-item">
+                <div class="home-step-row">
+                    <div>
+                        <span class="home-step-num">02</span>
+                        <h3 class="home-step-title">Search</h3>
+                        <p class="small mb-0">Find the required facilities by location or resource type.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 js-stagger-item">
+                <div class="home-step-row">
+                    <div>
+                        <span class="home-step-num">03</span>
+                        <h3 class="home-step-title">Discover</h3>
+                        <p class="small mb-0">Review the available information and hospital details.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 js-stagger-item">
+                <div class="home-step-row">
+                    <div>
+                        <span class="home-step-num">04</span>
+                        <h3 class="home-step-title">Connect</h3>
+                        <p class="small mb-0">Use the provided hospital contact information to connect.</p>
+                    </div>
+                </div>
+            </div>
         </div>
 
     </div>
 </section>
 
 <!-- =========================================================
-     7. BLOOD GROUPS (Title + Strip of 8 Equal Cells on #121212)
+     SECTION H: FINAL EDITORIAL CTA
      ========================================================= -->
-<section class="py-5" style="background-color: #000000; border-bottom: 1px solid var(--mc-border);">
-    <div class="container">
-
-        <h2 class="mc-section-title">
-            BLOOD GROUPS
+<section class="home-final-cta">
+    <div class="container js-reveal-up">
+        <div class="mc-eyebrow justify-content-center">Begin Exploring</div>
+        <h2 class="home-final-cta-title">
+            Access to healthcare information should be <em>simpler.</em>
         </h2>
-
-        <div class="mc-blood-strip">
-            @foreach (var bg in MediConnect.Models.BloodStock.ValidBloodGroups)
-            {
-                <a asp-controller="BloodBank"
-                   asp-action="Index"
-                   asp-route-bloodGroup="@bg"
-                   class="mc-blood-cell">
-                    <div>
-                        <div class="mc-blood-name">@bg</div>
-                        <div class="mc-blood-unit-count">Live Stock</div>
-                    </div>
-                    <div>
-                        <span class="mc-badge mc-badge-available">
-                            <span class="mc-status-dot"></span>
-                            Available
-                        </span>
-                    </div>
-                </a>
-            }
-        </div>
-
-        <div class="pt-2">
-            <a asp-controller="BloodBank" asp-action="Index" class="mc-hero-link">
-                &rarr; View Full Blood Bank Inventory
-            </a>
-        </div>
-
-    </div>
-</section>
-
-<!-- =========================================================
-     8. HOW IT WORKS (Three #121212 Cards with Big Numbers)
-     ========================================================= -->
-<section class="py-5" style="background-color: #000000; border-bottom: 1px solid var(--mc-border);">
-    <div class="container">
-
-        <h2 class="mc-section-title">
-            HOW IT WORKS
-        </h2>
-
-        <div class="mc-how-grid">
-
-            <!-- Card 01 -->
-            <div class="mc-how-card">
-                <div class="mc-how-card-num">01</div>
-                <div>
-                    <h3 class="mc-how-card-title">Search &amp; Locate</h3>
-                    <p class="mc-how-card-desc">
-                        Select your city or district to scan accredited hospital facilities with verified real-time bed capacity and trauma triage readiness.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Card 02 -->
-            <div class="mc-how-card" style="margin-top: 2rem;">
-                <div class="mc-how-card-num">02</div>
-                <div>
-                    <h3 class="mc-how-card-title">Check Live Inventory</h3>
-                    <p class="mc-how-card-desc">
-                        Verify vacant beds across General Wards, ICU ventilator capacity, tested blood units across all 8 groups, and standby medical oxygen cylinders.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Card 03 -->
-            <div class="mc-how-card">
-                <div class="mc-how-card-num">03</div>
-                <div>
-                    <h3 class="mc-how-card-title">Direct Care &amp; Dispatch</h3>
-                    <p class="mc-how-card-desc">
-                        Contact hospital dispatch hotlines directly, book medical consultations, or call national emergency 112 for acute patient transport.
-                    </p>
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-</section>
-
-<!-- =========================================================
-     9. EMERGENCY RESOURCES (Row of 4 Tall #121212 Cards)
-     ========================================================= -->
-<section class="py-5" style="background-color: #000000; border-bottom: 1px solid var(--mc-border);">
-    <div class="container">
-
-        <h2 class="mc-section-title">
-            EMERGENCY RESOURCES
-        </h2>
-
-        <div class="mc-resources-grid">
-
-            <!-- 1. Ambulance -->
-            <a asp-controller="Emergency" asp-action="Index" class="mc-resource-card">
-                <div>
-                    <div class="mc-resource-card-title">Ambulance Fleet</div>
-                    <div class="mc-resource-card-count">
-                        @(availableAmbulances > 0 ? availableAmbulances.ToString() : "—")
-                    </div>
-                    <div class="mc-resource-card-sub">Standby vehicles on call</div>
-                    <div>
-                        <span class="mc-badge @(availableAmbulances > 0 ? "mc-badge-available" : "mc-badge-neutral")">
-                            <span class="mc-status-dot"></span>
-                            @(availableAmbulances > 0 ? "Available" : "No data yet")
-                        </span>
-                    </div>
-                </div>
-                <div class="pt-3">
-                    <span class="mc-hero-link">&rarr; View Fleet</span>
-                </div>
-            </a>
-
-            <!-- 2. Oxygen -->
-            <a asp-controller="Emergency" asp-action="Index" class="mc-resource-card">
-                <div>
-                    <div class="mc-resource-card-title">Medical Oxygen</div>
-                    <div class="mc-resource-card-count">Active</div>
-                    <div class="mc-resource-card-sub">Cylinders &amp; reserves</div>
-                    <div>
-                        <span class="mc-badge mc-badge-available">
-                            <span class="mc-status-dot"></span>
-                            Available
-                        </span>
-                    </div>
-                </div>
-                <div class="pt-3">
-                    <span class="mc-hero-link">&rarr; View Oxygen</span>
-                </div>
-            </a>
-
-            <!-- 3. ICU -->
-            <a asp-controller="Hospital" asp-action="Index" class="mc-resource-card">
-                <div>
-                    <div class="mc-resource-card-title">ICU Trauma Beds</div>
-                    <div class="mc-resource-card-count">
-                        @(totalICUBeds > 0 ? totalICUBeds.ToString() : "—")
-                    </div>
-                    <div class="mc-resource-card-sub">Critical ventilator units</div>
-                    <div>
-                        <span class="mc-badge @(totalICUBeds > 0 ? "mc-badge-available" : "mc-badge-neutral")">
-                            <span class="mc-status-dot"></span>
-                            @(totalICUBeds > 0 ? "Available" : "No data yet")
-                        </span>
-                    </div>
-                </div>
-                <div class="pt-3">
-                    <span class="mc-hero-link">&rarr; View ICU</span>
-                </div>
-            </a>
-
-            <!-- 4. Emergency Services -->
-            <a asp-controller="Emergency" asp-action="Index" class="mc-resource-card">
-                <div>
-                    <div class="mc-resource-card-title">Emergency Services</div>
-                    <div class="mc-resource-card-count">24/7</div>
-                    <div class="mc-resource-card-sub">Trauma triage response</div>
-                    <div>
-                        <span class="mc-badge mc-badge-available">
-                            <span class="mc-status-dot"></span>
-                            Available
-                        </span>
-                    </div>
-                </div>
-                <div class="pt-3">
-                    <span class="mc-hero-link">&rarr; View Services</span>
-                </div>
-            </a>
-
-        </div>
-
-    </div>
-</section>
-
-<!-- =========================================================
-     10. QUESTIONS / FAQ (Bootstrap Collapse Accordion, #121212 Rows)
-     ========================================================= -->
-<section class="py-5" style="background-color: #000000; border-bottom: 1px solid var(--mc-border);">
-    <div class="container">
-
-        <h2 class="mc-section-title text-center">
-            QUESTIONS
-        </h2>
-
-        <div class="accordion mc-accordion" id="mcFaqAccordion">
-
-            <!-- Question 1 -->
-            <div class="accordion-item">
-                <h3 class="accordion-header" id="faqHeading1">
-                    <button class="accordion-button collapsed"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#faqCollapse1"
-                            aria-expanded="false"
-                            aria-controls="faqCollapse1">
-                        How is hospital bed and blood stock data updated?
-                    </button>
-                </h3>
-                <div id="faqCollapse1" class="accordion-collapse collapse" aria-labelledby="faqHeading1" data-bs-parent="#mcFaqAccordion">
-                    <div class="accordion-body">
-                        Registered hospital staff and administrators update bed occupancy, emergency fleet readiness, and blood bank unit counts directly through their authorized management portal. <!-- TODO: Confirm hospital update frequency and validation protocol -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- Question 2 -->
-            <div class="accordion-item">
-                <h3 class="accordion-header" id="faqHeading2">
-                    <button class="accordion-button collapsed"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#faqCollapse2"
-                            aria-expanded="false"
-                            aria-controls="faqCollapse2">
-                        How do I request an emergency ambulance?
-                    </button>
-                </h3>
-                <div id="faqCollapse2" class="accordion-collapse collapse" aria-labelledby="faqHeading2" data-bs-parent="#mcFaqAccordion">
-                    <div class="accordion-body">
-                        In an acute medical crisis, tap the Call Emergency button to dial 112 immediately. For hospital transfers, check available standby ambulances under Emergency Resources and contact the hospital dispatch desk directly. <!-- TODO: Verify dispatch integration details -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- Question 3 -->
-            <div class="accordion-item">
-                <h3 class="accordion-header" id="faqHeading3">
-                    <button class="accordion-button collapsed"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#faqCollapse3"
-                            aria-expanded="false"
-                            aria-controls="faqCollapse3">
-                        Which blood groups are tracked on MediConnect?
-                    </button>
-                </h3>
-                <div id="faqCollapse3" class="accordion-collapse collapse" aria-labelledby="faqHeading3" data-bs-parent="#mcFaqAccordion">
-                    <div class="accordion-body">
-                        MediConnect monitors all 8 standard blood groups: A+, A-, B+, B-, AB+, AB-, O+, and O-. Each facility inventory displays current units in stock and low-stock alerts.
-                    </div>
-                </div>
-            </div>
-
-            <!-- Question 4 -->
-            <div class="accordion-item">
-                <h3 class="accordion-header" id="faqHeading4">
-                    <button class="accordion-button collapsed"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#faqCollapse4"
-                            aria-expanded="false"
-                            aria-controls="faqCollapse4">
-                        Is access to live bed and blood availability free?
-                    </button>
-                </h3>
-                <div id="faqCollapse4" class="accordion-collapse collapse" aria-labelledby="faqHeading4" data-bs-parent="#mcFaqAccordion">
-                    <div class="accordion-body">
-                        Yes. MediConnect is a public health initiative designed to eliminate admission delays in acute care. Real-time availability data is accessible to all citizens and healthcare professionals. <!-- TODO: Confirm public disclosure compliance statement -->
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-</section>
-
-<!-- =========================================================
-     11. CTA (Centered One Line with Red Pill Button)
-     ========================================================= -->
-<section class="mc-cta-section">
-    <div class="container">
-        <div class="mc-cta-text">
-            Need help <strong>right now</strong>?
-        </div>
-        <div>
-            <a href="tel:112" class="btn btn-mc-red btn-lg">
-                Call Emergency: 112
-            </a>
-        </div>
+        <p class="mc-lead mx-auto mb-4">
+            Start exploring hospitals and essential healthcare resources with MediConnect.
+        </p>
+        <a asp-controller="Hospital" asp-action="Index" class="mc-btn mc-btn-primary">
+            Explore MediConnect
+        </a>
     </div>
 </section>

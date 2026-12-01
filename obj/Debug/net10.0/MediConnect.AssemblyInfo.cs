@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MediConnect")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+af00ee00e6c100ca086bf7f0cc9b4152723d24ee")]
 [assembly: System.Reflection.AssemblyProductAttribute("MediConnect")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MediConnect")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

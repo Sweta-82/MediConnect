@@ -1,40 +1,75 @@
 ﻿@model MediConnect.Models.Doctor
 
-<h2>Edit Doctor</h2>
+@{
+    ViewData["Title"] = $"Edit {Model.Name}";
+}
 
-<form asp-action="Edit" method="post">
-
-    <input type="hidden" asp-for="Id" />
-
-    <div>
-        <label>Name</label>
-        <input asp-for="Name" />
-        <span asp-validation-for="Name"></span>
+<section class="mc-page-hero">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Doctors" asp-action="Index">Doctors</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Edit Profile</li>
+            </ol>
+        </nav>
+        <div class="mc-eyebrow">Specialist Directory</div>
+        <h1 class="mc-page-hero-title">Update <em>@Model.Name.</em></h1>
     </div>
+</section>
 
-    <div>
-        <label>Specialization</label>
-        <input asp-for="Specialization" />
-        <span asp-validation-for="Specialization"></span>
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <div class="mc-surface mc-surface-padded">
+                    <form asp-action="Edit" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="Id" />
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label">Full Name *</label>
+                            <input asp-for="Name" class="form-control" required />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Specialization" class="form-label">Specialization *</label>
+                            <input asp-for="Specialization" class="form-control" required />
+                            <span asp-validation-for="Specialization" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Hospital" class="form-label">Hospital Affiliation</label>
+                            <input asp-for="Hospital" class="form-control" />
+                            <span asp-validation-for="Hospital" class="text-danger"></span>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="ConsultationFee" class="form-label">Consultation Fee</label>
+                                <input asp-for="ConsultationFee" type="number" class="form-control" min="0" />
+                                <span asp-validation-for="ConsultationFee" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Availability" class="form-label">Availability</label>
+                                <input asp-for="Availability" class="form-control" />
+                                <span asp-validation-for="Availability" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-3">
+                            <button type="submit" class="mc-btn mc-btn-primary">Update Doctor</button>
+                            <a asp-action="Index" class="mc-btn mc-btn-outline">Back to Doctors</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
+</section>
 
-    <div>
-        <label>Hospital</label>
-        <input asp-for="Hospital" />
-    </div>
-
-    <div>
-        <label>Consultation Fee</label>
-        <input asp-for="ConsultationFee" type="number" />
-    </div>
-
-    <div>
-        <label>Availability</label>
-        <input asp-for="Availability" />
-    </div>
-
-    <button type="submit">Update Doctor</button>
-
-</form>
-
-<a asp-action="Index">Back to Doctors</a>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

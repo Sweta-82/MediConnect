@@ -1,145 +1,132 @@
 ﻿@{
-    ViewData["Title"] = "My Healthcare Dashboard";
+    ViewData["Title"] = "User Dashboard";
     var displayName = User.Identity?.Name ?? "User";
 }
 
-<!-- Page hero -->
-<section class="page-hero">
+<section class="mc-page-hero">
     <div class="container">
-        <h1 class="page-hero-title">Welcome, <strong>@displayName</strong></h1>
-
-        <p class="page-hero-text">
-            Real-time access to hospital beds, blood bank inventories
-            and emergency life support.
-        </p>
-
-        <div class="page-hero-actions">
-            <a asp-controller="Emergency" asp-action="Index" class="btn-mc-red">
-                Emergency Dispatch
-            </a>
-
+        <div class="row align-items-end g-4">
+            <div class="col-lg-8">
+                <div class="mc-eyebrow">Personal Portal</div>
+                <h1 class="mc-page-hero-title">Your healthcare <em>space.</em></h1>
+                <p class="mc-page-hero-desc">
+                    Welcome, <strong>@displayName</strong>. Access real-time hospital availability, blood stock, doctors, and appointments from one place.
+                </p>
+            </div>
             @if (User.IsInRole("Admin"))
             {
-                <a asp-controller="Admin" asp-action="Index" class="btn-mc-dark">
-                    Admin Control Center
-                </a>
+                <div class="col-lg-4 text-lg-end">
+                    <a asp-controller="Admin" asp-action="Index" class="mc-btn mc-btn-earth">
+                        Open Admin Dashboard
+                    </a>
+                </div>
             }
         </div>
     </div>
 </section>
 
-<!-- Resource cards -->
-<section class="mc-section">
+<section class="py-5">
     <div class="container">
 
-        <h2 class="mc-section-title">Live Resource <strong>Availability</strong></h2>
+        <div class="row g-4 js-stagger-group">
 
-        <div class="row g-4">
-
-            <!-- 1. Hospital Beds -->
-            <div class="col-md-6 col-lg-4">
-                <div class="mc-card">
-                    <span class="mc-card-num">01</span>
-                    <h3 class="mc-card-title">Hospital Beds</h3>
-                    <p class="mc-card-tag">General, ICU &amp; Emergency</p>
-                    <p class="mc-card-text">
-                        Check live bed capacity, ward occupancy and critical care
-                        ICU availability across registered hospitals.
-                    </p>
-                    <a asp-controller="Hospital" asp-action="Index" class="mc-card-link stretched-link">
-                        Check Bed Availability &rarr;
+            <div class="col-md-6 col-lg-4 js-stagger-item">
+                <article class="mc-surface mc-surface-padded h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <span class="home-chapter-index">01</span>
+                        <h2 class="font-serif h3 mb-2">Hospitals &amp; Beds</h2>
+                        <p class="small text-muted mb-4">
+                            Search registered hospitals and review General, ICU, and Emergency bed counts.
+                        </p>
+                    </div>
+                    <a asp-controller="Hospital" asp-action="Index" class="mc-editorial-link">
+                        Explore Hospitals <span class="mc-arrow" aria-hidden="true">&rarr;</span>
                     </a>
-                </div>
+                </article>
             </div>
 
-            <!-- 2. Blood Bank -->
-            <div class="col-md-6 col-lg-4">
-                <div class="mc-card">
-                    <span class="mc-card-num">02</span>
-                    <h3 class="mc-card-title">Blood Bank</h3>
-                    <p class="mc-card-tag">All 8 Blood Groups</p>
-                    <p class="mc-card-text">
-                        Find hospitals with immediate stock units for A+, A-, B+, B-,
-                        AB+, AB-, O+ and O- with low-stock alerts.
-                    </p>
-                    <a asp-controller="BloodBank" asp-action="Index" class="mc-card-link stretched-link">
-                        Search Blood Availability &rarr;
+            <div class="col-md-6 col-lg-4 js-stagger-item">
+                <article class="mc-surface mc-surface-padded h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <span class="home-chapter-index">02</span>
+                        <h2 class="font-serif h3 mb-2">Blood Bank</h2>
+                        <p class="small text-muted mb-4">
+                            Check hospital blood reserves across all eight blood groups and stock alerts.
+                        </p>
+                    </div>
+                    <a asp-controller="BloodBank" asp-action="Index" class="mc-editorial-link">
+                        Find Blood Stock <span class="mc-arrow" aria-hidden="true">&rarr;</span>
                     </a>
-                </div>
+                </article>
             </div>
 
-            <!-- 3. Emergency Support -->
-            <div class="col-md-6 col-lg-4">
-                <div class="mc-card">
-                    <span class="mc-card-num">03</span>
-                    <h3 class="mc-card-title">Emergency Support</h3>
-                    <p class="mc-card-tag">Ambulance &amp; Oxygen</p>
-                    <p class="mc-card-text">
-                        Locate available ambulances on standby, oxygen cylinder
-                        supply reserves and 24/7 emergency hotlines.
-                    </p>
-                    <a asp-controller="Emergency" asp-action="Index" class="mc-card-link stretched-link">
-                        View Emergency Services &rarr;
+            <div class="col-md-6 col-lg-4 js-stagger-item">
+                <article class="mc-surface mc-surface-padded h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <span class="home-chapter-index">03</span>
+                        <h2 class="font-serif h3 mb-2">Emergency Resources</h2>
+                        <p class="small text-muted mb-4">
+                            View ambulance fleet readiness, oxygen cylinders, and emergency hotlines.
+                        </p>
+                    </div>
+                    <a asp-controller="Emergency" asp-action="Index" class="mc-editorial-link">
+                        View Emergency Services <span class="mc-arrow" aria-hidden="true">&rarr;</span>
                     </a>
-                </div>
+                </article>
             </div>
 
-            <!-- 4. Doctor Consultation -->
-            <div class="col-md-6 col-lg-4">
-                <div class="mc-card">
-                    <span class="mc-card-num">04</span>
-                    <h3 class="mc-card-title">Doctor Consultation</h3>
-                    <p class="mc-card-tag">Specialists &amp; General</p>
-                    <p class="mc-card-text">
-                        Explore available doctors by specialization, compare
-                        consultation fees and schedule medical appointments.
-                    </p>
-                    <a asp-controller="Doctors" asp-action="Index" class="mc-card-link stretched-link">
-                        Find Doctors &rarr;
+            <div class="col-md-6 col-lg-4 js-stagger-item">
+                <article class="mc-surface mc-surface-padded h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <span class="home-chapter-index">04</span>
+                        <h2 class="font-serif h3 mb-2">Doctors</h2>
+                        <p class="small text-muted mb-4">
+                            Browse medical specialists, check availability, and request consultations.
+                        </p>
+                    </div>
+                    <a asp-controller="Doctors" asp-action="Index" class="mc-editorial-link">
+                        Find Doctors <span class="mc-arrow" aria-hidden="true">&rarr;</span>
                     </a>
-                </div>
+                </article>
             </div>
 
-            <!-- 5. My Appointments -->
-            <div class="col-md-6 col-lg-4">
-                <div class="mc-card">
-                    <span class="mc-card-num">05</span>
-                    <h3 class="mc-card-title">My Appointments</h3>
-                    <p class="mc-card-tag">Booking Tracking</p>
-                    <p class="mc-card-text">
-                        Review your scheduled appointments, consultation dates and
-                        follow approval statuses from medical staff.
-                    </p>
-                    <a asp-controller="Appointments" asp-action="Index" class="mc-card-link stretched-link">
-                        View My Appointments &rarr;
+            <div class="col-md-6 col-lg-4 js-stagger-item">
+                <article class="mc-surface mc-surface-padded h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <span class="home-chapter-index">05</span>
+                        <h2 class="font-serif h3 mb-2">My Appointments</h2>
+                        <p class="small text-muted mb-4">
+                            Review your consultation requests, dates, and current approval statuses.
+                        </p>
+                    </div>
+                    <a asp-controller="Appointments" asp-action="Index" class="mc-editorial-link">
+                        View Appointments <span class="mc-arrow" aria-hidden="true">&rarr;</span>
                     </a>
-                </div>
+                </article>
             </div>
 
-            <!-- 6. My Profile -->
-            <div class="col-md-6 col-lg-4">
-                <div class="mc-card">
-                    <span class="mc-card-num">06</span>
-                    <h3 class="mc-card-title">My Profile</h3>
-                    <p class="mc-card-tag">Security &amp; Information</p>
-                    <p class="mc-card-text">
-                        Manage your personal details, email address, password
-                        security and active session configurations.
-                    </p>
-                    <a asp-controller="Account" asp-action="Profile" class="mc-card-link stretched-link">
-                        Manage Profile &rarr;
+            <div class="col-md-6 col-lg-4 js-stagger-item">
+                <article class="mc-surface mc-surface-padded h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <span class="home-chapter-index">06</span>
+                        <h2 class="font-serif h3 mb-2">Profile &amp; Security</h2>
+                        <p class="small text-muted mb-4">
+                            Update your account details, email address, and password settings.
+                        </p>
+                    </div>
+                    <a asp-controller="Account" asp-action="Profile" class="mc-editorial-link">
+                        Manage Profile <span class="mc-arrow" aria-hidden="true">&rarr;</span>
                     </a>
-                </div>
+                </article>
             </div>
 
         </div>
 
-        <!-- Sign out row -->
-        <div class="mc-footer-row">
-            <span>MediConnect &bull; Healthcare Resource Platform</span>
-
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-4 mt-5 border-top">
+            <span class="small text-muted">Signed in as <strong>@displayName</strong></span>
             <form asp-controller="Account" asp-action="Logout" method="post">
-                <button type="submit" class="btn-mc-dark btn-mc-sm">Sign Out</button>
+                @Html.AntiForgeryToken()
+                <button type="submit" class="mc-btn mc-btn-outline mc-btn-sm">Sign Out</button>
             </form>
         </div>
 

@@ -1,0 +1,293 @@
+/* ==========================================================================
+   MediConnect Base Layout, Navigation & Editorial Footer
+   ========================================================================== */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    background-color: var(--color-ivory);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+/* Editorial Typography */
+h1, h2, h3, h4, .font-serif {
+    font-family: var(--font-serif);
+    color: var(--color-forest);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    margin-top: 0;
+}
+
+h5, h6 {
+    font-family: var(--font-sans);
+    color: var(--color-forest);
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+p {
+    color: var(--color-charcoal);
+    margin-bottom: 1rem;
+}
+
+a {
+    color: var(--color-forest);
+    text-decoration: none;
+    transition: var(--transition-smooth);
+}
+
+a:hover {
+    color: var(--color-earth);
+}
+
+/* Focus Accessibility */
+:focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+}
+
+/* ---------- Editorial Header & Navbar ---------- */
+.mc-header {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background-color: rgba(233, 230, 223, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(197, 191, 180, 0.65);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.mc-header.is-scrolled {
+    background-color: rgba(247, 245, 240, 0.96);
+    border-bottom-color: var(--color-stone);
+}
+
+.mc-navbar {
+    min-height: var(--nav-height);
+    padding: 0.75rem 0;
+}
+
+.mc-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none !important;
+}
+
+.mc-brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--color-forest);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-forest);
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+
+.mc-brand:hover .mc-brand-mark {
+    background-color: var(--color-forest);
+    color: var(--color-cream);
+}
+
+.mc-brand-text {
+    font-family: var(--font-serif);
+    font-size: 1.55rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-forest);
+    line-height: 1;
+}
+
+.mc-nav-list {
+    gap: 0.25rem;
+}
+
+.mc-nav-link {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--color-charcoal) !important;
+    padding: 0.5rem 0.9rem !important;
+    position: relative;
+    transition: color 0.25s ease;
+}
+
+.mc-nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.9rem;
+    right: 0.9rem;
+    bottom: 0.25rem;
+    height: 1px;
+    background-color: var(--color-forest);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mc-nav-link:hover,
+.mc-nav-link.active {
+    color: var(--color-forest) !important;
+}
+
+.mc-nav-link:hover::after,
+.mc-nav-link.active::after {
+    transform: scaleX(1);
+}
+
+.mc-nav-link.active {
+    font-weight: 600;
+}
+
+.mc-nav-link-admin {
+    color: var(--color-earth) !important;
+    font-weight: 600;
+}
+
+.mc-nav-link-admin::after {
+    background-color: var(--color-earth);
+}
+
+.navbar-toggler {
+    border: 1px solid var(--color-stone) !important;
+    border-radius: var(--radius-xs);
+    padding: 0.4rem 0.65rem;
+}
+
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+
+/* Account Dropdown */
+.mc-dropdown-menu {
+    background-color: var(--color-cream);
+    border: 1px solid var(--color-stone);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0;
+    box-shadow: 0 12px 30px rgba(52, 58, 53, 0.08);
+    min-width: 210px;
+}
+
+.mc-dropdown-menu .dropdown-item {
+    font-size: 0.875rem;
+    color: var(--color-charcoal);
+    padding: 0.55rem 1.15rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mc-dropdown-menu .dropdown-item:hover {
+    background-color: var(--color-ivory);
+    color: var(--color-forest);
+}
+
+.mc-dropdown-menu .dropdown-divider {
+    border-top-color: var(--color-stone-light);
+}
+
+/* ---------- Main Content ---------- */
+.mc-main {
+    flex: 1;
+}
+
+/* ---------- Editorial Footer ---------- */
+.mc-footer {
+    background-color: var(--color-forest);
+    color: var(--color-ivory);
+    padding-top: 4.5rem;
+    padding-bottom: 2.25rem;
+    margin-top: auto;
+    border-top: 1px solid var(--color-forest-deep);
+}
+
+.mc-footer-brand {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--color-cream);
+    letter-spacing: -0.01em;
+    margin-bottom: 0.85rem;
+    display: inline-block;
+}
+
+.mc-footer-desc {
+    color: rgba(233, 230, 223, 0.82);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    max-width: 380px;
+}
+
+.mc-footer-heading {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-stone);
+    margin-bottom: 1.15rem;
+}
+
+.mc-footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mc-footer-links li {
+    margin-bottom: 0.6rem;
+}
+
+.mc-footer-links a {
+    color: rgba(247, 245, 240, 0.88);
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.mc-footer-links a:hover {
+    color: #FFFFFF;
+    padding-left: 4px;
+}
+
+.mc-footer-divider {
+    border-top: 1px solid rgba(197, 191, 180, 0.22);
+    margin-top: 3.25rem;
+    padding-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.82rem;
+    color: rgba(233, 230, 223, 0.72);
+}
+
+.mc-footer-note {
+    color: var(--color-stone);
+    font-style: italic;
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+}

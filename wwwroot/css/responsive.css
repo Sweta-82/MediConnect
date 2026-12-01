@@ -1,0 +1,79 @@
+/* ==========================================================================
+   MediConnect Responsive Layout Rules
+   ========================================================================== */
+
+@media (max-width: 991.98px) {
+    .home-hero-inset-img {
+        left: 1rem;
+        width: 48%;
+        height: 170px;
+    }
+
+    .home-stat-cell {
+        border-right: none;
+        border-bottom: 1px solid rgba(52, 58, 53, 0.16);
+    }
+
+    .home-stat-cell:last-child {
+        border-bottom: none;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .home-hero-inset-img {
+        display: none;
+    }
+
+    .home-hero-visual {
+        padding-bottom: 0;
+    }
+
+    .home-hero-caption {
+        text-align: left;
+    }
+
+    /* Responsive Stacked Tables on Mobile */
+    .mc-table-responsive thead {
+        display: none;
+    }
+
+    .mc-table-responsive,
+    .mc-table-responsive tbody,
+    .mc-table-responsive tr,
+    .mc-table-responsive td {
+        display: block;
+        width: 100%;
+    }
+
+    .mc-table-responsive tr {
+        margin-bottom: 1rem;
+        border: 1px solid var(--color-stone);
+        border-radius: var(--radius-sm);
+        background-color: var(--color-cream);
+        overflow: hidden;
+    }
+
+    .mc-table-responsive td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-align: right;
+        padding: 0.7rem 1rem !important;
+        border-bottom: 1px solid var(--color-stone-light) !important;
+    }
+
+    .mc-table-responsive td::before {
+        content: attr(data-label);
+        font-size: 0.72rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--color-forest);
+        text-align: left;
+        padding-right: 0.75rem;
+    }
+
+    .mc-table-responsive td:last-child {
+        border-bottom: none !important;
+    }
+}

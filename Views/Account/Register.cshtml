@@ -1,90 +1,78 @@
 ﻿@model MediConnect.Models.RegisterViewModel
 @{
-    ViewData["Title"] = "Create Account - MediConnect";
+    ViewData["Title"] = "Join MediConnect";
 }
 
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6 col-lg-5">
+<section class="mc-auth-wrap">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-7 col-lg-5">
+                <div class="mc-auth-card">
 
-            <div class="card border-0 shadow-sm p-4 p-md-5" style="border-radius: 20px;">
-
-                <!-- Brand Header -->
-                <div class="text-center mb-4">
-                    <span class="brand-icon mb-2" aria-hidden="true" style="width: 54px; height: 54px; background: #eaf4fd; color: #1769aa; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; font-size: 26px;">
-                        🏥
-                    </span>
-                    <h2 class="fw-bold text-navy mt-2 mb-1">Create Account</h2>
-                    <p class="text-secondary small">
-                        Join MediConnect to access hospital resources and health services.
-                    </p>
-                </div>
-
-                <form asp-controller="Account" asp-action="Register" method="post">
-                    @Html.AntiForgeryToken()
-
-                    <div asp-validation-summary="ModelOnly" class="alert alert-danger small mb-3"></div>
-
-                    <!-- Full Name -->
-                    <div class="mb-3">
-                        <label asp-for="FullName" class="form-label fw-semibold text-secondary small">Full Name</label>
-                        <div class="input-group">
-                            <span class="input-group-text bg-light border-end-0 text-muted">👤</span>
-                            <input asp-for="FullName"
-                                   class="form-control form-control-lg border-start-0"
-                                   placeholder="e.g. John Doe"
-                                   required />
-                        </div>
-                        <span asp-validation-for="FullName" class="text-danger small"></span>
-                    </div>
-
-                    <!-- Email -->
-                    <div class="mb-3">
-                        <label asp-for="Email" class="form-label fw-semibold text-secondary small">Email Address</label>
-                        <div class="input-group">
-                            <span class="input-group-text bg-light border-end-0 text-muted">✉️</span>
-                            <input asp-for="Email"
-                                   class="form-control form-control-lg border-start-0"
-                                   placeholder="name@example.com"
-                                   required />
-                        </div>
-                        <span asp-validation-for="Email" class="text-danger small"></span>
-                    </div>
-
-                    <!-- Password -->
                     <div class="mb-4">
-                        <label asp-for="Password" class="form-label fw-semibold text-secondary small">Password</label>
-                        <div class="input-group">
-                            <span class="input-group-text bg-light border-end-0 text-muted">🔒</span>
-                            <input asp-for="Password"
-                                   type="password"
-                                   class="form-control form-control-lg border-start-0"
-                                   placeholder="At least 8 characters"
-                                   required />
-                        </div>
-                        <span asp-validation-for="Password" class="text-danger small"></span>
-                        <div class="text-muted small mt-1" style="font-size: 11px;">
-                            Must be &ge; 8 characters with uppercase, lowercase, number and special character.
-                        </div>
+                        <div class="mc-eyebrow">Create Account</div>
+                        <h1 class="font-serif display-5 mb-2">Join <em>MediConnect.</em></h1>
+                        <p class="small text-muted mb-0">
+                            Create an account to explore healthcare resources and manage your appointments.
+                        </p>
                     </div>
 
-                    <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold py-2 shadow-sm rounded-pill mb-3">
-                        Create Account &rarr;
-                    </button>
+                    <form asp-controller="Account" asp-action="Register" method="post">
+                        @Html.AntiForgeryToken()
 
-                    <div class="text-center pt-2 border-top">
-                        <span class="text-secondary small">Already have an account?</span>
-                        <a asp-action="Login" class="fw-semibold text-brand small ms-1">
-                            Sign In
-                        </a>
-                    </div>
-                </form>
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger small mb-3"></div>
 
+                        <div class="mb-3">
+                            <label asp-for="FullName" class="form-label">Full Name *</label>
+                            <input asp-for="FullName" class="form-control" placeholder="e.g. Aarav Sharma" required />
+                            <span asp-validation-for="FullName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label">Email Address *</label>
+                            <input asp-for="Email" class="form-control" placeholder="name@example.com" required />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Password" class="form-label">Password *</label>
+                            <div class="input-group">
+                                <input asp-for="Password"
+                                       type="password"
+                                       id="registerPassword"
+                                       class="form-control"
+                                       placeholder="Minimum 8 characters"
+                                       required />
+                                <button type="button"
+                                        class="mc-btn mc-btn-outline mc-btn-sm rounded-0 rounded-end"
+                                        onclick="mcTogglePassword('registerPassword', this)"
+                                        aria-label="Toggle password visibility">
+                                    Show
+                                </button>
+                            </div>
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                            <div class="small text-muted mt-1" style="font-size: 0.78rem;">
+                                Must be at least 8 characters with uppercase, lowercase, number, and special character.
+                            </div>
+                        </div>
+
+                        <button type="submit" class="mc-btn mc-btn-primary w-100 mb-4">
+                            Create Account
+                        </button>
+
+                        <div class="text-center pt-3 border-top small">
+                            <span class="text-muted">Already have an account?</span>
+                            <a asp-action="Login" class="fw-semibold ms-1">
+                                Sign In &rarr;
+                            </a>
+                        </div>
+                    </form>
+
+                </div>
             </div>
-
         </div>
     </div>
-</div>
+</section>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

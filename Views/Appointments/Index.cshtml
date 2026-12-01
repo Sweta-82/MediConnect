@@ -1,75 +1,90 @@
 ﻿@model IEnumerable<MediConnect.Models.Appointment>
 
-<h2>My Appointments</h2>
+@{
+    ViewData["Title"] = "My Appointments";
+    var list = Model?.ToList() ?? new List<MediConnect.Models.Appointment>();
 
-@if (!Model.Any())
-{
-    <p>You have not booked any appointments yet.</p>
-
-    <a asp-controller="Doctors" asp-action="Index">
-        Find Doctors
-    </a>
+    string GetStatusBadge(string status) => status switch
+    {
+        "Approved" => "mc-status-available",
+        "Rejected" or "Cancelled" => "mc-status-unavailable",
+        _ => "mc-status-limited"
+    };
 }
-else
-{
-    <table class="table table-bordered">
 
-        <thead>
-            <tr>
-                <th>Doctor Name</th>
-                <th>Specialization</th>
-                <th>Hospital</th>
-                <th>Appointment Date</th>
-                <th>Status</th>
-                <th>Action</th>
-            </tr>
-        </thead>
+<section class="mc-page-hero">
+    <div class="container">
+        <div class="row align-items-end g-4">
+            <div class="col-lg-8">
+                <div class="mc-eyebrow">Consultation Schedule</div>
+                <h1 class="mc-page-hero-title">Your healthcare <em>appointments.</em></h1>
+                <p class="mc-page-hero-desc">
+                    Track your consultation requests, scheduled dates, specialist details, and approval status.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a asp-controller="Doctors" asp-action="Index" class="mc-btn mc-btn-primary">
+                    Find a Doctor
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
 
-        <tbody>
-            @foreach (var appointment in Model)
-            {
-                <tr>
-                    <td>@appointment.Doctor?.Name</td>
+<section class="py-5">
+    <div class="container">
 
-                    <td>@appointment.Doctor?.Specialization</td>
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                <strong>Success:</strong> @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
 
-                    <td>@appointment.Doctor?.Hospital</td>
-
-                    <td>@appointment.AppointmentDate.ToString("dd-MM-yyyy hh:mm tt")</td>
-
-                    <td>
-                        @if (appointment.Status == "Cancelled")
+        @if (!list.Any())
+        {
+            <div class="mc-empty">
+                <h2 class="mc-empty-title">No Appointments Yet</h2>
+                <p class="mc-empty-text">You have not requested any medical consultations yet.</p>
+                <a asp-controller="Doctors" asp-action="Index" class="mc-btn mc-btn-primary mc-btn-sm">
+                    Explore Doctors
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="mc-table-wrap">
+                <table class="mc-table mc-table-responsive">
+                    <thead>
+                        <tr>
+                            <th>Doctor</th>
+                            <th>Specialization</th>
+                            <th>Hospital</th>
+                            <th>Appointment Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var appointment in list)
                         {
-                            <span class="text-danger">Cancelled</span>
+                            <tr>
+                                <td data-label="Doctor" class="fw-semibold">@appointment.Doctor?.Name</td>
+                                <td data-label="Specialization">@appointment.Doctor?.Specialization</td>
+                                <td data-label="Hospital">@appointment.Doctor?.Hospital</td>
+                                <td data-label="Appointment Date">@appointment.AppointmentDate.ToString("dd MMM yyyy, hh:mm tt")</td>
+                                <td data-label="Status">
+                                    <span class="mc-status-badge @GetStatusBadge(appointment.Status)">
+                                        <span class="mc-status-dot"></span>
+                                        @appointment.Status
+                                    </span>
+                                </td>
+                            </tr>
                         }
-                        else
-                        {
-                            <span class="text-success">@appointment.Status</span>
-                        }
-                    </td>
-                    <td>
-                        @if (appointment.Status != "Cancelled")
-                        {
-                            <form asp-action="Cancel"
-                                  asp-route-id="@appointment.Id"
-                                  method="post">
+                    </tbody>
+                </table>
+            </div>
+        }
 
-                                @Html.AntiForgeryToken()
-
-                                <button type="submit">
-                                    Cancel Appointment
-                                </button>
-
-                            </form>
-                        }
-                        else
-                        {
-                            <span>Cancelled</span>
-                        }
-                    </td>
-                </tr>
-            }
-        </tbody>
-
-    </table>
-}
+    </div>
+</section>

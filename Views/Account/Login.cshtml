@@ -1,86 +1,84 @@
 ﻿@{
-    ViewData["Title"] = "Sign In - MediConnect";
+    ViewData["Title"] = "Sign In";
     var returnUrl = ViewBag.ReturnUrl as string ?? string.Empty;
 }
 
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6 col-lg-5">
+<section class="mc-auth-wrap">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-7 col-lg-5">
+                <div class="mc-auth-card">
 
-            <div class="card border-0 shadow-sm p-4 p-md-5" style="border-radius: 20px;">
-
-                <!-- Brand Header -->
-                <div class="text-center mb-4">
-                    <span class="brand-icon mb-2" aria-hidden="true" style="width: 54px; height: 54px; background: #eaf4fd; color: #1769aa; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; font-size: 26px;">
-                        🏥
-                    </span>
-                    <h2 class="fw-bold text-navy mt-2 mb-1">Welcome Back</h2>
-                    <p class="text-secondary small">
-                        Sign in to access your MediConnect healthcare account.
-                    </p>
-                </div>
-
-                <!-- Error Alert -->
-                @if (ViewBag.Error != null)
-                {
-                    <div class="alert alert-danger alert-dismissible fade show mb-4 small" role="alert">
-                        <strong>Login Failed:</strong> @ViewBag.Error
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    <div class="mb-4">
+                        <div class="mc-eyebrow">Account Access</div>
+                        <h1 class="font-serif display-5 mb-2">Welcome <em>back.</em></h1>
+                        <p class="small text-muted mb-0">
+                            Sign in to continue with MediConnect.
+                        </p>
                     </div>
-                }
 
-                @if (TempData["Success"] != null)
-                {
-                    <div class="alert alert-success alert-dismissible fade show mb-4 small" role="alert">
-                        @TempData["Success"]
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                }
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show mb-4 small" role="alert">
+                            <strong>Sign In Failed:</strong> @ViewBag.Error
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
 
-                <form asp-controller="Account" asp-action="Login" asp-route-returnurl="@returnUrl" method="post">
-                    @Html.AntiForgeryToken()
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show mb-4 small" role="alert">
+                            @TempData["Success"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
 
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold text-secondary small">Email Address</label>
-                        <div class="input-group">
-                            <span class="input-group-text bg-light border-end-0 text-muted">✉️</span>
+                    <form asp-controller="Account" asp-action="Login" asp-route-returnurl="@returnUrl" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-3">
+                            <label class="form-label" for="loginEmail">Email Address</label>
                             <input type="email"
+                                   id="loginEmail"
                                    name="email"
-                                   class="form-control form-control-lg border-start-0"
+                                   class="form-control"
                                    placeholder="name@example.com"
                                    required
                                    autofocus />
                         </div>
-                    </div>
 
-                    <div class="mb-4">
-                        <div class="d-flex justify-content-between align-items-center mb-1">
-                            <label class="form-label fw-semibold text-secondary small mb-0">Password</label>
+                        <div class="mb-4">
+                            <label class="form-label" for="loginPassword">Password</label>
+                            <div class="input-group">
+                                <input type="password"
+                                       id="loginPassword"
+                                       name="password"
+                                       class="form-control"
+                                       placeholder="Enter your password"
+                                       required />
+                                <button type="button"
+                                        class="mc-btn mc-btn-outline mc-btn-sm rounded-0 rounded-end"
+                                        onclick="mcTogglePassword('loginPassword', this)"
+                                        aria-label="Toggle password visibility">
+                                    Show
+                                </button>
+                            </div>
                         </div>
-                        <div class="input-group">
-                            <span class="input-group-text bg-light border-end-0 text-muted">🔒</span>
-                            <input type="password"
-                                   name="password"
-                                   class="form-control form-control-lg border-start-0"
-                                   placeholder="Enter your password"
-                                   required />
+
+                        <button type="submit" class="mc-btn mc-btn-primary w-100 mb-4">
+                            Sign In
+                        </button>
+
+                        <div class="text-center pt-3 border-top small">
+                            <span class="text-muted">New to MediConnect?</span>
+                            <a asp-action="Register" class="fw-semibold ms-1">
+                                Create an account &rarr;
+                            </a>
                         </div>
-                    </div>
+                    </form>
 
-                    <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold py-2 shadow-sm rounded-pill mb-3">
-                        Sign In &rarr;
-                    </button>
-
-                    <div class="text-center pt-2 border-top">
-                        <span class="text-secondary small">Don't have an account yet?</span>
-                        <a asp-action="Register" class="fw-semibold text-brand small ms-1">
-                            Create Account
-                        </a>
-                    </div>
-                </form>
-
+                </div>
             </div>
-
         </div>
     </div>
-</div>
+</section>

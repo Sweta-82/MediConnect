@@ -1,88 +1,125 @@
 ﻿@model IEnumerable<MediConnect.Models.Doctor>
 
-<h2>Find Doctors</h2>
-
-<!-- Search Doctor -->
-<form asp-action="Index" method="get">
-    <input type="text"
-           name="searchString"
-           value="@ViewBag.SearchString"
-           placeholder="Search by name or specialization" />
-
-    <button type="submit">Search</button>
-
-    <a asp-action="Index">Clear</a>
-</form>
-
-<br />
-
-<!-- Add Doctor - Admin Only -->
-@if (User.IsInRole("Admin"))
-{
-    <a asp-controller="Doctors" asp-action="Create">
-        + Add New Doctor
-    </a>
+@{
+    ViewData["Title"] = "Find Doctors";
+    var searchString = ViewBag.SearchString as string ?? string.Empty;
+    var doctorList = Model?.ToList() ?? new List<MediConnect.Models.Doctor>();
 }
 
-<br />
-<br />
-
-<!-- Doctors Table -->
-<table class="table table-bordered">
-
-    <thead>
-        <tr>
-            <th>Name</th>
-            <th>Specialization</th>
-            <th>Hospital</th>
-            <th>Consultation Fee</th>
-            <th>Availability</th>
-            <th>Action</th>
-        </tr>
-    </thead>
-
-    <tbody>
-        @foreach (var doctor in Model)
-        {
-            <tr>
-                <td>@doctor.Name</td>
-                <td>@doctor.Specialization</td>
-                <td>@doctor.Hospital</td>
-                <td>₹@doctor.ConsultationFee</td>
-                <td>@doctor.Availability</td>
-
-                <td>
-                    <!-- Edit and Delete - Admin Only -->
-                    @if (User.IsInRole("Admin"))
-                    {
-                        <a asp-action="Edit"
-                           asp-route-id="@doctor.Id">
-                            Edit
-                        </a>
-
-                        <br />
-
-                        <form asp-action="Delete"
-                              asp-route-id="@doctor.Id"
-                              method="post">
-
-                            @Html.AntiForgeryToken()
-
-                            <button type="submit">
-                                Delete
-                            </button>
-                        </form>
-                    }
-
-                    <!-- Book Appointment -->
-                    <a asp-controller="Appointments"
-                       asp-action="Book"
-                       asp-route-doctorId="@doctor.Id">
-                        Book Appointment
+<!-- Page Editorial Hero -->
+<section class="mc-page-hero">
+    <div class="container">
+        <div class="row align-items-end g-4">
+            <div class="col-lg-8">
+                <div class="mc-eyebrow">Medical Specialists</div>
+                <h1 class="mc-page-hero-title">Care begins with the right <em>connection.</em></h1>
+                <p class="mc-page-hero-desc">
+                    Explore doctors and discover their areas of specialization, hospital affiliation, and consultation availability.
+                </p>
+            </div>
+            @if (User.IsInRole("Admin"))
+            {
+                <div class="col-lg-4 text-lg-end">
+                    <a asp-controller="Doctors" asp-action="Create" class="mc-btn mc-btn-primary">
+                        + Add Doctor
                     </a>
-                </td>
-            </tr>
-        }
-    </tbody>
+                </div>
+            }
+        </div>
+    </div>
+</section>
 
-</table>
+<section class="py-5">
+    <div class="container">
+
+        <!-- Search Filter -->
+        <div class="mc-surface mc-surface-padded mb-5">
+            <form asp-action="Index" method="get" class="row g-3 align-items-end">
+                <div class="col-md-8">
+                    <label class="form-label" for="doctorSearch">Search by Name or Specialization</label>
+                    <input type="text"
+                           id="doctorSearch"
+                           name="searchString"
+                           value="@searchString"
+                           class="form-control"
+                           placeholder="e.g. Cardiology, Dr. Sharma..." />
+                </div>
+                <div class="col-md-4 d-flex gap-2">
+                    <button type="submit" class="mc-btn mc-btn-primary w-100">Search</button>
+                    @if (!string.IsNullOrEmpty(searchString))
+                    {
+                        <a asp-action="Index" class="mc-btn mc-btn-outline">Clear</a>
+                    }
+                </div>
+            </form>
+        </div>
+
+        @if (doctorList.Any())
+        {
+            <div class="row g-4 js-stagger-group">
+                @foreach (var doctor in doctorList)
+                {
+                    <div class="col-md-6 col-lg-4 js-stagger-item">
+                        <article class="mc-surface mc-surface-padded h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                                    <span class="small fw-semibold text-uppercase" style="color: var(--color-earth); letter-spacing: 0.1em;">
+                                        @doctor.Specialization
+                                    </span>
+                                    @if (!string.IsNullOrWhiteSpace(doctor.Availability))
+                                    {
+                                        <span class="mc-status-badge mc-status-available">
+                                            <span class="mc-status-dot"></span>
+                                            @doctor.Availability
+                                        </span>
+                                    }
+                                </div>
+
+                                <h2 class="font-serif h3 mb-1">@doctor.Name</h2>
+                                <p class="small text-muted mb-3">
+                                    @(string.IsNullOrWhiteSpace(doctor.Hospital) ? "Partner Facility" : doctor.Hospital)
+                                </p>
+                            </div>
+
+                            <div class="pt-3 border-top">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <span class="small text-muted">Consultation Fee</span>
+                                    <strong class="font-serif fs-4 text-navy">&#8377;@doctor.ConsultationFee</strong>
+                                </div>
+
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                    <a asp-controller="Appointments"
+                                       asp-action="Book"
+                                       asp-route-doctorId="@doctor.Id"
+                                       class="mc-editorial-link">
+                                        Book Appointment <span class="mc-arrow" aria-hidden="true">&rarr;</span>
+                                    </a>
+
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <div class="d-inline-flex gap-2">
+                                            <a asp-action="Edit" asp-route-id="@doctor.Id" class="mc-btn mc-btn-outline mc-btn-sm">Edit</a>
+                                            <form asp-action="Delete" asp-route-id="@doctor.Id" method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                                            </form>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="mc-empty">
+                <h2 class="mc-empty-title">No Doctors Found</h2>
+                <p class="mc-empty-text">No specialist profiles matched your search query.</p>
+                <a asp-action="Index" class="mc-btn mc-btn-outline mc-btn-sm">View All Doctors</a>
+            </div>
+        }
+
+    </div>
+</section>
