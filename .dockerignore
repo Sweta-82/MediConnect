@@ -1,0 +1,15 @@
+bin/
+obj/
+publish/
+artifacts/
+.git/
+.vs/
+*.user
+*.suo
+*.log
+*.db
+*.sqlite
+*.sqlite3
+appsettings.Development.json
+.env
+.env.*

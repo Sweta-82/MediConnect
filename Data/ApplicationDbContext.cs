@@ -47,6 +47,10 @@ namespace MediConnect.Data
                 .WithOne(e => e.Hospital)
                 .HasForeignKey<EmergencyResource>(e => e.HospitalId)
                 .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<Doctor>()
+                .Property(d => d.ConsultationFee)
+                .HasPrecision(18, 2);
         }
     }
 }

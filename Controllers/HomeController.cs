@@ -17,19 +17,31 @@ namespace MediConnect.Controllers
 
         public async Task<IActionResult> Index()
         {
-            // Real-time aggregate data for public hospital resource overview
-            ViewBag.TotalHospitals = await _context.Hospitals.CountAsync();
-            ViewBag.TotalAvailableBeds = await _context.Hospitals.SumAsync(h => h.AvailableBeds);
-            ViewBag.TotalICUBeds = await _context.Hospitals.SumAsync(h => h.ICUAvailableBeds);
-            ViewBag.TotalEmergencyBeds = await _context.Hospitals.SumAsync(h => h.EmergencyAvailableBeds);
-            ViewBag.TotalBloodUnits = await _context.BloodStocks.SumAsync(b => b.AvailableUnits);
-            ViewBag.AvailableAmbulances = await _context.EmergencyResources.SumAsync(e => e.AvailableAmbulances);
+            // Consolidate hospital overview fields into one lightweight query to minimize cloud SQL roundtrips
+            var hospitalSummary = await _context.Hospitals
+                .AsNoTracking()
+                .Select(h => new
+                {
+                    h.City,
+                    h.AvailableBeds,
+                    h.ICUAvailableBeds,
+                    h.EmergencyAvailableBeds
+                })
+                .ToListAsync();
 
-            ViewBag.Cities = await _context.Hospitals
+            ViewBag.TotalHospitals = hospitalSummary.Count;
+            ViewBag.TotalAvailableBeds = hospitalSummary.Sum(h => h.AvailableBeds);
+            ViewBag.TotalICUBeds = hospitalSummary.Sum(h => h.ICUAvailableBeds);
+            ViewBag.TotalEmergencyBeds = hospitalSummary.Sum(h => h.EmergencyAvailableBeds);
+            ViewBag.Cities = hospitalSummary
                 .Select(h => h.City)
+                .Where(c => !string.IsNullOrWhiteSpace(c))
                 .Distinct()
                 .OrderBy(c => c)
-                .ToListAsync();
+                .ToList();
+
+            ViewBag.TotalBloodUnits = await _context.BloodStocks.SumAsync(b => b.AvailableUnits);
+            ViewBag.AvailableAmbulances = await _context.EmergencyResources.SumAsync(e => e.AvailableAmbulances);
 
             var topHospitals = await _context.Hospitals
                 .Include(h => h.EmergencyResource)

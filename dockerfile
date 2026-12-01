@@ -1,4 +1,3 @@
-
 # Build stage
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
@@ -15,7 +14,10 @@ WORKDIR /app
 
 COPY --from=build /app/publish .
 
-ENV ASPNETCORE_ENVIRONMENT=Production
+# Clear default base-image HTTP port (8080) so Program.cs binds cleanly to Render's $PORT (default 10000)
+ENV ASPNETCORE_ENVIRONMENT=Production \
+    ASPNETCORE_HTTP_PORTS= \
+    PORT=10000
 
 EXPOSE 10000
 

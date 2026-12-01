@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MediConnect")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b7c70d8aaac746bad4df39b0fec16d5bbb3ff861")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b70232b89add8dac02423583690c8a4c598fbe8a")]
 [assembly: System.Reflection.AssemblyProductAttribute("MediConnect")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MediConnect")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

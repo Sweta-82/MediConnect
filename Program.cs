@@ -1,7 +1,7 @@
-
 using MediConnect.Data;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
@@ -9,10 +9,43 @@ using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Database connection
+// Bind Kestrel to the dynamic PORT injected by Render (or cloud container host)
+var renderPort = Environment.GetEnvironmentVariable("PORT");
+if (!string.IsNullOrWhiteSpace(renderPort))
+{
+    builder.WebHost.UseUrls($"http://0.0.0.0:{renderPort}");
+}
+
+// Configure Forwarded Headers for Render's TLS-terminating reverse proxy
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders =
+        ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.KnownIPNetworks.Clear();
+    options.KnownProxies.Clear();
+});
+
+// Database connection with Azure SQL transient fault retry resilience
+var defaultConnection = builder.Configuration.GetConnectionString("DefaultConnection");
+if (string.IsNullOrWhiteSpace(defaultConnection))
+{
+    throw new InvalidOperationException(
+        "Database connection string 'DefaultConnection' is not configured. Set the ConnectionStrings__DefaultConnection environment variable."
+    );
+}
+
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection")
+        defaultConnection,
+        sqlOptions =>
+        {
+            sqlOptions.EnableRetryOnFailure(
+                maxRetryCount: 5,
+                maxRetryDelay: TimeSpan.FromSeconds(10),
+                errorNumbersToAdd: null
+            );
+            sqlOptions.CommandTimeout(60);
+        }
     )
 );
 
@@ -97,11 +130,34 @@ builder.Services.AddAuthentication(
 
 var app = builder.Build();
 
+// Log configuration warning if Production still points to LocalDB
+if (!app.Environment.IsDevelopment() &&
+    defaultConnection.Contains("localdb", StringComparison.OrdinalIgnoreCase))
+{
+    app.Logger.LogWarning(
+        "Production environment is configured with LocalDB. Set ConnectionStrings__DefaultConnection to Azure SQL Server."
+    );
+}
+
+// Must run before routing, HSTS, rate limiting, and authentication behind reverse proxy
+app.UseForwardedHeaders();
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
-    app.UseHttpsRedirection();
+
+    // Render terminates HTTPS at the load balancer and forwards HTTP into the container.
+    // Skip container-internal HTTPS redirection to avoid 'Failed to determine the https port for redirect' warnings.
+    var runningInContainer = string.Equals(
+        Environment.GetEnvironmentVariable("DOTNET_RUNNING_IN_CONTAINER"),
+        "true",
+        StringComparison.OrdinalIgnoreCase
+    );
+    if (!runningInContainer)
+    {
+        app.UseHttpsRedirection();
+    }
 }
 
 // Security headers
@@ -125,10 +181,12 @@ app.UseAuthentication();
 
 app.UseAuthorization();
 
+// Lightweight health check endpoint for Render
+app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
+
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}"
 );
 
 app.Run();
-
