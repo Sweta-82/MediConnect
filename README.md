@@ -478,25 +478,6 @@ docker run -d -p 8080:8080 \
 
 ---
 
-## 16. Screenshots
-
-> Note: Replace the placeholders below with captured application screenshots stored in a dedicated `docs/screenshots/` folder when updating repository media assets.
-
-| Screen / Module | Description | Placeholder |
-| :--- | :--- | :--- |
-| **Homepage** | Main landing view introducing MediConnect services and quick navigation | `[Screenshot Placeholder: Homepage]` |
-| **Login Page** | User authentication interface with validation and account lockout support | `[Screenshot Placeholder: Login Page]` |
-| **Registration Page** | New user account registration form | `[Screenshot Placeholder: Registration Page]` |
-| **User Dashboard / Profile** | Authenticated user profile and personal appointment overview | `[Screenshot Placeholder: User Dashboard]` |
-| **Admin Dashboard** | Administrative summary of hospitals, beds, blood banks, doctors, and appointments | `[Screenshot Placeholder: Admin Dashboard]` |
-| **Hospital Availability** | Hospital directory displaying total beds and real-time available beds | `[Screenshot Placeholder: Hospital Availability]` |
-| **Blood Bank** | Blood bank inventory table across all eight ABO/Rh blood groups | `[Screenshot Placeholder: Blood Bank]` |
-| **Emergency Resources** | Directory of ambulances, oxygen facilities, and emergency helplines | `[Screenshot Placeholder: Emergency Resources]` |
-| **Doctors** | Searchable specialist directory with qualifications and consultation schedules | `[Screenshot Placeholder: Doctors]` |
-| **Appointments** | Appointment booking interface and booking status tracking table | `[Screenshot Placeholder: Appointments]` |
-
----
-
 ## 17. Testing
 
 The repository currently focuses on the core web application project (`MediConnect.csproj`) without a separate automated xUnit/NUnit test project included in the solution tree. Verification is performed through:
